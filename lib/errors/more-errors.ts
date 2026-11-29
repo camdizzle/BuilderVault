@@ -889,4 +889,70 @@ const rdpConsentRequired: ErrorPage = {
   sources: [automateDoc("desktop-flows/run-unattended-desktop-flows", "Run unattended desktop flows")]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired];
+const officeScriptPayload: ErrorPage = {
+  product: "Power Automate",
+  published: "2026-11-29",
+  updated: "2026-11-29",
+  slug: "office-scripts-response-payload-size-exceeded-limit",
+  message: "The response payload size has exceeded the limit.",
+  title: "Fix \"The response payload size has exceeded the limit\" in an Office Script",
+  shortTitle: "Office Scripts: response payload size exceeded",
+  description: "Why an Office Script fails with \"The response payload size has exceeded the limit\" when it reads or writes a lot of Excel data, and how to work in smaller blocks.",
+  keywords: [
+    "The response payload size has exceeded the limit",
+    "Office Scripts payload size limit",
+    "Run script payload exceeded Power Automate",
+    "Office Scripts 5MB limit",
+    "getValues too large Office Scripts"
+  ],
+  quickAnswer: "A single call between the script and the workbook moved more than 5 MB, or touched a range of more than five million cells. It usually comes from reading a whole sheet or table with getValues, or writing it back with setValues, in one go. Read and write in blocks of rows instead, and only the columns you need.",
+  variants: [],
+  meaning: [
+    p("Excel on the web limits each request and response between a script and the workbook to 5 MB, and a range to five million cells. The limit is per call, not for the whole script, so the same data split into smaller calls works.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Fix"],
+      ["`getUsedRange().getValues()` on a large sheet", "Read the rows in blocks, such as 5,000 at a time"],
+      ["`setValues` with the whole result at once", "Write it back in blocks"],
+      ["Reading every column when you need a few", "Get only the columns you use, for example with getColumnByName"],
+      ["Long text or many formulas in the cells", "Use smaller blocks, since each cell carries more data"]
+    )
+  ],
+  fixes: [
+    code(`function main(workbook: ExcelScript.Workbook) {
+  const sheet = workbook.getWorksheet("Data");
+  const used = sheet.getUsedRange();
+  const rowCount = used.getRowCount();
+  const colCount = used.getColumnCount();
+  const blockSize = 5000;
+  for (let start = 0; start < rowCount; start += blockSize) {
+    const rows = Math.min(blockSize, rowCount - start);
+    const block = used.getCell(start, 0).getResizedRange(rows - 1, colCount - 1);
+    const values = block.getValues();
+    // ... work with this block ...
+  }
+}`, "Read in blocks"),
+    note("Lower the block size if it still fails. Wide rows or long text need smaller blocks.")
+  ],
+  prevention: [
+    ul(
+      "Never read or write a whole large sheet in one call.",
+      "Move only the columns the script needs.",
+      "For very large data, consider keeping it in a table or list the flow can page through instead of one workbook."
+    )
+  ],
+  faqs: [
+    {
+      question: "What is the Office Scripts payload limit?",
+      answer: "Each request and response between a script and the workbook can be at most 5 MB, and a range at most five million cells."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: ["office-scripts-run-script-excel-power-automate"],
+  relatedLinks: [{ href: "/guides/power-automate-office-scripts-run-script", label: "Office Scripts with Run script" }],
+  relatedErrors: [],
+  sources: [learnDoc("office/dev/scripts/testing/platform-limits", "Platform limits and requirements with Office Scripts")]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload];
