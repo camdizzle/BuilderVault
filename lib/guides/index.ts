@@ -19,7 +19,8 @@ import { dataverseDelegationGuide, excelDelegationGuide, sharePointDelegationGui
 import { connectionReferencesEnvironmentVariablesGuide, managedVsUnmanagedGuide, pipelinesGuide } from "./alm-guides";
 import { textFunctionsGuide } from "./text-guides";
 import { datesGuide } from "./date-guides";
-import { adaptiveCardApprovalWorkedExample, excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
+import { choiceLookupPersonColumnsGuide } from "./column-guides";
+import { adaptiveCardApprovalWorkedExample, formToPdfWorkedExample, excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -54,6 +55,7 @@ export const guides: Guide[] = [
   triggerParseJsonWorkedExample,
   excelNamedFormulasWorkedExample,
   adaptiveCardApprovalWorkedExample,
+  formToPdfWorkedExample,
   forAllGuide,
   appStartGuide,
   textFormatGuide,
@@ -76,6 +78,7 @@ export const guides: Guide[] = [
   pipelinesGuide,
   textFunctionsGuide,
   datesGuide,
+  choiceLookupPersonColumnsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
