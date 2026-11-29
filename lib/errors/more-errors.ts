@@ -548,4 +548,150 @@ Map:  Name -> @{item()}`, "The usual fixes"),
   sources: [automateDoc("data-operations", "Use data operations")]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired];
+// Send-as wording is the message reported by Power Automate and Power Apps users (Microsoft Tech Community).
+// Shared mailbox limits are from the Office 365 Outlook connector reference, read 2026-11-29.
+
+const sendAsDenied: ErrorPage = {
+  product: "Power Automate",
+  published,
+  updated: published,
+  slug: "not-authorized-to-send-mail-on-behalf-of-sending-account",
+  message: "You are not authorized to send mail on behalf of the specified sending account.",
+  title: "Fix \"You are not authorized to send mail on behalf of the specified sending account\"",
+  shortTitle: "Not authorized to send mail on behalf of the account",
+  description: "Why Send an email (V2), SendEmailV2 in Power Apps and the shared mailbox action refuse to send from another address, and the mailbox permissions, connection and flow setup that fix it.",
+  keywords: [
+    "You are not authorized to send mail on behalf of the specified sending account",
+    "Send an email V2 From not working",
+    "Power Automate send as shared mailbox",
+    "Send email from shared mailbox error",
+    "Power Apps send email from another address"
+  ],
+  quickAnswer: "The email was set to come from an address that the connection's account isn't allowed to send as. Leave From (Send as) empty to send as the connection's own account. To send as a shared mailbox, give that account Send As permission on the mailbox, use Send an email from a shared mailbox (V2), and allow about two hours for new permissions to apply. You can't send as another person's own mailbox unless an admin gives the account that right.",
+  variants: [
+    "You are not authorized to send mail on behalf of the specified sending account"
+  ],
+  meaning: [
+    p("Exchange checks every email against the mailbox it claims to come from. The Office 365 Outlook connection signs in as one account, the flow owner's or the app user's. If **From (Send as)**, or the shared mailbox address, is a mailbox that account has no right to send from, Exchange refuses the email.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Typical setup", "Fix"],
+      ["From set to the person who submitted something", "A flow sends as the form responder or the item's creator", "Send from the flow owner or a shared mailbox, and put that person in Reply To or the body"],
+      ["Missing Send As permission on a shared mailbox", "Send an email from a shared mailbox (V2) with a new mailbox", "An admin grants Send As, and Full Access to read it. Wait about two hours"],
+      ["The mailbox was converted from a personal one", "An old user mailbox turned into a shared mailbox", "Microsoft says the shared mailbox action doesn't work for these. Use a mailbox created as shared"],
+      ["A Microsoft 365 group address", "The team's group email in the shared mailbox field", "A group address can't be used as a shared mailbox address. Use a real shared mailbox"],
+      ["Every app user sends as a shared mailbox", "SharedMailboxSendEmailV2 in Power Apps", "Each user needs the permission, because the app uses their own connection. Or send from a flow"]
+    )
+  ],
+  fixes: [
+    code(`// Power Automate: Send an email from a shared mailbox (V2)
+Original Mailbox Address: helpdesk@contoso.com
+To: @{triggerOutputs()?['body/Author/Email']}
+
+// Power Apps
+Office365Outlook.SharedMailboxSendEmailV2(
+    "helpdesk@contoso.com",
+    txtTo.Text,
+    "Your ticket",
+    "<p>We've received your request.</p>"
+)`, "Send from a shared mailbox"),
+    p("If the permission was only just granted and it still fails, remove and add the Office 365 Outlook connection again. Microsoft suggests this for newly created users who get connection errors with a shared mailbox.")
+  ],
+  prevention: [
+    ul(
+      "Send automated emails from a shared mailbox made for the purpose, with permission granted to the account the flow uses.",
+      "Don't put a customer's or a requester's address in From. Use Reply To, so replies still reach them.",
+      "Record which mailbox each flow sends from and who granted the permission, so a staff change doesn't break it."
+    )
+  ],
+  faqs: [
+    {
+      question: "Can Power Automate send an email as another user?",
+      answer: "Only if the connection's account has Send As or Send on Behalf permission on that user's mailbox, which an Exchange admin has to grant. Otherwise you get \"You are not authorized to send mail on behalf of the specified sending account\"."
+    },
+    {
+      question: "How long does a shared mailbox permission take to work?",
+      answer: "Microsoft says new shared mailbox permissions can take about two hours to replicate. Try again after that, and reconnect the Office 365 Outlook connection if it still fails."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/guides/power-apps-send-email-office-365-outlook", label: "Send email from Power Apps" },
+    { href: "/guides/power-automate-outlook-quick-start", label: "Office 365 Outlook in Power Automate" }
+  ],
+  relatedErrors: ["specified-object-was-not-found-in-the-store"],
+  sources: [
+    learnDoc("connectors/office365", "Office 365 Outlook connector reference"),
+    canvasDoc("connections/connection-office365-outlook", "Connect to Office 365 Outlook from Power Apps")
+  ]
+};
+
+// The message is the SharePoint wording reported by Power Automate users. The actions and their conflict
+// setting are from the SharePoint connector reference, read 2026-11-29.
+
+const sharePointFileExists: ErrorPage = {
+  product: "Power Automate",
+  published,
+  updated: published,
+  slug: "sharepoint-file-already-exists-copy-move-power-automate",
+  message: "A file with the name Shared Documents/Archive/Contract.pdf already exists.",
+  title: "Fix \"A file with the name ... already exists\" in a SharePoint copy, move or rename",
+  shortTitle: "SharePoint: a file with the name already exists",
+  description: "Why Move file, Copy file, Create file and a rename fail when the destination already has a file of that name, and how to choose Replace, a new name or your own handling instead.",
+  keywords: [
+    "A file with the name already exists Power Automate",
+    "Move file already exists SharePoint",
+    "Copy file already exists Power Automate",
+    "If another file is already there",
+    "SharePoint rename file already exists flow"
+  ],
+  quickAnswer: "The destination folder already has a file with that name. In Move file and Copy file, If another file is already there is set to Fail this action, so the action stops. Pick Replace to overwrite, or the option that moves or copies it with a new name to keep both. When you rename a file, check the new name isn't taken, or add something unique such as a date or ID.",
+  variants: [
+    "A file with the name /sites/Finance/Shared Documents/Archive/Contract.pdf already exists. It was last modified by ..."
+  ],
+  meaning: [
+    p("A folder can't hold two files with the same name. When an action would create a second one, SharePoint refuses and names the path that is already taken. The message is about the destination, not about the file you are moving.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Where", "Fix"],
+      ["If another file is already there is Fail this action", "Move file, Copy file, Move folder, Copy folder", "Choose Replace or the new name option, or handle the failure on purpose"],
+      ["The flow ran twice for the same file", "A trigger that fires again after the move or copy", "Add a trigger condition, or move to a different library"],
+      ["A rename to a name that's taken", "Send an HTTP request to SharePoint, or Update file properties on the file name", "Add a date or the item ID to the new name"],
+      ["Create file with a fixed name", "A file name such as `report.csv` on every run", "Put a timestamp in the name, or update the existing file instead"]
+    ),
+    note("If the name is clearly free, check the folder for a hidden or recently deleted file, and whether another flow run created the file a moment earlier.")
+  ],
+  fixes: [
+    code(`// A name that can't clash
+@{formatDateTime(utcNow(), 'yyyyMMdd-HHmmss')}-@{triggerOutputs()?['body/{FilenameWithExtension}']}`, "File Name with a timestamp"),
+    p("To handle the clash yourself, keep **Fail this action**, add a step after it, and set that step's **Run after** to **has failed**. It can rename the file, notify someone, or log it."),
+    tool("power-automate-expression-builder", "Build the expression for a unique file name from the date and the original name.")
+  ],
+  prevention: [
+    ul(
+      "Decide what should happen to duplicates and set If another file is already there to match.",
+      "Include a date or an ID in names the flow creates.",
+      "Make sure a move can't start the same flow again."
+    )
+  ],
+  faqs: [
+    {
+      question: "How do I overwrite a file when moving it in Power Automate?",
+      answer: "In Move file, set If another file is already there to Replace. The file at the destination is overwritten."
+    },
+    {
+      question: "How do I keep both files?",
+      answer: "Choose the option to move or copy with a new name. SharePoint adds a number to the new file's name."
+    }
+  ],
+  relatedTools: ["power-automate-expression-builder", "trigger-condition-builder"],
+  relatedPatterns: ["move-copy-sharepoint-files-rename-conflict-power-automate"],
+  relatedLinks: [{ href: "/guides/power-automate-copy-move-sharepoint-files", label: "Copy or move SharePoint files" }],
+  relatedErrors: ["sharepoint-file-not-found-404-power-automate"],
+  sources: [learnDoc("connectors/sharepointonline", "SharePoint connector reference")]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists];
