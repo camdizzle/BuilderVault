@@ -1,3 +1,4 @@
+import { barcodeReaderGuide, componentLibrariesGuide, doUntilGuide } from "./library-loop-scanner-guides";
 import { childFlowsGuide, printFunctionGuide, sharePointHttpRequestGuide } from "./child-print-http-guides";
 import { commonErrorsGuide, delegationWarningGuide, formatFormulasGuide, missingBracketGuide } from "./formatter-guides-1";
 import { excelUsersGuide, nestedIfGuide, separatorsGuide, slowFormulasGuide } from "./formatter-guides-2";
@@ -90,6 +91,9 @@ export const guides: Guide[] = [
   childFlowsGuide,
   printFunctionGuide,
   sharePointHttpRequestGuide,
+  componentLibrariesGuide,
+  doUntilGuide,
+  barcodeReaderGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
