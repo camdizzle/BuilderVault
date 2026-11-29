@@ -164,7 +164,8 @@ const patchInvalidArguments: ErrorPage = {
   variants: [
     "The type of this argument 'Status' does not match the expected type 'Record'. Found type 'Text'.",
     "The specified column 'Due Date' does not exist. The column with the most similar name is 'DueDate'.",
-    "Invalid argument type. Expecting a Record value, but of a different schema."
+    "Invalid argument type. Expecting a Record value, but of a different schema.",
+    "Incompatible type. The 'Status' column in the data source you're updating expects a 'Record' type and you're using a 'Text' type."
   ],
   meaning: [
     p("Studio checks a `Patch` formula against the data source as you type. This message means at least one of the three arguments does not fit: the data source, the record to change, or the record of new values."),
