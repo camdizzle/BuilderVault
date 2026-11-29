@@ -9,7 +9,7 @@ import {
 } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Solution Architecture | BuilderVault",
+  title: "PMO Solution Architecture",
   description: "A BuilderVault architecture blueprint for building a PMO system with Power Apps, SharePoint or Dataverse, Power Automate, Power BI, Teams, and managed releases."
 };
 

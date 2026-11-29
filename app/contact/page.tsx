@@ -1,7 +1,7 @@
 ﻿import { SimplePage } from "@/components/layout/simple-page";
 
 export const metadata = {
-  title: "Contact | BuilderVault",
+  title: "Contact",
   description: "Contact BuilderVault for Power Platform pattern requests, bug reports, and consulting inquiries."
 };
 

@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Platform governance and admin patterns | BuilderVault",
+  title: "Power Platform governance and admin patterns",
   description: "Browse governance patterns for environments, DLP, connector review, maker activity, tenant settings, orphaned apps, support queues, and CoE triage."
 };
 

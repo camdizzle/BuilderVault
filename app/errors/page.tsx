@@ -6,7 +6,7 @@ import { getGuideBySlug, type Guide } from "@/lib/guides";
 import { errorProductAnchor } from "@/lib/navigation";
 
 export const metadata = {
-  title: "Power Automate, Power Apps, Power Pages and Solution Error Messages and Fixes | BuilderVault",
+  title: "Power Automate, Power Apps, Power Pages and Solution Error Messages and Fixes",
   description: "Look up a Power Automate or Power Apps error message and get its meaning, causes and fix. Covers InvalidTemplate, null values, Parse JSON, Filter Query, throttling, approvals, Dataverse plug-ins and limits, flows called from Power Apps, broken connections and sign-in, Patch errors, solution imports, desktop flows and the Power Pages Web API.",
   alternates: { canonical: "/errors" }
 };

@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Dataverse table design patterns for Power Platform apps | BuilderVault",
+  title: "Dataverse table design patterns for Power Platform apps",
   description: "Plan Dataverse tables, relationships, choices, business rules, environment variables, solution-aware data models, and SharePoint migration paths."
 };
 

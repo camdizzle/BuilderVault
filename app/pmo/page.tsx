@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pmoLifecycleStages, pmoMasterRoadmapDownload, pmoTemplateDownloads, pmoToolkitSummary } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "Build Your Own PMO System | BuilderVault",
+  title: "Build Your Own PMO System",
   description: "A BuilderVault blueprint for building practical PMO portals, workflows, approvals, gates, controls, and Power BI reporting with Microsoft 365 and Power Platform."
 };
 

@@ -10,7 +10,7 @@ import { guides } from "@/lib/guides";
 import { resourceGroups } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Platform Resources | BuilderVault",
+  title: "Power Platform Resources",
   description: "Browse BuilderVault cookbooks, standards, cheat sheets, and free tool concepts for Power Apps, Power Automate, SharePoint, Dataverse, and ALM."
 };
 

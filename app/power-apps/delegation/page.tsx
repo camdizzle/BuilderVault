@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Apps delegation patterns for SharePoint filters and galleries | BuilderVault",
+  title: "Power Apps delegation patterns for SharePoint filters and galleries",
   description: "Use these patterns to avoid delegation warnings, design better gallery filters, shape searchable views, and keep canvas apps responsive as data grows."
 };
 

@@ -5,7 +5,7 @@ import { getCollectionBySlug } from "@/lib/patterns/collections";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "Power Automate patterns for reliable workflows | BuilderVault",
+  title: "Power Automate patterns for reliable workflows",
   description: "Browse practical Power Automate patterns for approvals, trigger conditions, exception handling, reminders, Teams notifications, flow ownership, and production support."
 };
 

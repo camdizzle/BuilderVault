@@ -6,7 +6,7 @@ import { proEnabled } from "@/lib/pro/config";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Free Access | BuilderVault",
+  title: "Free Access",
   description: "BuilderVault currently unlocks the public Power Platform pattern library, examples, and tools for free."
 };
 

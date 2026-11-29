@@ -5,7 +5,7 @@ import { getCollectionBySlug } from "@/lib/patterns/collections";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "Dataverse patterns for scalable Power Platform apps | BuilderVault",
+  title: "Dataverse patterns for scalable Power Platform apps",
   description: "Plan better Dataverse apps with patterns for tables, relationships, choice columns, security roles, environment variables, solution-aware data models, and SharePoint migration paths."
 };
 

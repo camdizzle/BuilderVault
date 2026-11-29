@@ -5,7 +5,7 @@ import { proEnabled } from "@/lib/pro/config";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Terms of Use | BuilderVault",
+  title: "Terms of Use",
   description:
     "Review the BuilderVault terms for using Power Platform examples, implementation patterns, and site content."
 };

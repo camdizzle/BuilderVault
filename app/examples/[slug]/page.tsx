@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getExampleGuideBySlug(slug);
 
   if (!guide) {
-    return { title: "Power Platform example | BuilderVault" };
+    return { title: "Power Platform example" };
   }
 
   return {
-    title: guide.title + " | BuilderVault",
+    title: guide.title,
     description: guide.description,
     keywords: guide.keywords,
     alternates: { canonical: `/examples/${guide.slug}` },

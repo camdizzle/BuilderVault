@@ -6,7 +6,7 @@ import { CopyCodeBlock } from "@/components/ui/copy-code-block";
 import { getPmoDeepDiveBySlug, getPmoFlowSnippetsBySlug, getPmoFormulaSnippetsBySlug, getPmoScreenBlueprintsBySlug, getPmoSolutionMapBySlug, getPmoStageBySlug, getPmoTableSpecsBySlug, pmoLifecycleStages, pmoTemplateDownloads } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Blueprint | BuilderVault"
+  title: "PMO Blueprint"
 };
 
 type PmoStagePageProps = {

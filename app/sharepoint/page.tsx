@@ -5,7 +5,7 @@ import { getCollectionBySlug } from "@/lib/patterns/collections";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "SharePoint patterns for Power Platform backends | BuilderVault",
+  title: "SharePoint patterns for Power Platform backends",
   description: "Use SharePoint backend patterns for list schemas, internal names, indexed views, permissions, ownership, lifecycle reviews, and app-ready data structures."
 };
 

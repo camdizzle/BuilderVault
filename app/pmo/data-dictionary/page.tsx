@@ -9,7 +9,7 @@ import {
 } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Data Dictionary | BuilderVault",
+  title: "PMO Data Dictionary",
   description: "A BuilderVault data dictionary for PMO tables, fields, relationships, indexes, statuses, measures, and solution components."
 };
 

@@ -3,7 +3,7 @@ import { BulletList } from "@/components/patterns/bullet-list";
 import { pmoDemoSteps } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Demo Narrative | BuilderVault"
+  title: "PMO Demo Narrative"
 };
 
 export default function PmoDemoPage() {

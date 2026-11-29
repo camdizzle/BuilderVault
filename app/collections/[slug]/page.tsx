@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: CollectionPageProps) {
   const collection = getCollectionBySlug(slug);
 
   return {
-    title: collection ? `${collection.title} | BuilderVault` : "Collection | BuilderVault",
+    title: collection ? collection.title : "Collection",
     description: collection?.shortDescription
   };
 }

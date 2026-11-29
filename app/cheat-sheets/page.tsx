@@ -2,7 +2,7 @@ import { ResourceIndexPage } from "@/components/resources/resource-index-page";
 import { cheatSheets } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Platform Cheat Sheets | BuilderVault",
+  title: "Power Platform Cheat Sheets",
   description: "Short references for common Power Apps, Power Automate, SharePoint, Dataverse, and Adaptive Card tasks."
 };
 

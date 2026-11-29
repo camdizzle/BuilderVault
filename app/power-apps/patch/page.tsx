@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Apps Patch patterns for SharePoint and Dataverse saves | BuilderVault",
+  title: "Power Apps Patch patterns for SharePoint and Dataverse saves",
   description: "Find practical Patch patterns for SharePoint people fields, choice fields, lookup fields, generated request numbers, approval metadata, validation, and reliable save behavior."
 };
 

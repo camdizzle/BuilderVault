@@ -3,7 +3,7 @@ import { BulletList } from "@/components/patterns/bullet-list";
 import { getPmoStageBySlug, pmoPortalMockups } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Portal Mockups | BuilderVault",
+  title: "PMO Portal Mockups",
   description: "BuilderVault visual mockups for PMO Power Apps portals, queues, gate reviews, RAID control, and executive reporting."
 };
 

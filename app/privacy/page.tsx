@@ -7,7 +7,7 @@ import { proEnabled } from "@/lib/pro/config";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Privacy Policy | BuilderVault",
+  title: "Privacy Policy",
   description:
     "Learn how BuilderVault handles basic site data, local browser storage, communications, and privacy requests."
 };

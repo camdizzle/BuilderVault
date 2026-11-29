@@ -2,7 +2,7 @@ import { PatternLibrary } from "@/components/patterns/pattern-library";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "Power Platform Patterns | BuilderVault",
+  title: "Power Platform Patterns",
   description:
     "Browse reusable Power Apps, Power Automate, SharePoint, Dataverse, ALM, and Power Platform admin patterns."
 };

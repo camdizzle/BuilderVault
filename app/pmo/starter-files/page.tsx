@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pmoMasterRoadmapDownload, pmoTemplateDownloads, pmoImplementationGuideDownloads, pmoLifecycleStages } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Starter File Index | BuilderVault"
+  title: "PMO Starter File Index"
 };
 
 export default function PmoStarterFilesPage() {

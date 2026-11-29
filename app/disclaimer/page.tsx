@@ -1,7 +1,7 @@
 import { SimplePage } from "@/components/layout/simple-page";
 
 export const metadata = {
-  title: "Disclaimer | BuilderVault",
+  title: "Disclaimer",
   description:
     "Important notes about using BuilderVault Power Platform examples, implementation patterns, and technical guidance."
 };

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PatternDetailPageProps) {
 
   if (!pattern) {
     return {
-      title: "Pattern | BuilderVault"
+      title: "Pattern"
     };
   }
 

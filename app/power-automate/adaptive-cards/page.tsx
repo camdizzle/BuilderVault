@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Teams Adaptive Card workflow patterns | BuilderVault",
+  title: "Teams Adaptive Card workflow patterns",
   description: "Build Teams and Adaptive Card workflow experiences for approvals, queue digests, response capture, user mentions, retries, and handoff messaging."
 };
 
