@@ -20,6 +20,7 @@ import { connectionReferencesEnvironmentVariablesGuide, managedVsUnmanagedGuide,
 import { textFunctionsGuide } from "./text-guides";
 import { datesGuide } from "./date-guides";
 import { choiceLookupPersonColumnsGuide } from "./column-guides";
+import { offlineSaveDataGuide, photosAttachmentsGuide, sharePointToCsvGuide } from "./files-offline-guides";
 import { adaptiveCardApprovalWorkedExample, formToPdfWorkedExample, excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
 import type { Guide } from "./types";
 
@@ -79,6 +80,9 @@ export const guides: Guide[] = [
   textFunctionsGuide,
   datesGuide,
   choiceLookupPersonColumnsGuide,
+  photosAttachmentsGuide,
+  offlineSaveDataGuide,
+  sharePointToCsvGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,

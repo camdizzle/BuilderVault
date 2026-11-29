@@ -1,4 +1,4 @@
-import { canvasDoc, code, learnDoc, note, ol, p, table, tool, ul } from "../guides/types";
+import { automateDoc, canvasDoc, code, learnDoc, note, ol, p, powerFxDoc, table, tool, ul } from "../guides/types";
 import type { ErrorPage } from "./types";
 
 // Delegation warning wording is the Power Fx engine's own (microsoft/Power-Fx, PowerFxResources.en-US.resx),
@@ -293,4 +293,259 @@ const personMissingColumn: ErrorPage = {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn];
+// Attachments control limits are from Microsoft's Attachments control reference, read 2026-11-29. This
+// page is a symptom page: the control shows no error text of its own.
+
+const attachmentsDisabled: ErrorPage = {
+  product: "Power Apps",
+  published,
+  updated: published,
+  slug: "attachments-control-disabled-power-apps",
+  message: "The Attachments control is greyed out, and files can't be added or removed.",
+  title: "Fix the Attachments control greyed out or not saving files in Power Apps",
+  shortTitle: "Attachments control disabled",
+  description: "Why the Attachments control in a canvas app is disabled, why added files disappear, and the form setup Microsoft requires for attachments to SharePoint lists and Dataverse tables.",
+  keywords: [
+    "Power Apps attachment control disabled",
+    "Power Apps attachments greyed out",
+    "Power Apps attachments not saving",
+    "Power Apps attachment control outside form",
+    "Power Apps attachments Teams mobile"
+  ],
+  quickAnswer: "The classic Attachments control only adds and deletes files inside an Edit form, so outside a form, or in a form in View mode, it is disabled. Its Items must be the Attachments column of the list or Dataverse table, not a collection or a ForAll result. Files the user adds are only saved when the form is submitted, so save with SubmitForm. In Teams on Android or iOS, attachments aren't supported at all.",
+  variants: [
+    "Attachments added in Power Apps don't appear on the SharePoint item.",
+    "The Attach file link doesn't respond."
+  ],
+  meaning: [
+    p("The control has no error message of its own. When the app can't save files through it, it shows as disabled instead. Microsoft documents this as a limitation of the classic control: uploading and deleting only work inside a form, and the form saves the files with the rest of the record.")
+  ],
+  causes: [
+    table(
+      ["Cause", "What you see", "Fix"],
+      ["The control isn't in a form", "Disabled while the app runs", "Add the Attachments field to an Edit form instead of copying the control onto the screen"],
+      ["The form is in View mode", "Disabled, with files still listed", "Set the form's **DefaultMode** to `FormMode.Edit` or `FormMode.New`, or use `EditForm(frmRequest)`"],
+      ["**Items** isn't the Attachments column", "Empty or disabled", "Set Items back to `Parent.Default`, the card's value from the list"],
+      ["The form isn't submitted", "Files appear in the control, then vanish", "Save with `SubmitForm(frmRequest)`. A Patch of the other fields doesn't save the files"],
+      ["Teams on Android or iOS", "Nothing can be uploaded or opened", "Use the app in Power Apps Mobile or a browser"],
+      ["The file is in OneDrive or other cloud storage", "The file can't be picked", "Download it to the device first"],
+      ["**MaxAttachments** reached", "The Attach file link is replaced by MaxAttachmentsText", "Raise MaxAttachments, or remove a file"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Check the control is inside an Edit form whose data source is the list or table.",
+      "Check the form's mode while the app runs, for example with a label set to `frmRequest.Mode = FormMode.View`. If it shows true, the form is only displaying the item.",
+      "Select the card's Attachments control and check **Items** is the card's own value, not a collection.",
+      "Save with SubmitForm, and confirm the count in **OnSuccess**, as below."
+    ),
+    code(`// Save button
+SubmitForm(frmRequest)
+
+// frmRequest.OnSuccess
+Notify(CountRows(frmRequest.LastSubmit.Attachments) & " files saved.")
+
+// frmRequest.OnFailure
+Notify("Not saved: " & frmRequest.Error, NotificationType.Error)`, "Save the attachments with the form")
+  ],
+  prevention: [
+    ul(
+      "Keep attachments in the form, and save the whole form with SubmitForm.",
+      "For photos that people browse or share, save them to a document library with a flow instead of as attachments.",
+      "Test in the places people will use the app, including Teams and the mobile app."
+    )
+  ],
+  faqs: [
+    {
+      question: "Why is the Attachments control disabled in Power Apps?",
+      answer: "The classic Attachments control only uploads and deletes files inside an Edit form. Outside a form, or in a form in View mode, it appears disabled."
+    },
+    {
+      question: "Why don't my attachments save to SharePoint?",
+      answer: "Files added to the control are only saved when the form is submitted. Save with SubmitForm. A Patch of the other columns doesn't send the files."
+    },
+    {
+      question: "Do attachments work in Power Apps in Teams?",
+      answer: "Not on phones. Microsoft says uploading and viewing attachments isn't supported when canvas apps run in Teams on Android or iOS."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: ["power-apps-attachment-control-guidance", "save-camera-photo-to-sharepoint-library-power-apps"],
+  relatedLinks: [
+    { href: "/guides/power-apps-save-photos-attachments-sharepoint", label: "Save photos and attachments to SharePoint" },
+    { href: "/guides/power-apps-patch-vs-submitform-vs-collect", label: "Patch, SubmitForm or Collect" }
+  ],
+  relatedErrors: ["network-error-patch-requested-operation-is-invalid"],
+  sources: [canvasDoc("controls/control-attachments", "Attachments control")]
+};
+
+// The message is the one users report from Power Apps (Power Apps community). Every cause and fix is from
+// the SaveData, LoadData and ClearData reference and "Develop offline-capable canvas apps", read 2026-11-29.
+
+const loadDataProblem: ErrorPage = {
+  product: "Power Apps",
+  published,
+  updated: published,
+  slug: "there-was-a-problem-loading-your-data-loaddata-power-apps",
+  message: "There was a problem loading your data",
+  title: "Fix \"There was a problem loading your data\" with LoadData and SaveData in Power Apps",
+  shortTitle: "LoadData: problem loading your data",
+  description: "Why LoadData or SaveData fails in a canvas app: nothing saved yet, testing in Studio, the 1 MB limit in a browser and Teams, names with characters that aren't allowed, and running out of memory on the device.",
+  keywords: [
+    "There was a problem loading your data",
+    "There was a problem saving your data",
+    "LoadData error Power Apps",
+    "SaveData error Power Apps",
+    "SaveData 1 MB limit",
+    "LoadData not working"
+  ],
+  quickAnswer: "LoadData fails when nothing has been saved under that name yet, so pass true as the third argument. Both functions fail in Power Apps Studio, where they aren't supported, so test in Power Apps Mobile. In a browser or Teams, SaveData is limited to 1 MB. Names can't contain * \" . ? : \\ < > | /. On a phone, very large collections can run out of memory.",
+  variants: [
+    "There was a problem saving your data",
+    "There was a problem saving your data. Name could be too long"
+  ],
+  meaning: [
+    p("SaveData writes a collection to the app host's storage on the device, and LoadData reads it back. These messages mean the read or write didn't happen. The formula itself may be fine: most causes are about where the app is running and how much is being saved.")
+  ],
+  causes: [
+    table(
+      ["Cause", "When it happens", "Fix"],
+      ["Nothing saved under that name yet", "The first time the app runs, or after ClearData", "`LoadData(colQueue, \"queue\", true)`. The third argument suppresses the error"],
+      ["Running in Studio", "While you author the app in a browser", "Publish and test in Power Apps Mobile"],
+      ["The 1 MB limit", "SaveData in a browser or in Teams, often with photos", "Save less, leave photos out, or use Power Apps Mobile"],
+      ["Characters that aren't allowed in the name", "A name such as `\"queue.v2\"` or `\"sites/all\"`", "Use letters and numbers only"],
+      ["Not enough memory on the device", "Large collections on phones. Expect 30 MB to 70 MB to be available", "Save only the columns and rows you need"]
+    ),
+    note("Some users saw \"There was a problem saving your data. Name could be too long\" after an app was saved with a particular authoring version, even with short names. If none of the causes above fit, try another authoring version in **Settings**, **Support**, then save and publish again.")
+  ],
+  fixes: [
+    code(`// App.OnStart
+If(
+    Connection.Connected,
+    ClearCollect(colSites, ShowColumns(Filter(Sites, Active), Title, Region));
+    SaveData(colSites, "sites"),
+    Clear(colSites);
+    LoadData(colSites, "sites", true)
+)`, "Load safely, and save only what you need"),
+    ul(
+      "Pass true to LoadData so a missing name isn't an error.",
+      "Use `ShowColumns` to save only the columns the app needs offline.",
+      "Clear the collection before LoadData. LoadData adds to what is already there.",
+      "Wrap SaveData in IfError and tell the user, so a failed save isn't silent: `IfError(SaveData(colQueue, \"queue\"), Notify(\"Couldn't save on this device.\", NotificationType.Error))`."
+    )
+  ],
+  prevention: [
+    ul(
+      "Test offline features in Power Apps Mobile on the kind of device your users have.",
+      "Keep photos out of saved collections, or keep only a few.",
+      "Don't save sensitive data in a browser, where it is stored as plain text."
+    )
+  ],
+  faqs: [
+    {
+      question: "Why does LoadData show an error the first time?",
+      answer: "Nothing has been saved under that name yet. Pass true as the third argument, LoadData(colQueue, \"queue\", true), and LoadData skips the error."
+    },
+    {
+      question: "Why doesn't SaveData work in Power Apps Studio?",
+      answer: "SaveData and LoadData aren't supported while you author the app in a browser. Publish the app and test it in Power Apps Mobile."
+    },
+    {
+      question: "What is the SaveData size limit?",
+      answer: "1 MB in a browser and in Teams. In Power Apps Mobile there's no fixed limit, but the data is held in memory, so test with realistic amounts."
+    }
+  ],
+  relatedTools: ["power-fx-formatter"],
+  relatedPatterns: ["power-apps-offline-savedata-loaddata"],
+  relatedLinks: [{ href: "/guides/power-apps-offline-savedata-loaddata", label: "Offline apps with SaveData and LoadData" }],
+  relatedErrors: [],
+  sources: [
+    powerFxDoc("reference/function-savedata-loaddata", "SaveData, LoadData and ClearData functions"),
+    canvasDoc("offline-apps", "Develop offline-capable canvas apps")
+  ]
+};
+
+// The message is the flow engine's wording, as reported by Power Automate users. Create CSV table and
+// Select behaviour is from Microsoft's "Use data operations" page, read 2026-11-29.
+
+const csvColumnsRequired: ErrorPage = {
+  product: "Power Automate",
+  published,
+  updated: published,
+  slug: "create-csv-table-columns-must-be-specified-power-automate",
+  message: "The property 'columns' must be specified unless the 'from' property value is an array of objects.",
+  title: "Fix \"The property 'columns' must be specified unless the 'from' property value is an array of objects\"",
+  shortTitle: "Create CSV table: columns must be specified",
+  description: "Why Create CSV table and Create HTML table refuse their input, how to tell whether From got text, an object or an array of plain values, and how to fix it with the value array, json() or Select.",
+  keywords: [
+    "The property 'columns' must be specified",
+    "Create CSV table error",
+    "Create HTML table error",
+    "from property value is an array of objects",
+    "Create CSV table from Get items",
+    "Power Automate CSV error"
+  ],
+  quickAnswer: "With Columns set to Automatic, Create CSV table and Create HTML table need an array of objects, because they take the headers from the objects' keys. Their From got something else: nothing, the whole body of an action instead of its value array, text that looks like JSON, or an array of plain values such as names. Pass the value array, wrap text in json(), or shape the data with Select first. Setting Columns to Custom also works when you can name the columns yourself.",
+  variants: [
+    "The 'from' property value in the 'table' action inputs is of type 'Null'. The value must be of type 'Array'.",
+    "The 'from' property value in the 'table' action inputs is of type 'String'. The value must be of type 'Array'.",
+    "The 'from' property value in the 'table' action inputs is of type 'Object'. The value must be of type 'Array'."
+  ],
+  meaning: [
+    p("Both table actions build a header row and one row per item. In Automatic mode they read the headers from the keys of the first objects, so the input has to be a list of objects. When it isn't, they can't work out the columns, and say so.")
+  ],
+  causes: [
+    table(
+      ["What From got", "Example", "Fix"],
+      ["The whole response of Get items", "`body('Get_items')`, an object with a `value` inside", "Use `body('Get_items')?['value']`, the **value** dynamic content"],
+      ["Text that looks like JSON", "A Compose, variable or trigger input holding `[{\"Title\": ...}]` as text", "`json(outputs('Compose'))`"],
+      ["An array of plain values", "A Select in text mode, or `split()`, giving `[\"Sam\", \"Ana\"]`", "Use Select with key and value pairs, or set Columns to Custom"],
+      ["Nothing at all (Null)", "A trigger input or property that was empty when the flow ran, such as a test run with no data", "Run it with real data, or default it: `coalesce(triggerBody()?['rows'], json('[]'))`"],
+      ["Something empty or broken", "A string edited with replace() that no longer forms a list", "Build the array with actions such as Select and Union instead of editing text"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Open the failed run and look at the table action's **From** input.",
+      "If it starts with `{`, it's an object: pick the array inside it, usually `value`.",
+      "If it is shown in quotes, it's text: wrap the expression in `json()`.",
+      "If it's a list of values rather than of `{...}` objects, add a Select that maps each value to a named key."
+    ),
+    code(`// Get items: give the table its value array
+@{body('Get_items')?['value']}
+
+// Text that holds JSON
+@{json(triggerBody()?['text'])}
+
+// Select map, from an array of names
+From: @{variables('names')}
+Map:  Name -> @{item()}`, "The usual fixes"),
+    tool("parse-json-schema-generator", "Paste a sample of the data to see its shape, and whether it's an object or an array, before you wire it up.")
+  ],
+  prevention: [
+    ul(
+      "Put a Select in front of Create CSV table or Create HTML table. It fixes the shape and the column names at the same time.",
+      "Pick dynamic content called value, or the action's array output, rather than its whole body."
+    )
+  ],
+  faqs: [
+    {
+      question: "How do I use Get items with Create CSV table?",
+      answer: "Give it the value array, body('Get_items')?['value'], or better, the output of a Select that picks and flattens the columns you want."
+    },
+    {
+      question: "What does Custom columns do in Create CSV table?",
+      answer: "You name each header and the value for it, written with item(). The action then doesn't need to read headers from the objects, so it accepts more kinds of arrays."
+    }
+  ],
+  relatedTools: ["parse-json-schema-generator", "power-automate-expression-builder"],
+  relatedPatterns: ["export-collection-to-csv-power-apps"],
+  relatedLinks: [
+    { href: "/guides/power-automate-export-sharepoint-list-csv", label: "Export a SharePoint list to CSV" },
+    { href: "/guides/power-automate-parse-json-guide", label: "Parse JSON in Power Automate" }
+  ],
+  relatedErrors: [],
+  sources: [automateDoc("data-operations", "Use data operations")]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired];
