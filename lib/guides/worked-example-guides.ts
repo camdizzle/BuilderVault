@@ -879,3 +879,147 @@ export const adaptiveCardApprovalWorkedExample: Guide = {
     automateDoc("limits-and-config", "Limits and configuration in Power Automate")
   ]
 };
+
+// Form to PDF example. Checked against the OneDrive for Business connector reference (Convert file),
+// Microsoft Graph's list of formats that convert to PDF (htm and html included), and the PDF function
+// page (experimental) on 2026-11-29.
+
+const pdfHtml = `<html>
+<head>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; font-size: 11pt; color: #222; }
+  h1 { font-size: 18pt; margin-bottom: 4pt; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12pt; }
+  td { border-bottom: 1px solid #ccc; padding: 6pt 4pt; vertical-align: top; }
+  td.label { width: 35%; color: #555; }
+</style>
+</head>
+<body>
+  <h1>Equipment request @{outputs('Get_item')?['body/Title']}</h1>
+  <p>Generated @{formatDateTime(convertFromUtc(utcNow(), 'GMT Standard Time'), 'd MMMM yyyy HH:mm')}</p>
+  <table>
+    <tr><td class="label">Requested by</td><td>@{outputs('Get_item')?['body/Author/DisplayName']}</td></tr>
+    <tr><td class="label">Status</td><td>@{outputs('Get_item')?['body/Status/Value']}</td></tr>
+    <tr><td class="label">Cost</td><td>@{formatNumber(outputs('Get_item')?['body/Cost'], 'C2', 'en-GB')}</td></tr>
+    <tr><td class="label">Needed by</td><td>@{formatDateTime(outputs('Get_item')?['body/DueDate'], 'd MMMM yyyy')}</td></tr>
+    <tr><td class="label">Reason</td><td>@{outputs('Get_item')?['body/Reason']}</td></tr>
+  </table>
+</body>
+</html>`;
+
+export const formToPdfWorkedExample: Guide = {
+  slug: "worked-example-power-apps-form-to-pdf",
+  title: "Worked example: turn a Power Apps request into a PDF with standard connectors",
+  shortTitle: "Power Apps form to PDF, worked example",
+  description: "Make a PDF of a SharePoint request from a button in Power Apps: a flow builds an HTML page from the item, OneDrive converts it to PDF, and the PDF is saved to a library and emailed, all with standard licences. With the experimental PDF function as the alternative.",
+  eyebrow: "Worked examples",
+  keywords: [
+    "Power Apps create PDF",
+    "Power Apps form to PDF",
+    "Power Automate HTML to PDF",
+    "OneDrive convert file PDF",
+    "Power Automate create PDF without premium",
+    "Power Apps PDF function"
+  ],
+  published: "2026-11-29",
+  updated: "2026-11-29",
+  quickAnswer: "Call a flow from the button with the item's ID. In the flow, get the item, build an HTML page from its values in a Compose, save it to OneDrive for Business as an .html file, use OneDrive's Convert file with target type PDF, then save the PDF to SharePoint, email it, and delete the HTML file. Every connector in it is standard. The Power Apps PDF function can make a PDF of a screen without a flow, but it is still experimental.",
+  sections: [
+    section(
+      "scenario",
+      "What we're building",
+      p("Approved equipment requests need a PDF for the finance team's records. In the Equipment Requests app, a **Create PDF** button on the details screen should save a tidy one-page PDF of the request to a **Request PDFs** library and email it to finance."),
+      table(
+        ["Option", "Licence", "Good for", "Watch out for"],
+        ["HTML converted by OneDrive (this example)", "Standard", "Text and tables laid out the way you choose", "You write the layout as HTML"],
+        ["Populate a Word template, then convert", "Premium", "Documents that must match a Word design", "The Word Online (Business) template action needs a premium licence"],
+        ["The PDF function in Power Apps", "Standard", "A quick copy of what is on screen", "Experimental: off by default and not meant for production"]
+      )
+    ),
+    section(
+      "flow",
+      "Step 1: Build the flow",
+      p("Create an instant flow with the **Power Apps (V2)** trigger, named `RequestPDF`, and add a **Number** input named `RequestID`. Then add these actions:"),
+      table(
+        ["Action", "Settings"],
+        ["SharePoint: **Get item**", "Site and list of Equipment Requests. **Id**: the `RequestID` input"],
+        ["Data Operation: **Compose**, renamed `Compose HTML`", "The HTML below"],
+        ["OneDrive for Business: **Create file**", "**Folder Path**: `/PDF work`. **File Name**: `REQ-@{triggerBody()?['number']}.html`. **File Content**: the output of Compose HTML"],
+        ["OneDrive for Business: **Convert file**", "**File**: the **Id** from Create file. **Target type**: PDF"],
+        ["SharePoint: **Create file**", "**Folder Path**: `/Request PDFs`. **File Name**: `REQ-@{triggerBody()?['number']}.pdf`. **File Content**: the **File content** from Convert file"],
+        ["Office 365 Outlook: **Send an email (V2)**", "To the finance mailbox, with an attachment: name `REQ-@{triggerBody()?['number']}.pdf`, content from Convert file"],
+        ["OneDrive for Business: **Delete file**", "**File**: the **Id** from Create file, so the HTML doesn't pile up"],
+        ["**Respond to a Power App or flow**", "A text output named `filename` with the PDF's file name"]
+      ),
+      note("The trigger input's internal name may be `number` rather than `RequestID`. Pick it from dynamic content rather than typing the expression, and the designer writes the right one.")
+    ),
+    section(
+      "html",
+      "Step 2: Write the page as HTML",
+      p("Convert file turns HTML into PDF, so the layout is a small web page. Keep the styles in a `<style>` block in the page and use simple tables, which convert reliably:"),
+      code(pdfHtml, "Compose HTML"),
+      ul(
+        "Choice and person columns need the part inside them, such as `Status/Value` and `Author/DisplayName`, the same as anywhere else in a flow.",
+        "Dates from SharePoint are UTC. `convertFromUtc` turns the generated time into the reader's time zone.",
+        "Long text from a multiple lines of text column may contain characters that HTML treats as markup. If people can type `<` or `&`, wrap the value in `replace(replace(..., '&', '&amp;'), '<', '&lt;')`."
+      ),
+      tool("date-format-tester", "Check a formatDateTime format string, such as 'd MMMM yyyy', against a sample date before you put it in the page.")
+    ),
+    section(
+      "app",
+      "Step 3: Call it from the app",
+      p("In Power Apps, add the flow from the **Power Automate** pane, then set the button's **OnSelect**:"),
+      code(`Set(varPdf, RequestPDF.Run(galRequests.Selected.ID));
+Notify(
+    "Saved " & varPdf.filename & " to Request PDFs and emailed it to finance.",
+    NotificationType.Success
+)`, "Create PDF button"),
+      ul(
+        "If people tend to click twice, put `Set(varPdfRunning, true);` before the Run and `Set(varPdfRunning, false)` after it, and set the button's **DisplayMode** to `If(varPdfRunning, DisplayMode.Disabled, DisplayMode.Edit)`.",
+        "The app waits while the flow runs. A flow that responds to Power Apps must do so within 120 seconds, which this one does comfortably.",
+        "If you change the flow's inputs or outputs, remove the flow from the app and add it again so Power Apps picks up the new shape."
+      )
+    ),
+    section(
+      "pdf-function",
+      "The alternative: the PDF function",
+      p("Power Apps also has a `PDF` function that turns a screen, a container or a gallery into a PDF on the device, with no flow:"),
+      code(`Set(varPdfFile, PDF(conRequestDetails, {Size: PaperSize.A4, ExpandContainers: true}))`, "PDF function (experimental)"),
+      p("It is quick for a copy of what the user sees, but it is an experimental feature: it is off until you turn it on in **Settings**, **Upcoming features**, **Experimental**, and Microsoft says experimental features aren't meant for production. It also only captures the current screen and runs on the user's device, so large PDFs can be slow on phones. For records that finance relies on, the flow above is the safer choice.")
+    ),
+    section(
+      "check",
+      "Step 4: Check it",
+      ul(
+        "Press **Create PDF** on a request. The notification shows the file name, the PDF appears in Request PDFs, and finance gets the email.",
+        "Open the PDF and check dates, currency and a long reason on more than one line.",
+        "Check the **PDF work** folder in OneDrive is empty afterwards. If the flow failed between Create file and Delete file, an .html file is left behind there."
+      )
+    )
+  ],
+  faqs: [
+    {
+      question: "How do I create a PDF from Power Apps without a premium licence?",
+      answer: "Send the record's ID to a flow. The flow builds an HTML page from the record, saves it to OneDrive for Business, converts it with Convert file and target type PDF, and saves or emails the result. SharePoint, OneDrive for Business and Outlook are standard connectors."
+    },
+    {
+      question: "Can OneDrive convert HTML to PDF in Power Automate?",
+      answer: "Yes. The OneDrive for Business Convert file action converts .htm and .html files, among many other formats, to PDF. Create the HTML file first, then convert it by its Id."
+    },
+    {
+      question: "Is the Power Apps PDF function ready for production?",
+      answer: "Not yet. It is an experimental feature that is off by default, and Microsoft says experimental features aren't meant for production use."
+    }
+  ],
+  relatedTools: ["date-format-tester"],
+  relatedPatterns: ["populate-word-template-convert-pdf-power-automate", "power-apps-pdf-function-generate-pdf-screen"],
+  relatedLinks: [
+    { href: "/guides/power-automate-choice-person-lookup-values", label: "Read choice, person and lookup values in a flow" },
+    { href: "/errors/responsetimeout-power-apps-flow-120-seconds", label: "Fix: flow didn't respond within 120 seconds" }
+  ],
+  sources: [
+    learnDoc("connectors/onedriveforbusiness", "OneDrive for Business connector reference"),
+    learnDoc("graph/api/driveitem-get-content-format", "Convert to other formats (Microsoft Graph)"),
+    powerFxDoc("reference/function-pdf", "PDF function (experimental)")
+  ]
+};
