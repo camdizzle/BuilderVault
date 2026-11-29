@@ -1,3 +1,4 @@
+import { currentUserGuide, responsiveContainersGuide, tryCatchScopeGuide } from "./scope-layout-user-guides";
 import { barcodeReaderGuide, componentLibrariesGuide, doUntilGuide } from "./library-loop-scanner-guides";
 import { childFlowsGuide, printFunctionGuide, sharePointHttpRequestGuide } from "./child-print-http-guides";
 import { commonErrorsGuide, delegationWarningGuide, formatFormulasGuide, missingBracketGuide } from "./formatter-guides-1";
@@ -94,6 +95,9 @@ export const guides: Guide[] = [
   componentLibrariesGuide,
   doUntilGuide,
   barcodeReaderGuide,
+  tryCatchScopeGuide,
+  responsiveContainersGuide,
+  currentUserGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
