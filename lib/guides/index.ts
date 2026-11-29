@@ -1,3 +1,4 @@
+import { businessRulesGuide, officeScriptsGuide, powerPagesGettingStartedGuide } from "./pages-rules-scripts-guides";
 import { desktopFlowsBasicsGuide, securityRolesCanvasGuide, sharePointListFormGuide } from "./form-role-desktop-guides";
 import { currentUserGuide, responsiveContainersGuide, tryCatchScopeGuide } from "./scope-layout-user-guides";
 import { barcodeReaderGuide, componentLibrariesGuide, doUntilGuide } from "./library-loop-scanner-guides";
@@ -102,6 +103,9 @@ export const guides: Guide[] = [
   sharePointListFormGuide,
   securityRolesCanvasGuide,
   desktopFlowsBasicsGuide,
+  powerPagesGettingStartedGuide,
+  businessRulesGuide,
+  officeScriptsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
