@@ -657,7 +657,7 @@ Sum(Filter(Requests, Status.Value = "Open"), Cost)`, "With your own names"),
       table(
         ["Part", "Result"],
         ["`Filter`", "Delegated"],
-        ["`Sum`", "Problem: Sum is not delegated to SharePoint list. It only totals the rows the app loaded, 500 by default and at most 2,000, and ignores the rest without an error."]
+        ["`Sum`", "Problem: Sum is not delegated to SharePoint list. It only totals the rows the app loaded, 500 by default and at most 10,000, and ignores the rest without an error."]
       ),
       p("The checker's fix is to keep a running total in a column, or total a filtered set that is known to be small. Open requests are usually a short list, so this total is fine while it stays under the app's data row limit. A year-to-date total of every request isn't, and belongs in a flow that writes the total to a column or a summary list."),
       tool("power-apps-delegation-checker", "Paste a formula and pick SharePoint, Dataverse or SQL Server to see which parts are sent to the data source and which only see the first rows.")

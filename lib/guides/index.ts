@@ -17,6 +17,7 @@ import { chooseDataSourceGuide, firstCanvasAppGuide, shareAppGuide } from "./bas
 import { firstFlowGuide, modelDrivenVsCanvasGuide } from "./basics-guides-2";
 import { dataverseDelegationGuide, excelDelegationGuide, sharePointDelegationGuide, sqlDelegationGuide } from "./delegation-guides";
 import { connectionReferencesEnvironmentVariablesGuide, managedVsUnmanagedGuide, pipelinesGuide } from "./alm-guides";
+import { textFunctionsGuide } from "./text-guides";
 import { excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
 import type { Guide } from "./types";
 
@@ -71,6 +72,7 @@ export const guides: Guide[] = [
   connectionReferencesEnvironmentVariablesGuide,
   managedVsUnmanagedGuide,
   pipelinesGuide,
+  textFunctionsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
