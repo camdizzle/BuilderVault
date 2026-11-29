@@ -495,6 +495,10 @@ button {
   padding: 22px;
 }
 
+.tool-panel > * {
+  min-width: 0;
+}
+
 .tool-panel .field span {
   color: #25342e;
   font-size: 0.85rem;
