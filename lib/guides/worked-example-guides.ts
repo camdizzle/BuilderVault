@@ -720,3 +720,162 @@ varIsAdmin = !IsBlank(LookUp(Admins, Email = User().Email));`, "App.Formulas"),
     powerFxDoc("reference/operators", "Operators and identifiers")
   ]
 };
+
+// Adaptive card approval example. The card JSON and response expressions below are what
+// lib/tools/adaptive-card.ts produces for these inputs.
+
+const approvalCard = `{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Approval needed: @{triggerBody()?['Title']}",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "@{triggerBody()?['Author']?['DisplayName']} submitted a request that needs your decision.",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Request", "value": "@{triggerBody()?['Title']}" },
+        { "title": "Requested by", "value": "@{triggerBody()?['Author']?['DisplayName']}" },
+        { "title": "Cost", "value": "@{formatNumber(triggerBody()?['Cost'], 'C2', 'en-GB')}" },
+        { "title": "Needed by", "value": "@{formatDateTime(triggerBody()?['DueDate'], 'MMM d, yyyy')}" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "comment",
+      "label": "Comment",
+      "placeholder": "Add a comment",
+      "isMultiline": true
+    }
+  ],
+  "actions": [
+    { "type": "Action.Submit", "title": "Approve", "data": { "decision": "Approve" } },
+    { "type": "Action.Submit", "title": "Reject", "data": { "decision": "Reject" } },
+    { "type": "Action.OpenUrl", "title": "View item", "url": "@{triggerBody()?['{Link}']}" }
+  ]
+}`;
+
+export const adaptiveCardApprovalWorkedExample: Guide = {
+  slug: "worked-example-adaptive-card-approval-teams",
+  title: "Worked example: approve a request from a Teams card, with a comment and a timeout",
+  shortTitle: "Adaptive card approval in Teams, worked example",
+  description: "Build a Teams approval card for an equipment request with the adaptive card builder, send it to the requester's manager, read the button and comment from the reply, update the card after it is answered, and handle a manager who never responds.",
+  eyebrow: "Worked examples",
+  keywords: [
+    "adaptive card approval Teams Power Automate",
+    "Post adaptive card and wait for a response",
+    "adaptive card approve reject buttons",
+    "adaptive card comment Power Automate",
+    "adaptive card timeout Power Automate",
+    "adaptive card vs approvals"
+  ],
+  published: "2026-11-29",
+  updated: "2026-11-29",
+  quickAnswer: "Build the card in the adaptive card builder with Approve and Reject buttons, a comment box and a View item link, then paste its JSON into Post adaptive card and wait for a response, sent to the manager in a chat with the Flow bot. Read the button with body(...)?['data']?['decision'] and the comment with ?['data']?['comment']. Fill in Update message so the card changes once answered, and set a timeout on the action with a branch that runs after it times out.",
+  sections: [
+    section(
+      "scenario",
+      "The flow",
+      p("Staff add equipment requests to the SharePoint list Equipment Requests, with a **Title**, a **Cost** number column and a **DueDate** column. Each request needs the requester's manager to approve it. The manager should be able to do that in Teams without opening another app, and add a reason when they reject it."),
+      p("The flow is: **When an item is created**, then **Office 365 Users: Get manager (V2)** for the item's author, then the card, then update the item with the decision."),
+      note("If you need several approvers, an audit trail in the Approvals app, or reminders handled for you, the Approvals connector is the better fit. See [Power Automate approvals](/guides/power-automate-approvals-quick-start). An adaptive card fits when you want your own layout and inputs, and one person's answer is enough.")
+    ),
+    section(
+      "build",
+      "Step 1: Build the card",
+      p("In the [adaptive card builder](/tools/adaptive-card-preview-snippets), choose the **Approval request** layout. It fills the title, message and facts with SharePoint trigger values. Add two facts and the link:"),
+      table(
+        ["Field", "Value"],
+        ["Facts (added)", "`Cost|@{formatNumber(triggerBody()?['Cost'], 'C2', 'en-GB')}` and the Needed by line the layout already has"],
+        ["Buttons", "`Approve` and `Reject`, one per line"],
+        ["Include a comment box", "On"],
+        ["View item link", "`@{triggerBody()?['{Link}']}`, the item's address from the trigger"]
+      ),
+      p("The builder writes this card:"),
+      code(approvalCard, "Adaptive Card JSON (version 1.4)"),
+      ul(
+        "Each button is an `Action.Submit` with `decision` in its data, so the flow can tell which one was pressed.",
+        "The comment box has the id `comment`, which is the name the flow reads it by.",
+        "`View item` is an `Action.OpenUrl`. It opens the item and doesn't submit the card."
+      ),
+      tool("adaptive-card-preview-snippets", "Start from an approval, notification or review layout, edit the text, facts and buttons, preview the card, and copy the JSON and the expressions that read the response.")
+    ),
+    section(
+      "send",
+      "Step 2: Send it and wait",
+      p("Add **Microsoft Teams: Post adaptive card and wait for a response**. Post as **Flow bot**, post in **Chat with Flow bot**, and set **Recipient** to the manager's email from Get manager (V2). Paste the card JSON into **Message**."),
+      p("Fill in **Update message** with something like `Answered by the approver. You can close this card.` and set **Should update card** to **Yes**. Without them, the card goes back to how it looked and invites a second click, which is ignored: a wait for a response card only takes the first answer."),
+      p("The builder also gives the expressions for reading the answer:"),
+      table(
+        ["Value", "Expression"],
+        ["Button chosen", "`body('Post_adaptive_card_and_wait_for_a_response')?['data']?['decision']`"],
+        ["Comment", "`body('Post_adaptive_card_and_wait_for_a_response')?['data']?['comment']`"],
+        ["Who responded", "`body('Post_adaptive_card_and_wait_for_a_response')?['responder']?['displayName']`"]
+      ),
+      p("If you rename the action, the name inside `body('...')` changes with it, with spaces as underscores. Type the new name into the builder's action name box to get matching expressions.")
+    ),
+    section(
+      "decide",
+      "Step 3: Act on the decision",
+      p("Add a **Condition**: the button chosen expression **is equal to** `Approve`. In each branch, **Update item** on the same list:"),
+      table(
+        ["Column", "If yes", "If no"],
+        ["Status", "Approved", "Rejected"],
+        ["Approver comment", "The comment expression", "The comment expression"],
+        ["Decided by", "The who responded expression", "The who responded expression"]
+      ),
+      p("Then email or message the requester with the outcome and the comment. If an approved request should start another flow, such as issuing an asset tag, let the Status change trigger it, as in [the trigger condition worked example](/guides/worked-example-trigger-condition-parse-json-asset-tag-flow).")
+    ),
+    section(
+      "timeout",
+      "Step 4: Handle no answer",
+      p("A flow run can wait for up to 30 days, and a card that is never answered keeps it waiting until then. Set a shorter limit on the card action itself: open its **Settings** and set **Timeout** to an ISO 8601 duration such as `P3D` for three days."),
+      p("Add a parallel step after the card, such as **Send an email** to the requester and the manager, and in its **Configure run after** tick only **has timed out**. That branch runs only when nobody answered in time. The normal branch keeps **is successful**."),
+      note("If the action times out, its outputs are empty, so the Condition branch is skipped and the item stays as it was. The timeout email is the only signal, so say in it what the requester should do next.")
+    ),
+    section(
+      "check",
+      "Step 5: Check it",
+      ul(
+        "Add a request as yourself with a manager set in Microsoft Entra ID. The manager gets a chat from the Flow bot with the card.",
+        "Reject it with a comment. The card changes to the update message, the item shows Rejected with the comment, and the requester hears back.",
+        "Set the timeout to `PT5M` for a test, ignore the card, and check that the timeout email arrives. Then set it back."
+      )
+    )
+  ],
+  faqs: [
+    {
+      question: "How do I read which button was pressed on an adaptive card in Power Automate?",
+      answer: "Give each Action.Submit button a data value, such as {\"decision\": \"Approve\"}. After Post adaptive card and wait for a response, read it from the action's body as ?['data']?['decision']. The adaptive card builder writes the full expression for you."
+    },
+    {
+      question: "Can more than one person answer the same adaptive card?",
+      answer: "No. A card from a wait for a response action takes the first answer, the flow continues, and later submissions are ignored. Use the Approvals connector when you need several approvers."
+    },
+    {
+      question: "How do I stop an adaptive card waiting forever?",
+      answer: "Set a Timeout on the action in its Settings, such as P3D, and add a step whose Configure run after is set to has timed out, to notify someone when nobody answers."
+    }
+  ],
+  relatedTools: ["adaptive-card-preview-snippets"],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/cheat-sheets/adaptive-card-payload-cheat-sheet", label: "Adaptive card payload cheat sheet" },
+    { href: "/guides/power-automate-approvals-quick-start", label: "Power Automate approvals" }
+  ],
+  sources: [
+    automateDoc("overview-adaptive-cards", "Overview of adaptive cards for Microsoft Teams"),
+    automateDoc("create-adaptive-cards", "Create your first adaptive card"),
+    automateDoc("limits-and-config", "Limits and configuration in Power Automate")
+  ]
+};
