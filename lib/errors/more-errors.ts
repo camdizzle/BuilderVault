@@ -694,4 +694,142 @@ const sharePointFileExists: ErrorPage = {
   sources: [learnDoc("connectors/sharepointonline", "SharePoint connector reference")]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists];
+const childEmbeddedConnections: ErrorPage = {
+  product: "Power Automate",
+  published,
+  updated: published,
+  slug: "child-workflows-only-support-embedded-connections",
+  message: "Workflow cannot be used as a child workflow because child workflows only support embedded connections.",
+  title: "Fix \"child workflows only support embedded connections\" in Run a Child Flow",
+  shortTitle: "Child workflows only support embedded connections",
+  description: "Why a parent flow can't save or run Run a Child Flow when the child uses run-only user connections, and how to set the child's connections to Use this connection.",
+  keywords: [
+    "child workflows only support embedded connections",
+    "Workflow cannot be used as a child workflow",
+    "Run a Child Flow error",
+    "Update the child flow for action to not use run-only user connections",
+    "Power Automate child flow connections"
+  ],
+  quickAnswer: "The child flow is set to use connections provided by the run-only user, and a parent can't pass its connections down. Open the child flow's details page, select Edit on Run only users, change each connection to Use this connection, and save. Then save or run the parent again.",
+  variants: ["Update the child flow for action to not use run-only user connections."],
+  meaning: [
+    p("A child flow runs with connections stored in the child itself, which Microsoft calls embedded connections. When a connection in the child is set to **Provided by run-only user**, there's nothing for the parent to use, so the flow can't be called as a child. The second message is how the Flow Checker in the parent reports the same problem.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Fix"],
+      ["A connection under Run only users is Provided by run-only user", "Change it to Use this connection"],
+      ["The child was first built for a Power Apps button, where run-only connections are common", "Keep a separate copy for the app, or switch it to embedded connections"],
+      ["A new connector was added to the child after it was set up", "Check Run only users again, since each connection has its own setting"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Open the child flow's details page.",
+      "In the **Run only users** card, select **Edit**.",
+      "For every connection listed, choose **Use this connection** and pick a connection.",
+      "Select **Save**, then save or rerun the parent flow."
+    ),
+    note("Built-in actions and the Dataverse connector don't need this change. Everything else does."),
+    p("The child now acts as the owner of those connections. Use a service account's connection if the steps shouldn't depend on one person.")
+  ],
+  prevention: [
+    ul(
+      "Set up Run only users when you first build a child flow, before adding it to a parent.",
+      "Use connection references in the solution so each environment can map them to the right connection on import."
+    ),
+    tool("deployment-settings-generator", "Write the deployment settings file that maps the child's connection references in each environment.")
+  ],
+  faqs: [
+    {
+      question: "What is an embedded connection in Power Automate?",
+      answer: "A connection saved in the flow itself, set to Use this connection under Run only users. Child flows can only use these, because the parent can't hand them its own connections."
+    },
+    {
+      question: "Can a child flow run as the user who started the parent?",
+      answer: "No. The child uses its embedded connections, so it acts as the owner of those connections."
+    }
+  ],
+  relatedTools: ["deployment-settings-generator"],
+  relatedPatterns: [],
+  relatedLinks: [{ href: "/guides/power-automate-child-flows-run-a-child-flow", label: "Child flows with Run a Child Flow" }],
+  relatedErrors: ["missingconnectionreference-connection-reference-was-not-given-by-invoker", "invokerconnectionoverridefailed-power-apps-flow"],
+  sources: [automateDoc("create-child-flows", "Create child flows")]
+};
+
+const spRestPropertyMissing: ErrorPage = {
+  product: "Power Automate",
+  published,
+  updated: published,
+  slug: "sharepoint-rest-property-does-not-exist-on-type",
+  message: "The property 'Status' does not exist on type 'SP.Data.RequestsListItem'. Make sure to only use property names that are defined by the type.",
+  title: "Fix \"The property does not exist on type\" in Send an HTTP request to SharePoint",
+  shortTitle: "SharePoint REST: the property does not exist on type",
+  description: "Why a SharePoint REST create or update fails with \"The property ... does not exist on type\", and how to fix the column name, the __metadata block or the JSON style.",
+  keywords: [
+    "The property does not exist on type SP.Data",
+    "Make sure to only use property names that are defined by the type",
+    "Send an HTTP request to SharePoint property does not exist",
+    "SharePoint REST update item error",
+    "__metadata type SharePoint REST"
+  ],
+  quickAnswer: "The body uses a name SharePoint doesn't know for that type. Usually it's a display name instead of the internal name, such as Request Number instead of Request_x0020_Number, or a lookup or person column without Id on the end. It also happens when __metadata is written with one underscore. Use the column's internal name, and make the body match the odata style in your headers.",
+  variants: [
+    "The property '_metadata' does not exist on type 'SP.Data.RequestsListItem'. Make sure to only use property names that are defined by the type.",
+    "The property 'Title' does not exist on type 'SP.List'. Make sure to only use property names that are defined by the type."
+  ],
+  meaning: [
+    p("SharePoint checks every name in the JSON body against the type it's creating or updating. For list items the type is named after the list, such as `SP.Data.RequestsListItem`. Any name that isn't a field of that type stops the request, and the message names the first one it found.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Example", "Fix"],
+      ["A display name", "`Request Number`", "Use the internal name, such as `Request_x0020_Number`"],
+      ["A lookup or person column by its plain name", "`AssignedTo`", "Send the ID in `AssignedToId`"],
+      ["One underscore in metadata", "`_metadata`", "Write `__metadata`, with two underscores"],
+      ["`__metadata` with nometadata headers", "Content-Type `odata=nometadata` and a `__metadata` block", "Drop the block, or switch both headers to `odata=verbose`"],
+      ["The wrong type in `__metadata`", "A type built from a list's new name", "Read `ListItemEntityTypeFullName` from the list"],
+      ["A column from another list or a deleted column", "A name copied from a different flow", "Check the list's fields"]
+    )
+  ],
+  fixes: [
+    code(`// Find the internal names
+GET _api/web/lists/getbytitle('Requests')/fields?$select=Title,InternalName&$filter=Hidden eq false
+
+// Find the item type (for odata=verbose)
+GET _api/web/lists/getbytitle('Requests')?$select=ListItemEntityTypeFullName`, "Two GET requests"),
+    code(`{
+  "Request_x0020_Number": "REQ-0042",
+  "AssignedToId": 12
+}`, "A nometadata body with internal names"),
+    tool("sharepoint-internal-name-helper", "Turn a display name into the internal name SharePoint usually gives it.")
+  ],
+  prevention: [
+    ul(
+      "Use the same odata style in Accept and Content-Type.",
+      "Copy internal names from the list's fields rather than typing them from the form.",
+      "Build the request with a tool and test it on one item first."
+    ),
+    tool("sharepoint-http-request-builder", "Build the method, Uri, headers and body for a SharePoint REST call.")
+  ],
+  faqs: [
+    {
+      question: "How do I find a SharePoint column's internal name?",
+      answer: "Open the column's settings in the list and look at the end of the page URL after Field=, or send a GET request to the list's fields and read InternalName."
+    },
+    {
+      question: "Do I need __metadata in the body?",
+      answer: "Only with odata=verbose. With Accept and Content-Type set to application/json;odata=nometadata, leave it out."
+    }
+  ],
+  relatedTools: ["sharepoint-http-request-builder", "sharepoint-internal-name-helper"],
+  relatedPatterns: ["send-http-request-to-sharepoint-power-automate"],
+  relatedLinks: [{ href: "/guides/power-automate-send-http-request-to-sharepoint", label: "Send an HTTP request to SharePoint" }],
+  relatedErrors: ["column-does-not-exist-deleted-by-another-user"],
+  sources: [
+    learnDoc("sharepoint/dev/sp-add-ins/working-with-lists-and-list-items-with-rest", "Working with lists and list items with REST"),
+    learnDoc("sharepoint/dev/business-apps/power-automate/guidance/working-with-send-sp-http-request", "Working with the SharePoint Send HTTP Request flow action")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing];

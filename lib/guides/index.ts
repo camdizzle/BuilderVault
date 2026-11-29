@@ -1,3 +1,4 @@
+import { childFlowsGuide, printFunctionGuide, sharePointHttpRequestGuide } from "./child-print-http-guides";
 import { commonErrorsGuide, delegationWarningGuide, formatFormulasGuide, missingBracketGuide } from "./formatter-guides-1";
 import { excelUsersGuide, nestedIfGuide, separatorsGuide, slowFormulasGuide } from "./formatter-guides-2";
 import { dataverseFilterRowsGuide, filterByDateGuide, getItemsFilterQueryGuide, triggerConditionsGuide, whereToFilterGuide } from "./flow-guides-1";
@@ -86,6 +87,9 @@ export const guides: Guide[] = [
   sharePointToCsvGuide,
   sendEmailFromPowerAppsGuide,
   copyMoveSharePointFilesGuide,
+  childFlowsGuide,
+  printFunctionGuide,
+  sharePointHttpRequestGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
