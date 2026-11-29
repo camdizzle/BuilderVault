@@ -1,3 +1,4 @@
+import { desktopFlowsBasicsGuide, securityRolesCanvasGuide, sharePointListFormGuide } from "./form-role-desktop-guides";
 import { currentUserGuide, responsiveContainersGuide, tryCatchScopeGuide } from "./scope-layout-user-guides";
 import { barcodeReaderGuide, componentLibrariesGuide, doUntilGuide } from "./library-loop-scanner-guides";
 import { childFlowsGuide, printFunctionGuide, sharePointHttpRequestGuide } from "./child-print-http-guides";
@@ -98,6 +99,9 @@ export const guides: Guide[] = [
   tryCatchScopeGuide,
   responsiveContainersGuide,
   currentUserGuide,
+  sharePointListFormGuide,
+  securityRolesCanvasGuide,
+  desktopFlowsBasicsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,

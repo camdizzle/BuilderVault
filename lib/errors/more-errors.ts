@@ -832,4 +832,61 @@ GET _api/web/lists/getbytitle('Requests')?$select=ListItemEntityTypeFullName`, "
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing];
+const rdpConsentRequired: ErrorPage = {
+  product: "Desktop flows",
+  published: "2026-11-29",
+  updated: "2026-11-29",
+  slug: "msentraremotedesktopappconsentrequired-desktop-flow",
+  message: "MSEntraRemoteDesktopAppConsentRequired",
+  title: "Fix the remote desktop app consent error in an unattended desktop flow",
+  shortTitle: "Desktop flow: remote desktop app consent required",
+  description: "Why an unattended desktop flow fails with a remote desktop app consent error when it signs in with Microsoft Entra ID, and the two admin settings that fix it.",
+  keywords: [
+    "MSEntraRemoteDesktopAppConsentRequired",
+    "unattended desktop flow Entra ID consent",
+    "desktop flow certificate based authentication",
+    "desktop flow NLA Microsoft Entra",
+    "Power Automate unattended RDP consent"
+  ],
+  quickAnswer: "Unattended runs sign in to the machine through a remote desktop session. When that sign-in uses Microsoft Entra ID, with certificate-based authentication or a username and password with Network Level Authentication, Windows asks for consent to the remote desktop app, and nobody is there to give it. An admin needs to enable Microsoft Entra authentication for RDP and hide the consent prompt, both only for the app ID a4a365df-50f1-4397-bc59-1a1564b8bb9c.",
+  variants: [],
+  meaning: [
+    p("Power Automate creates a remote desktop session to run an unattended desktop flow. With Microsoft Entra sign-in, the remote desktop app needs consent for each target device. In an unattended run there's no one to accept the prompt, so the run fails with this code.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Fix"],
+      ["Microsoft Entra authentication for RDP isn't enabled for the app", "Enable it for app ID a4a365df-50f1-4397-bc59-1a1564b8bb9c"],
+      ["The consent prompt is still shown for the device", "Hide the consent prompt for the device group that holds the machine, for the same app ID"],
+      ["An old Power Automate for desktop version with a password and NLA", "Use version 2.50 or later"]
+    )
+  ],
+  fixes: [
+    ol(
+      "In Microsoft Entra ID, enable Microsoft Entra authentication for RDP, only for the app ID a4a365df-50f1-4397-bc59-1a1564b8bb9c (MSRDspId).",
+      "Hide the consent prompt dialog for a device group that contains the machine, again only for that app ID.",
+      "For a username and password with NLA, make sure the machine runs Power Automate for desktop 2.50 or later and can reach the Power Automate endpoints, including config.edge.skype.com.",
+      "Run the cloud flow again."
+    ),
+    note("These are tenant settings that need an admin with rights in Microsoft Entra ID. Microsoft's Azure Virtual Desktop single sign-on article has the steps for both.")
+  ],
+  prevention: [
+    ul(
+      "Set up both settings before moving a machine to Entra sign-in for unattended runs.",
+      "Put RPA machines in their own device group, so the consent setting only covers them."
+    )
+  ],
+  faqs: [
+    {
+      question: "What does the remote desktop app consent error mean in a desktop flow?",
+      answer: "The unattended run tried to sign in to the machine with Microsoft Entra ID through remote desktop, and the remote desktop app hasn't been given consent for that device. An admin must enable Entra authentication for RDP and hide the consent prompt for that app."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [{ href: "/guides/power-automate-desktop-flows-getting-started", label: "Desktop flows: getting started" }],
+  relatedErrors: ["sessioncreationtimeout-desktop-flow", "windowsidentityincorrect-credentials-invalid-desktop-flow"],
+  sources: [automateDoc("desktop-flows/run-unattended-desktop-flows", "Run unattended desktop flows")]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired];
