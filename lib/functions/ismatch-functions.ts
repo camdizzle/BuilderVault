@@ -149,7 +149,7 @@ With(
   ],
   relatedFunctions: ["text", "with", "filter"],
   relatedGuides: ["power-apps-delegation-warning-explained"],
-  relatedErrors: [],
+  relatedErrors: ["invalid-regular-expression-power-apps", "regular-expression-must-be-a-constant-value-power-apps"],
   relatedPatterns: ["validate-power-apps-form-with-ismatch", "extract-text-with-match-matchall-power-apps", "sharepoint-column-list-validation-formulas"],
   relatedTools: ["power-fx-regex-tester"],
   sources: [
