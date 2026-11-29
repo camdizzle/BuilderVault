@@ -3,7 +3,7 @@ import { BulletList } from "@/components/patterns/bullet-list";
 import { pmoOfferSections } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Services | BuilderVault",
+  title: "PMO Services",
   description: "A practical Power Platform PMO toolkit for teams that want to build demand intake, approvals, stage gates, RAID, reporting, and governance workflows."
 };
 

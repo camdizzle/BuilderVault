@@ -17,7 +17,7 @@ import {
 } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Implementation Package | BuilderVault"
+  title: "PMO Implementation Package"
 };
 
 type PmoPackagePageProps = {

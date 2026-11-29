@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Automate trigger condition patterns | BuilderVault",
+  title: "Power Automate trigger condition patterns",
   description: "Use trigger condition patterns to reduce unnecessary flow runs, detect status changes, scope updates, and keep production flows predictable."
 };
 

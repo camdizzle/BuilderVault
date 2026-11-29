@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "SharePoint list schema patterns for Power Platform backends | BuilderVault",
+  title: "SharePoint list schema patterns for Power Platform backends",
   description: "Design app-ready SharePoint lists with internal names, indexed views, permissions, schema reviews, ownership, lifecycle, and backend support patterns."
 };
 

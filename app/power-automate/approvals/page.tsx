@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Automate approval flow patterns | BuilderVault",
+  title: "Power Automate approval flow patterns",
   description: "Browse approval routing, status sync, timeout escalation, audit trails, Teams cards, reminders, and requester notification patterns for reliable workflow delivery."
 };
 

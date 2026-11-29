@@ -9,7 +9,7 @@ import {
 } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Implementation Bundle | BuilderVault",
+  title: "PMO Implementation Bundle",
   description: "A BuilderVault bundle page grouping PMO roadmap, module guides, mockup briefs, and starter files by rollout phase."
 };
 

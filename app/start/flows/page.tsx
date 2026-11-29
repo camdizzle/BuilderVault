@@ -7,7 +7,7 @@ const description =
   "A free, ordered path from your first instant flow to flows your team relies on: triggers and actions, SharePoint flows, Filter Queries, expressions, approvals, calling flows from Power Apps and fixing failed runs.";
 
 export const metadata = {
-  title: title + " | BuilderVault",
+  title: title,
   description,
   keywords: ["learn Power Automate", "Power Automate for beginners", "Power Automate learning path", "Power Automate tutorial", "how to start with Power Automate", "first cloud flow"],
   alternates: { canonical: flowLearningPathPath },

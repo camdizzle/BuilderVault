@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Apps form patterns for intake screens and validation | BuilderVault",
+  title: "Power Apps form patterns for intake screens and validation",
   description: "Build cleaner forms, multi-step intake screens, reusable validation, mobile layouts, role-aware screens, and maker handoff notes for Power Apps delivery."
 };
 

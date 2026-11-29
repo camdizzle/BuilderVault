@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Automate error handling and failed run patterns | BuilderVault",
+  title: "Power Automate error handling and failed run patterns",
   description: "Find try/catch scope, failed-run triage, retry, ownership transfer, production support, and exception notification patterns for Power Automate."
 };
 

@@ -5,7 +5,7 @@ import { getToolCatalogEntry, toolGroups } from "@/lib/tool-catalog";
 const description = `${tools.length} free browser tools for Power Apps, Power Automate, SharePoint and Dataverse: format Power Fx, build expressions and filter queries, check delegation, generate schemas and cards, and more. Everything runs in your browser.`;
 
 export const metadata = {
-  title: "Free Power Platform Tools | BuilderVault",
+  title: "Free Power Platform Tools",
   description,
   alternates: { canonical: "/tools" }
 };

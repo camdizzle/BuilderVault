@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pmoGlossaryTerms } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Implementation Glossary | BuilderVault"
+  title: "PMO Implementation Glossary"
 };
 
 export default function PmoGlossaryPage() {

@@ -5,7 +5,7 @@ import { getCollectionBySlug } from "@/lib/patterns/collections";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "Power Platform ALM and governance patterns | BuilderVault",
+  title: "Power Platform ALM and governance patterns",
   description: "Strengthen delivery with patterns for solution layering, deployment readiness, connection references, managed solution promotion, rollback decisions, maker handoff, and admin governance."
 };
 

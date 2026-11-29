@@ -5,7 +5,7 @@ import { guides } from "@/lib/guides";
 import { getResourceBySlug, type ResourceItem } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Fx and Power Automate How-To Guides | BuilderVault",
+  title: "Power Fx and Power Automate How-To Guides",
   description: "Step-by-step guides for Power Apps formulas and Power Automate flows: formula errors, delegation, formatting, Filter Query, trigger conditions, Parse JSON, expressions, flow limits, troubleshooting failed runs, variables, named formulas, saving data, error handling, handing over flows when someone leaves, connection references and environment variables, managed and unmanaged solutions, worked examples with the free tools, and quick starts for SharePoint, Outlook, Outlook calendar, Teams, Excel, Forms, Dataverse, OneDrive, Planner, Approvals, HTTP, SQL Server and custom connectors.",
   alternates: { canonical: "/guides" }
 };

@@ -11,11 +11,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const resource = getResourceBySlug("cheat-sheet", slug);
 
   if (!resource) {
-    return { title: "Resource | BuilderVault" };
+    return { title: "Resource" };
   }
 
   return {
-    title: resource.title + " | BuilderVault",
+    title: resource.title,
     description: resource.description,
     keywords: resource.keywords,
     alternates: { canonical: resource.path },

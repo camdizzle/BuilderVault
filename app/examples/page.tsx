@@ -6,7 +6,7 @@ import { exampleGuides } from "@/lib/example-guides";
 import { cookbooks, cheatSheets, tools } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Platform Examples | BuilderVault",
+  title: "Power Platform Examples",
   description: "Worked examples for Power Apps Patch and collections, Power Automate expressions and trigger conditions, SharePoint list schemas, Dataverse security roles and ALM."
 };
 

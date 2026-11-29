@@ -175,4 +175,122 @@ const sharePointFileNotFound: ErrorPage = {
   sources: [learnDoc("connectors/sharepointonline", "SharePoint connector reference")]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound];
+// Missing column wording is the Power Fx engine's own (ErrorResource_ErrColumnMissing and ErrBadSchema_ExpectedType
+// in PowerFxResources.en-US.resx), read 2026-11-29. The older wording is quoted in a Microsoft Q&A thread about
+// a multi-person column. The person record shape matches the SharePoint connection page's Complex type and the
+// site's people picker patterns.
+
+const personMissingColumn: ErrorPage = {
+  product: "Power Apps",
+  published,
+  updated: published,
+  slug: "missing-column-claims-patch-person-column-power-apps",
+  message: "Missing column. Your formula is missing a column 'Claims' with a type of 'Text'.",
+  title: "Fix \"Missing column. Your formula is missing a column 'Claims'\" when you Patch a person column",
+  shortTitle: "Patch person column: missing column 'Claims'",
+  description: "Why Power Apps refuses a Patch to a SharePoint person or group column until the record has every field, how to build the record for one person or several, and the quickest fix when the people come from a combo box.",
+  keywords: [
+    "Your formula is missing a column Claims",
+    "Missing column Claims Power Apps",
+    "Patch person column SharePoint error",
+    "Patch people picker Power Apps error",
+    "Expecting a Table value, but of a different schema",
+    "Patch multi person column Power Apps"
+  ],
+  quickAnswer: "A SharePoint person column holds a record with six fields: Claims, DisplayName, Email, Department, JobTitle and Picture. Patch needs a record with all of them, so a record with only an email or a name is refused while you write the formula. Add the missing fields, using empty text for the ones you don't have, and build Claims as \"i:0#.f|membership|\" & the person's email in lower case. For a column that allows several people, give a table of those records. If the combo box's Items is Choices on the same column, pass its Selected or SelectedItems as they are.",
+  variants: [
+    "Missing column. Your formula is missing a column 'Department' with a type of 'Text'.",
+    "Missing column. Your formula is missing a column 'Picture' with a type of 'Text'.",
+    "Missing column. Your formula is missing a column Claims of type Text.",
+    "Invalid argument type. Expecting a Record value, but of a different schema.",
+    "Invalid argument type. Expecting a Table value, but of a different schema."
+  ],
+  meaning: [
+    p("Power Apps knows the type of every column in the list, and a person or group column's type is a record with fixed fields. When Patch is given a value for that column, Studio checks that the value has the same fields. Any field that's missing is named in the message, one at a time, so after you add Claims it may ask for Department next."),
+    p("The schema messages are the same check failing in another way: a record was given where the column holds a table of people, a table where it holds one person, or a field had the wrong type.")
+  ],
+  causes: [
+    table(
+      ["What the formula gives", "Why it fails", "Give it instead"],
+      ["`'Assigned To': cmbPeople.Selected.Mail`", "Text, not a person record", "A record with all six fields"],
+      ["`'Assigned To': {Email: User().Email, DisplayName: User().FullName}`", "Claims, Department, JobTitle and Picture are missing", "The same record with the other four added"],
+      ["`Reviewers: {Claims: ..., ...}` for a column that allows several people", "One record where the column holds a table", "`Table({...})`, or a `ForAll` that returns one record per person"],
+      ["`'Assigned To': cmbPeople.SelectedItems` for a single-person column", "A table where the column holds one record", "`cmbPeople.Selected`, or a record built from it"],
+      ["`cmbPeople.Selected` from `Office365Users.SearchUserV2`", "An Office 365 user has Mail and UserPrincipalName, not Claims and Email", "A record built from its Mail and DisplayName"]
+    )
+  ],
+  fixes: [
+    p("**One person.** Give the column the whole record. Empty text is fine for the fields you don't use:"),
+    code(`Patch(
+    Requests,
+    LookUp(Requests, ID = varRequestId),
+    {
+        'Assigned To': {
+            '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+            Claims: "i:0#.f|membership|" & Lower(cmbPeople.Selected.Mail),
+            DisplayName: cmbPeople.Selected.DisplayName,
+            Email: cmbPeople.Selected.Mail,
+            Department: "",
+            JobTitle: "",
+            Picture: ""
+        }
+    }
+)`, "A person from an Office 365 Users combo box"),
+    p("**Several people.** Build one record for each selected person with ForAll, which returns them as a table:"),
+    code(`Patch(
+    Requests,
+    LookUp(Requests, ID = varRequestId),
+    {
+        Reviewers: ForAll(
+            cmbReviewers.SelectedItems As U,
+            {
+                '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                Claims: "i:0#.f|membership|" & Lower(U.Mail),
+                DisplayName: U.DisplayName,
+                Email: U.Mail,
+                Department: "",
+                JobTitle: "",
+                Picture: ""
+            }
+        )
+    }
+)`, "Several people"),
+    p("**No conversion at all.** If the combo box's **Items** is `Choices(Requests.'Assigned To')`, its choices already have the column's shape, so `'Assigned To': cmbPeople.Selected`, or `Reviewers: cmbReviewers.SelectedItems`, saves without building anything. The trade-off is that it only lists people SharePoint already knows about."),
+    tool("patch-formula-builder", "Pick Person as the column type and the builder writes the full record, including Claims and the empty fields.")
+  ],
+  prevention: [
+    ul(
+      "Keep one named formula that turns an email into a person record, and use it everywhere you save a person.",
+      "Check whether the column allows multiple selections before you write the Patch. It decides between a record and a table.",
+      "Lower-case the email in Claims, so it matches the account whatever case the directory returns."
+    )
+  ],
+  faqs: [
+    {
+      question: "What is the Claims value for a SharePoint person column?",
+      answer: "For a member of your organisation, \"i:0#.f|membership|\" followed by their email or user principal name in lower case, such as i:0#.f|membership|sam@contoso.com. SharePoint uses it to find the account."
+    },
+    {
+      question: "Do I need Department, JobTitle and Picture to Patch a person?",
+      answer: "The fields must be in the record, but they can be empty text. Leaving them out gives the Missing column message."
+    },
+    {
+      question: "Why does Expecting a Table value, but of a different schema appear?",
+      answer: "The person column allows multiple selections, so it holds a table of people. Wrap a single person record in Table(), or use ForAll over the combo box's SelectedItems."
+    }
+  ],
+  relatedTools: ["patch-formula-builder"],
+  relatedPatterns: ["patch-sharepoint-people-picker-power-apps", "patch-sharepoint-multi-person-field"],
+  relatedLinks: [
+    { href: "/guides/power-apps-choice-lookup-person-columns", label: "Choice, lookup and person columns in Power Apps" },
+    { href: "/cheat-sheets/patch-sharepoint-columns-cheat-sheet", label: "Patch SharePoint Columns Cheat Sheet" }
+  ],
+  relatedErrors: ["network-error-patch-requested-operation-is-invalid", "function-patch-has-some-invalid-arguments", "invalid-argument-type-expecting-text-value-power-apps"],
+  sources: [
+    canvasDoc("connections/connection-sharepoint-online", "Connect to SharePoint from a canvas app"),
+    { href: "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-patch", label: "Patch function" },
+    { href: "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-forall", label: "ForAll function" }
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn];

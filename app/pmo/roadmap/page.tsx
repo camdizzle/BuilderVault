@@ -4,7 +4,7 @@ import { DetailSection } from "@/components/patterns/detail-section";
 import { getPmoStageBySlug, pmoMasterRoadmapDownload, pmoOperatingModel, pmoRoadmapPhases } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO 30/60/90 Roadmap | BuilderVault",
+  title: "PMO 30/60/90 Roadmap",
   description: "A BuilderVault roadmap for rolling out a practical PMO system with Power Platform over 30, 60, and 90 days."
 };
 

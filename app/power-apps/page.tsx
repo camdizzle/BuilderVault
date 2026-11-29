@@ -5,7 +5,7 @@ import { getCollectionBySlug } from "@/lib/patterns/collections";
 import { getPublishedPatterns } from "@/lib/patterns/patterns";
 
 export const metadata = {
-  title: "Power Apps patterns for business app builders | BuilderVault",
+  title: "Power Apps patterns for business app builders",
   description: "Find reusable Power Apps patterns for patching, galleries, delegation, form validation, app navigation, reusable components, performance reviews, and maker handoff."
 };
 

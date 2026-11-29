@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getGuideBySlug(slug);
 
   if (!guide) {
-    return { title: "Guide not found | BuilderVault" };
+    return { title: "Guide not found" };
   }
 
   return {
-    title: guide.title + " | BuilderVault",
+    title: guide.title,
     description: guide.description,
     keywords: guide.keywords,
     alternates: { canonical: guidePath(guide) },

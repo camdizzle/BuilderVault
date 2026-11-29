@@ -5,7 +5,7 @@ import { categoryIntro, functionCategories, functionPages, getFunctionsByCategor
 import { getGuideBySlug, type Guide } from "@/lib/guides";
 
 export const metadata = {
-  title: "Power Fx Function Reference for Power Apps: Syntax, Examples and Delegation | BuilderVault",
+  title: "Power Fx Function Reference for Power Apps: Syntax, Examples and Delegation",
   description: "The Power Apps functions you use most, one page each: Filter, LookUp, Search, Sort, Patch, Collect, If, Switch, IfError, ForAll, Text, DateDiff, Navigate, Set and more, with syntax, worked examples, delegation notes and common mistakes.",
   alternates: { canonical: "/functions" }
 };

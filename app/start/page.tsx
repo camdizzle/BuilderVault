@@ -7,7 +7,7 @@ const description =
   "A free, ordered path from your first SharePoint list to a shared canvas app: choose a data source, build a gallery and form, learn Power Fx, filter without delegation warnings, save with Patch, add a flow and share the app.";
 
 export const metadata = {
-  title: title + " | BuilderVault",
+  title: title,
   description,
   keywords: ["learn Power Apps", "Power Apps for beginners", "Power Apps learning path", "Power Apps tutorial", "how to start with Power Apps", "Power Fx basics"],
   alternates: { canonical: learningPathPath },

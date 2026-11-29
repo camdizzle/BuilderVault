@@ -3,7 +3,7 @@ import { BulletList } from "@/components/patterns/bullet-list";
 import { getPmoStageBySlug, pmoModuleComparisons } from "@/lib/pmo-toolkit";
 
 export const metadata = {
-  title: "PMO Module Comparison Matrix | BuilderVault"
+  title: "PMO Module Comparison Matrix"
 };
 
 const headings = ["Module", "Build when", "Complexity", "First release", "Working signals"];

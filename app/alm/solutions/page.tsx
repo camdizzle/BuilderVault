@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Power Platform solution deployment patterns | BuilderVault",
+  title: "Power Platform solution deployment patterns",
   description: "Strengthen ALM with patterns for solution layering, managed deployment, connection references, release notes, rollback decisions, and promotion paths."
 };
 

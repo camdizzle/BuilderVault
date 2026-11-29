@@ -2,7 +2,7 @@ import { CollectionCard } from "@/components/collections/collection-card";
 import { getSuggestedCollections } from "@/lib/patterns/collections";
 
 export const metadata = {
-  title: "Power Platform Collections | BuilderVault",
+  title: "Power Platform Collections",
   description:
     "Browse curated Power Platform pattern collections for Power Apps, Power Automate, SharePoint, Dataverse, ALM, admin governance, and Teams workflows."
 };

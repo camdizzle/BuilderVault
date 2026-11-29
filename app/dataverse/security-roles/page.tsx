@@ -1,7 +1,7 @@
 import { SeoHubPage, textIncludes } from "@/components/patterns/seo-hub-page";
 
 export const metadata = {
-  title: "Dataverse security role patterns | BuilderVault",
+  title: "Dataverse security role patterns",
   description: "Use Dataverse security role patterns to plan permissions, ownership, matrix reviews, role assumptions, and production-ready access models."
 };
 

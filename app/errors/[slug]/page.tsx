@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = getErrorBySlug(slug);
 
   if (!page) {
-    return { title: "Error not found | BuilderVault" };
+    return { title: "Error not found" };
   }
 
   return {
-    title: page.title + " | BuilderVault",
+    title: page.title,
     description: page.description,
     keywords: page.keywords,
     alternates: { canonical: errorPath(page) },

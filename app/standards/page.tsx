@@ -2,7 +2,7 @@ import { ResourceIndexPage } from "@/components/resources/resource-index-page";
 import { standards } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Platform Standards | BuilderVault",
+  title: "Power Platform Standards",
   description: "Reusable standards for naming, data design, ALM, error handling, logging, and supportable delivery."
 };
 

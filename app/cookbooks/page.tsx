@@ -2,7 +2,7 @@ import { ResourceIndexPage } from "@/components/resources/resource-index-page";
 import { cookbooks } from "@/lib/resources";
 
 export const metadata = {
-  title: "Power Platform Cookbooks | BuilderVault",
+  title: "Power Platform Cookbooks",
   description: "Task-based BuilderVault recipes for Power Apps, Power Automate, SharePoint, Dataverse, and ALM builders."
 };
 

@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = getFunctionBySlug(slug);
 
   if (!page) {
-    return { title: "Function not found | BuilderVault" };
+    return { title: "Function not found" };
   }
 
   return {
-    title: page.title + " | BuilderVault",
+    title: page.title,
     description: page.description,
     keywords: page.keywords,
     alternates: { canonical: functionPath(page) },
