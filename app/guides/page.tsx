@@ -6,7 +6,7 @@ import { getResourceBySlug, type ResourceItem } from "@/lib/resources";
 
 export const metadata = {
   title: "Power Fx and Power Automate How-To Guides",
-  description: "Step-by-step guides for Power Apps formulas and Power Automate flows: formula errors, delegation, formatting, Filter Query, trigger conditions, Parse JSON, expressions, flow limits, troubleshooting failed runs, variables, named formulas, saving data, error handling, handing over flows when someone leaves, connection references and environment variables, managed and unmanaged solutions, worked examples with the free tools, and quick starts for SharePoint, Outlook, Outlook calendar, Teams, Excel, Forms, Dataverse, OneDrive, Planner, Approvals, HTTP, SQL Server and custom connectors.",
+  description: "Step-by-step guides for Power Apps formulas and Power Automate flows: formula errors, delegation, formatting, Filter Query, trigger conditions, Parse JSON, expressions, flow limits, troubleshooting failed runs, variables, named formulas, saving data, error handling, handing over flows when someone leaves, connection references and environment variables, managed and unmanaged solutions, worked examples with the free tools, model-driven apps, Dataverse relationships and business process flows, Copilot Studio agent flows, Power Pages, Power BI, and quick starts for SharePoint, Outlook, Outlook calendar, Teams, Excel, Forms, Dataverse, OneDrive, Planner, Approvals, HTTP, SQL Server and custom connectors.",
   alternates: { canonical: "/guides" }
 };
 
@@ -27,9 +27,19 @@ const groups = [
     text: "Fix, tidy and speed up Power Fx formulas, choose between functions that look alike, and handle variables, saving and errors."
   },
   {
+    eyebrow: "Power Apps how-to",
+    title: "Power Apps app guides",
+    text: "Build a first model-driven app, customize a SharePoint list form, lay out screens with responsive containers, reuse components, scan barcodes and get the current user's details."
+  },
+  {
     eyebrow: "Delegation by data source",
     title: "Delegation for your data source",
     text: "What SharePoint, Dataverse, SQL Server and Excel can and can't run for a Power Apps formula, with a delegable replacement for each common warning."
+  },
+  {
+    eyebrow: "Dataverse how-to",
+    title: "Dataverse guides",
+    text: "Table relationships and cascade behaviour, business rules, business process flows, and security roles in canvas apps."
   },
   {
     eyebrow: "Power Automate how-to",
@@ -50,6 +60,21 @@ const groups = [
     eyebrow: "Power Automate connectors",
     title: "Connector quick starts",
     text: "The triggers and actions worth knowing for each connector, with one complete flow to build."
+  },
+  {
+    eyebrow: "Copilot Studio how-to",
+    title: "Copilot Studio guides",
+    text: "Give a Copilot Studio agent flows it can call, and know how agent flows are billed."
+  },
+  {
+    eyebrow: "Power Pages how-to",
+    title: "Power Pages guides",
+    text: "Build a website for people outside your organization on Dataverse data, and control who sees what."
+  },
+  {
+    eyebrow: "Power Platform how-to",
+    title: "Across the Power Platform",
+    text: "Connect Power BI with Power Apps and Power Automate: visuals in reports, tiles in apps, and refreshing, querying and exporting from flows."
   }
 ];
 
