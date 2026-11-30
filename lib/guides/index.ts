@@ -1,3 +1,4 @@
+import { aiBuilderFlowsGuide, firstModelDrivenAppGuide, powerBiIntegrationGuide } from "./model-ai-bi-guides";
 import { businessRulesGuide, officeScriptsGuide, powerPagesGettingStartedGuide } from "./pages-rules-scripts-guides";
 import { desktopFlowsBasicsGuide, securityRolesCanvasGuide, sharePointListFormGuide } from "./form-role-desktop-guides";
 import { currentUserGuide, responsiveContainersGuide, tryCatchScopeGuide } from "./scope-layout-user-guides";
@@ -106,6 +107,9 @@ export const guides: Guide[] = [
   powerPagesGettingStartedGuide,
   businessRulesGuide,
   officeScriptsGuide,
+  firstModelDrivenAppGuide,
+  aiBuilderFlowsGuide,
+  powerBiIntegrationGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,

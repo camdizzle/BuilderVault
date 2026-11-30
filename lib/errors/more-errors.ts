@@ -955,4 +955,72 @@ const officeScriptPayload: ErrorPage = {
   sources: [learnDoc("office/dev/scripts/testing/platform-limits", "Platform limits and requirements with Office Scripts")]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload];
+const aiBuilderQuota: ErrorPage = {
+  product: "Power Automate",
+  published: "2026-11-30",
+  updated: "2026-11-30",
+  slug: "ai-builder-credits-consumed-quota-exceeded",
+  message: "All AI Builder credits in this environment have been consumed",
+  title: "Fix \"All AI Builder credits in this environment have been consumed\"",
+  shortTitle: "AI Builder credits consumed",
+  description: "Why AI Builder actions in a flow or app fail with QuotaExceeded, EntitlementNotAvailable or \"All AI Builder credits in this environment have been consumed\", and how to get capacity back, including the November 2026 move to Copilot Credits.",
+  keywords: [
+    "All AI Builder credits in this environment have been consumed",
+    "AI Builder QuotaExceeded",
+    "AI Builder EntitlementNotAvailable",
+    "AI Builder NoCapacity",
+    "Credit usage exceeds allocation AI Builder"
+  ],
+  quickAnswer: "The environment has used more AI Builder credits this month than it has, and there are no Copilot Credits to fall back on, so AI Builder actions are blocked. Allocate AI Builder credits or Copilot Credits to the environment in the Power Platform admin center, or turn on Copilot Credit pay-as-you-go for it. Usage resets on the first of the month.",
+  variants: ["QuotaExceeded", "EntitlementNotAvailable", "NoCapacity", "No capacity was found", "Credit usage exceeds allocation"],
+  meaning: [
+    p("AI Builder actions in Power Apps and Power Automate use AI Builder credits first, then Copilot Credits. When the computed monthly usage is above the AI Builder credits available to the environment and there are no Copilot Credits either, runs are blocked and the flow editor shows this message."),
+    p("Usage is computed about once a day and can lag by several days, so an environment can run over for a while and then be blocked all at once.")
+  ],
+  causes: [
+    table(
+      ["Cause", "Fix"],
+      ["No credits are allocated to the environment, and none are left unallocated at tenant level", "Allocate AI Builder credits or Copilot Credits to the environment"],
+      ["The environment's allocation is smaller than this month's usage", "Allocate enough to cover the whole gap, or move credits from another environment"],
+      ["Seeded credits from premium licenses ended with the contract term", "Since 1 November 2026 new and renewed licenses don't include them. Buy Copilot Credits"],
+      ["A flow processes far more pages than expected", "Use the Pages input to read only the pages you need, and add trigger conditions so the flow runs on the right files only"]
+    )
+  ],
+  fixes: [
+    ol(
+      "In the Power Platform admin center, check the environment's AI Builder and Copilot Credit allocation, and compare it with the AI Builder consumption report.",
+      "Allocate more AI Builder credits from the tenant or from another environment, if you still have them.",
+      "Otherwise, allocate Copilot Credits to the environment, or allow Copilot Credit pay-as-you-go for it.",
+      "Resubmit the failed runs once the environment has capacity."
+    ),
+    note("New customers can't buy AI Builder capacity add-ons since 1 November 2025. Existing add-on customers can keep using and renewing theirs until their contract ends.")
+  ],
+  prevention: [
+    ul(
+      "Size the allocation for your busiest month. Unused credits don't roll over.",
+      "Check the consumption report monthly for flows that use more than expected.",
+      "Set the Pages input on invoice and receipt actions, since they're charged per page."
+    )
+  ],
+  faqs: [
+    {
+      question: "What does QuotaExceeded mean in AI Builder?",
+      answer: "The environment used more AI Builder credits this month than it has, and there are no Copilot Credits to fall back on, so AI Builder runs are blocked."
+    },
+    {
+      question: "When do AI Builder credits reset?",
+      answer: "Usage resets on the first day of each month. Unused credits don't carry over."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [{ href: "/guides/power-automate-ai-builder-invoices-receipts-text", label: "AI Builder in Power Automate" }],
+  relatedErrors: [],
+  sources: [
+    learnDoc("ai-builder/credit-management", "Licensing and AI Builder credits"),
+    learnDoc("ai-builder/administer-licensing", "AI Builder licensing overview"),
+    learnDoc("ai-builder/endofaibcredits", "End of AI Builder credits")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota];
