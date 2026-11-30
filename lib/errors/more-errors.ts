@@ -1023,4 +1023,76 @@ const aiBuilderQuota: ErrorPage = {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota];
+const cannotDeleteAssociation: ErrorPage = {
+  product: "Dataverse",
+  published: "2026-11-30",
+  updated: "2026-11-30",
+  slug: "object-you-tried-to-delete-is-associated-with-another-object-dataverse",
+  message: "The object you tried to delete is associated with another object and cannot be deleted.",
+  title: "Fix \"The object you tried to delete is associated with another object\" in Dataverse",
+  shortTitle: "Dataverse: object is associated, cannot be deleted",
+  description: "Why deleting a Dataverse row fails with CannotDeleteDueToAssociation, \"The object you tried to delete is associated with another object and cannot be deleted\", and how to find the related rows and delete safely.",
+  keywords: [
+    "The object you tried to delete is associated with another object and cannot be deleted",
+    "CannotDeleteDueToAssociation",
+    "0x80040227",
+    "Dataverse restrict delete",
+    "Dataverse cannot delete row related records"
+  ],
+  quickAnswer: "Another row still points at the one you're deleting through a relationship set to Restrict Delete, so Dataverse refuses. Find the child rows through the relationship named in the message, then delete them, move them to another parent, or clear their lookup, and delete the parent again. Change the relationship behaviour only if orphaned or cascaded children are really what you want.",
+  variants: ["CannotDeleteDueToAssociation", "0x80040227", "-2147220953"],
+  meaning: [
+    p("Every one-to-many relationship has a delete behaviour. With Restrict, Dataverse won't delete a parent row while child rows still have it in their lookup, so children don't end up pointing at nothing. The message is the CannotDeleteDueToAssociation error, code 0x80040227, and the text after it usually names the relationship.")
+  ],
+  causes: [
+    table(
+      ["Where you see it", "Typical cause"],
+      ["Deleting a row in a model-driven app", "The row still has related rows, such as a category used by products"],
+      ["Remove or Patch in a canvas app", "Same rule. The app shows the Dataverse error"],
+      ["Delete a row in Power Automate", "The flow deletes parents before their children"],
+      ["Removing a lookup value or reference data in bulk", "Several tables point at the rows being removed"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Read the relationship name in the message, or open the table's **Relationships** area and look for a relationship whose delete behaviour is Restrict.",
+      "Open the parent row's **Related** tab, or a view of the child table filtered on the lookup, to list the child rows.",
+      "Delete those rows, move them to another parent, or clear their lookup, whichever fits the data.",
+      "Delete the parent row again."
+    ),
+    p("In a flow, delete in order: list and delete the children first, then the parent. In a canvas app, check for children before offering a delete button."),
+    code(`If(
+    IsEmpty(Filter(Products, Category.Category = galCategories.Selected.Category)),
+    Remove(Categories, galCategories.Selected),
+    Notify("This category is still used by products. Move them first.", NotificationType.Warning)
+)`, "Check for children before Remove in Power Fx"),
+    note("Changing the relationship to Parental deletes every child row along with the parent, and Remove Link leaves the children with an empty lookup. Both work, but only change it when that's what the business wants.")
+  ],
+  prevention: [
+    ul(
+      "Choose each relationship's delete behaviour on purpose when you create it.",
+      "For reference data such as categories, deactivate rows instead of deleting them.",
+      "Hide or disable delete buttons for rows that still have children."
+    )
+  ],
+  faqs: [
+    {
+      question: "What does CannotDeleteDueToAssociation mean in Dataverse?",
+      answer: "The row you're deleting still has related rows through a relationship whose delete behaviour is Restrict, so Dataverse blocks the delete."
+    },
+    {
+      question: "How do I delete a Dataverse row that has related records?",
+      answer: "Delete or reassign the related rows first, or clear their lookup, and then delete the parent. Or change the relationship to Parental if the children should be deleted with it."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [{ href: "/guides/dataverse-table-relationships-lookups-cascade", label: "Dataverse table relationships" }],
+  relatedErrors: ["entity-with-id-does-not-exist-dataverse"],
+  sources: [
+    learnDoc("power-apps/maker/data-platform/create-edit-entity-relationships", "Dataverse table relationships"),
+    learnDoc("power-apps/developer/data-platform/reference/web-service-error-codes", "Dataverse web service error codes")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation];
