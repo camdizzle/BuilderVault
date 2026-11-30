@@ -1095,4 +1095,72 @@ const cannotDeleteAssociation: ErrorPage = {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation];
+const chartRecordLimit: ErrorPage = {
+  product: "Power Apps",
+  published: "2026-11-30",
+  updated: "2026-11-30",
+  slug: "maximum-record-limit-exceeded-model-driven-chart",
+  message: "The maximum record limit is exceeded. Reduce the number of records.",
+  title: "Fix \"The maximum record limit is exceeded\" on a model-driven chart or dashboard",
+  shortTitle: "Model-driven chart: maximum record limit exceeded",
+  description: "Why a model-driven app chart or dashboard shows \"The maximum record limit is exceeded. Reduce the number of records.\", the 50,000-row limit behind it, and how to filter views or move the report to Power BI.",
+  keywords: [
+    "The maximum record limit is exceeded. Reduce the number of records",
+    "The maximum row limit is exceeded",
+    "model-driven chart 50000 limit",
+    "dashboard maximum record limit exceeded",
+    "Dataverse chart too many records"
+  ],
+  quickAnswer: "Charts and dashboard components in model-driven apps only run over views that return fewer than 50,000 rows. Your chart's view returns more, so the chart shows this message instead. Filter the view down, for example to this quarter or to the user's own rows, or build the report in Power BI if people really need totals over every row.",
+  variants: ["The maximum row limit is exceeded. Reduce the number of rows"],
+  meaning: [
+    p("A model-driven chart has no data of its own. It aggregates whatever view is selected under it. To keep apps fast, charts and dashboard lists only work when that view returns fewer than 50,000 rows. Once the table grows past that, a chart that used to work starts showing this message.")
+  ],
+  causes: [
+    table(
+      ["Where you see it", "Typical cause"],
+      ["A chart beside a view", "The user picked a broad view, such as All Requests, on a big table"],
+      ["A system dashboard", "A chart or list uses a view with no date or owner filter"],
+      ["After months of use", "The table grew past 50,000 rows and the view never had a filter"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Find the view the chart runs over. On a dashboard, open the component's properties to see its **View**.",
+      "Add a filter that keeps it under 50,000 rows, such as Created On in the last 90 days, Status equals Active, or Owner equals current user.",
+      "Select **Save and publish**, and point dashboard components at the filtered view.",
+      "Make the filtered view the default for the table if users usually open the chart from there."
+    ),
+    p("If people need totals across every row, such as all requests ever, build that report in Power BI on Dataverse and embed it in the app instead of using a chart.")
+  ],
+  prevention: [
+    ul(
+      "Give every view used by a chart or dashboard a time-based or owner filter from the start.",
+      "Name views after their filter, such as \"Requests created this quarter\", so users know what they're charting.",
+      "Archive or deactivate old rows you no longer report on."
+    )
+  ],
+  faqs: [
+    {
+      question: "What is the record limit for model-driven charts?",
+      answer: "Charts and dashboard components work over views that return fewer than 50,000 rows. Larger views show the maximum record limit message."
+    },
+    {
+      question: "How do I fix the maximum record limit exceeded error on a dashboard?",
+      answer: "Add filters to the view each dashboard component uses, such as a date range or active rows only, so it returns fewer than 50,000 rows. For totals over everything, use Power BI."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/guides/model-driven-views-charts-dashboards", label: "Model-driven views, charts and dashboards" },
+    { href: "/guides/power-bi-power-apps-power-automate-integration", label: "Power BI with Power Apps and Power Automate" }
+  ],
+  relatedErrors: [],
+  sources: [
+    learnDoc("power-apps/maker/model-driven-apps/create-edit-system-chart", "Create or edit a model-driven app system chart"),
+    learnDoc("power-apps/maker/model-driven-apps/reporting-considerations", "Reporting considerations")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit];

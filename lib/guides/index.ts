@@ -1,3 +1,4 @@
+import { customPagesGuide, firstCopilotAgentGuide, viewsChartsDashboardsGuide } from "./pages-views-agent-guides";
 import { commandBarPowerFxGuide, copilotKnowledgeGuide, modelDrivenFormsGuide } from "./forms-knowledge-command-guides";
 import { businessProcessFlowsGuide, copilotAgentFlowGuide, tableRelationshipsGuide } from "./process-agent-relationship-guides";
 import { aiBuilderFlowsGuide, firstModelDrivenAppGuide, powerBiIntegrationGuide } from "./model-ai-bi-guides";
@@ -118,6 +119,9 @@ export const guides: Guide[] = [
   modelDrivenFormsGuide,
   commandBarPowerFxGuide,
   copilotKnowledgeGuide,
+  customPagesGuide,
+  viewsChartsDashboardsGuide,
+  firstCopilotAgentGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
