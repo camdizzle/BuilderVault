@@ -1,3 +1,4 @@
+import { copilotAdaptiveCardsGuide, serverLogicGuide, virtualTablesGuide } from "./logic-virtual-cards-guides";
 import { copilotAnalyticsGuide, mobileOfflineGuide, xrmWebApiGuide } from "./mobile-webapi-analytics-guides";
 import { copilotHandoffGuide, formScriptsGuide, shareModelDrivenAppGuide } from "./script-share-handoff-guides";
 import { customPagesGuide, firstCopilotAgentGuide, viewsChartsDashboardsGuide } from "./pages-views-agent-guides";
@@ -130,6 +131,9 @@ export const guides: Guide[] = [
   mobileOfflineGuide,
   xrmWebApiGuide,
   copilotAnalyticsGuide,
+  serverLogicGuide,
+  virtualTablesGuide,
+  copilotAdaptiveCardsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,

@@ -1246,4 +1246,71 @@ window.Contoso.beforeStageChange = (executionContext) => {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit, onSavePreventDefaultBpf];
+const bpfVirtualTable: ErrorPage = {
+  product: "Power Apps",
+  published: "2026-12-01",
+  updated: "2026-12-01",
+  slug: "business-process-flow-cannot-be-enabled-for-virtual-entity",
+  message: "Business process flow cannot be enabled for Virtual Entity",
+  title: "Fix \"Business process flow cannot be enabled for Virtual Entity\"",
+  shortTitle: "Business process flow on a virtual table",
+  description: "Why activating a business process flow fails with an unexpected error and the log says \"Business process flow cannot be enabled for Virtual Entity\", and what to use instead when your table is a Dataverse virtual table.",
+  keywords: [
+    "Business process flow cannot be enabled for Virtual Entity",
+    "business process flow virtual table",
+    "unexpected error activating business process flow",
+    "0x80040216 business process flow"
+  ],
+  quickAnswer: "Dataverse virtual tables don't support business process flows. When you activate a flow that includes a virtual table, the maker sees an unexpected error, and the log shows this message with error code 0x80040216. Remove the virtual table from the flow's stages, or base the flow on a regular Dataverse table that holds the process data.",
+  variants: [
+    "Microsoft.Crm.CrmException: Business process flow cannot be enabled for Virtual Entity"
+  ],
+  meaning: [
+    p("A business process flow stores its progress in Dataverse rows linked to the record it runs on. A virtual table's rows live in another system, such as SharePoint or SQL Server, so Dataverse can't attach a process to them. Activation stops with an \"unexpected error\", and the log file holds this message.")
+  ],
+  causes: [
+    table(
+      ["Where you see it", "Typical cause"],
+      ["Activating a new business process flow", "The flow's primary table is a virtual table"],
+      ["Activating after adding a stage", "A later stage uses a virtual table"],
+      ["Importing a solution", "A flow in the solution points at a table that is virtual in this environment"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Open the business process flow and check the table on each stage.",
+      "Remove any stage that uses a virtual table, then activate again.",
+      "If the process really is about the external data, create a regular Dataverse table for the process, such as a request table, with a lookup or key that points at the external row.",
+      "Run the business process flow on that regular table, and show the external data on its form."
+    ),
+    note("Other features that need Dataverse rows, such as auditing, charts and mobile offline, don't work on virtual tables either. See [Dataverse virtual tables](/guides/dataverse-virtual-tables-sharepoint-sql) for the full list.")
+  ],
+  prevention: [
+    ul(
+      "Check the limits of virtual tables before you plan processes on external data.",
+      "Use virtual tables for reading and editing external rows, and regular tables for anything that tracks a process."
+    )
+  ],
+  faqs: [
+    {
+      question: "Can I use a business process flow on a virtual table?",
+      answer: "No. Virtual tables don't support business process flows. Run the flow on a regular Dataverse table that refers to the external row instead."
+    },
+    {
+      question: "Why does activating my business process flow give an unexpected error?",
+      answer: "One cause is a virtual table in the flow. Check the log for the message that business process flow cannot be enabled for Virtual Entity, and remove the virtual table from the flow's stages."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/guides/dataverse-virtual-tables-sharepoint-sql", label: "Dataverse virtual tables" },
+    { href: "/guides/dataverse-business-process-flows", label: "Business process flows" }
+  ],
+  relatedErrors: [],
+  sources: [
+    learnDoc("power-apps/maker/data-platform/create-edit-virtual-entities", "Create and edit virtual tables")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit, onSavePreventDefaultBpf, bpfVirtualTable];
