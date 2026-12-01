@@ -1163,4 +1163,87 @@ const chartRecordLimit: ErrorPage = {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit];
+const onSavePreventDefaultBpf: ErrorPage = {
+  product: "Power Apps",
+  published: "2026-12-01",
+  updated: "2026-12-01",
+  slug: "unable-to-save-form-data-onsave-preventdefault-business-process-flow",
+  message: "Unable to save form data due to web resource registered onSave invoking preventDefault",
+  title: "Fix \"Unable to save form data due to web resource registered onSave invoking preventDefault\"",
+  shortTitle: "Form script preventDefault blocks stage change",
+  description: "Why moving a business process flow stage on a model-driven form fails with \"Unable to save form data due to web resource registered onSave invoking preventDefault\", and how to move stage validation into an OnPreStageChange handler.",
+  keywords: [
+    "Unable to save form data due to web resource registered onSave invoking preventDefault",
+    "preventDefault business process flow next stage",
+    "OnPreStageChange preventDefault",
+    "onSave preventDefault stage navigation error"
+  ],
+  quickAnswer: "Moving to the next stage of a business process flow saves the form first. A form script on On Save called preventDefault, so the save was cancelled and the stage move fails with this message. Put stage validation in an OnPreStageChange handler, which can cancel the stage move cleanly, and keep On Save checks for real saves.",
+  variants: [],
+  meaning: [
+    p("When a user selects **Next Stage**, the form saves before the business process flow moves on. preventDefault in an On Save handler cancels that save, and the stage change can't continue without it, so the model-driven app shows this error instead of moving.")
+  ],
+  causes: [
+    table(
+      ["Where you see it", "Typical cause"],
+      ["Selecting Next Stage or Set Active Stage", "An On Save validation script calls preventDefault"],
+      ["Only on some records", "The On Save check only fails for certain values, such as a missing date"],
+      ["After adding a business process flow to an old form", "An existing On Save script was written before the flow existed"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Open the form's **Form Libraries** and **Events** to find which On Save handler calls preventDefault.",
+      "Move the checks that should stop a stage change into a function registered with addOnPreStageChange, as in the code below.",
+      "In that handler, call preventDefault on the event arguments to stop the stage move, and show the reason with setFormNotification.",
+      "Keep On Save checks only for rules that must block every save, and test Next Stage again."
+    ),
+    code(`window.Contoso ??= {};
+window.Contoso.formOnLoad = (executionContext) => {
+  const formContext = executionContext.getFormContext();
+  formContext.data.process.addOnPreStageChange(Contoso.beforeStageChange);
+};
+
+window.Contoso.beforeStageChange = (executionContext) => {
+  const formContext = executionContext.getFormContext();
+  const args = executionContext.getEventArgs();
+  if (args.getDirection() === "Next" && !formContext.getAttribute("contoso_approverid").getValue()) {
+    formContext.ui.setFormNotification("Pick an approver before moving on.", "ERROR", "stageCheck");
+    args.preventDefault();   // stays on the current stage
+  } else {
+    formContext.ui.clearFormNotification("stageCheck");
+  }
+};`, "Validate in OnPreStageChange instead"),
+    note("When OnPreStageChange cancels a move, the stage stays put, the form isn't saved and stays dirty, and OnStageChange handlers don't run.")
+  ],
+  prevention: [
+    ul(
+      "Use OnPreStageChange for anything that should block moving stage.",
+      "Use Required steps in the business process flow itself where a column just has to be filled.",
+      "Test Next Stage whenever you add or change an On Save script on a form with a business process flow."
+    )
+  ],
+  faqs: [
+    {
+      question: "Why can't I move to the next stage of my business process flow?",
+      answer: "If you see the onSave preventDefault message, a form script cancelled the save that happens before a stage change. Move that validation into an OnPreStageChange handler."
+    },
+    {
+      question: "How do I stop a business process flow stage change with JavaScript?",
+      answer: "Register a handler with addOnPreStageChange on the form's process, and call preventDefault on its event arguments when the stage shouldn't change."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/guides/model-driven-form-javascript-onload-onchange", label: "Model-driven form JavaScript" },
+    { href: "/guides/dataverse-business-process-flows", label: "Business process flows" }
+  ],
+  relatedErrors: [],
+  sources: [
+    learnDoc("power-apps/developer/model-driven-apps/clientapi/reference/save-event-arguments/preventdefault", "preventDefault (Client API reference)"),
+    learnDoc("power-apps/developer/model-driven-apps/clientapi/reference/events/onprestagechange", "OnPreStageChange event (Client API reference)")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit, onSavePreventDefaultBpf];
