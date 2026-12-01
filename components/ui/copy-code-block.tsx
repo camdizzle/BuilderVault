@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { copyText } from "@/lib/clipboard";
 
 type CopyCodeBlockProps = {
   code: string;
@@ -11,13 +12,17 @@ type CopyCodeBlockProps = {
 };
 
 export function CopyCodeBlock({ code, copyEvent = "Code Copied", label = "Formula / code" }: CopyCodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copied = status === "copied";
 
   async function copyCode() {
-    await navigator.clipboard.writeText(code);
+    if (!(await copyText(code))) {
+      setStatus("failed");
+      return;
+    }
     trackEvent(copyEvent, { label, path: window.location.pathname });
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    setStatus("copied");
+    window.setTimeout(() => setStatus("idle"), 1800);
   }
 
   return (
@@ -52,6 +57,9 @@ export function CopyCodeBlock({ code, copyEvent = "Code Copied", label = "Formul
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
+      <p aria-live="polite" className="copy-status" role="status">
+        {status === "copied" ? "Copied to the clipboard." : status === "failed" ? "Couldn't copy. Select the text below and copy it yourself." : ""}
+      </p>
       <pre>
         <code>{code}</code>
       </pre>

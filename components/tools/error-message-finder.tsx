@@ -38,10 +38,16 @@ export function ErrorMessageFinder({ entries }: { entries: ErrorEntry[] }) {
             </p>
           </div>
         ) : (
-          matches.map((match, index) => (
+          <>
+          {!matches[0].exact ? (
+            <p style={{ color: "#415049", lineHeight: 1.6, margin: 0 }}>
+              No page quotes this exact message. These pages share some of its words, so check the message on each one before you follow the fix.
+            </p>
+          ) : null}
+          {matches.map((match, index) => (
             <div className="stat-tile" key={match.entry.slug}>
               <div className="eyebrow">
-                {index === 0 && match.score >= 1 ? "Best match" : index === 0 ? "Closest match" : "Also possible"} · {match.entry.product}
+                {index === 0 && match.exact ? "Best match" : index === 0 ? "Closest match" : "Also possible"} · {match.entry.product}
               </div>
               <strong style={{ fontSize: "1.05rem" }}>
                 <Link href={match.entry.href}>{match.entry.title}</Link>
@@ -56,7 +62,8 @@ export function ErrorMessageFinder({ entries }: { entries: ErrorEntry[] }) {
                 </div>
               ) : null}
             </div>
-          ))
+          ))}
+          </>
         )}
         {hint ? (
           <div className="stat-tile">

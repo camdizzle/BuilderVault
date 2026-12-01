@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { FormatterProPanel } from "@/components/pro/formatter-pro-panel";
 import { Toggle, ToolShell } from "@/components/resources/tool-shell";
 import { CopyCodeBlock } from "@/components/ui/copy-code-block";
 import { trackEvent } from "@/lib/analytics";
 import { checkDelegation, dataSourceLabels, delegationGuideBySource, type DataSource, type DelegationFinding } from "@/lib/tools/delegation-check";
 import { findRegexCall, regexTesterLink } from "@/lib/tools/regex-tester";
+import { copyText } from "@/lib/clipboard";
 import { formulaFromHash, formatterLink, maxLinkedFormulaLength } from "@/lib/tools/formula-link";
 import { highlightLines } from "@/lib/tools/power-fx-highlight";
 import { formatPowerFxFormula, minifyPowerFxFormula, toCommaSeparators, type PowerFxLocale } from "@/lib/tools/power-fx-format";
@@ -97,7 +98,12 @@ export function PowerFxFormatter({ functionLinks }: { functionLinks: FunctionLin
       setLinkStatus("This formula is too long for a link. Copy the formula instead.");
       return;
     }
-    await navigator.clipboard.writeText(window.location.origin + formatterLink(formula));
+    if (!(await copyText(window.location.origin + formatterLink(formula)))) {
+      // Put the link in the address bar so it can be copied from there.
+      window.history.replaceState(null, "", formatterLink(formula));
+      setLinkStatus("Couldn't copy the link, so it is now in the address bar. Copy it from there. Anyone with the link sees this formula.");
+      return;
+    }
     setLinkStatus("Link copied. Anyone with the link sees this formula, so check it holds nothing private.");
   }
 
@@ -109,7 +115,11 @@ export function PowerFxFormatter({ functionLinks }: { functionLinks: FunctionLin
 
   async function copyFormatted() {
     if (!formatted) return;
-    await navigator.clipboard.writeText(formatted);
+    if (!(await copyText(formatted))) {
+      setLinkStatus("Couldn't copy. Select the formatted formula and copy it yourself.");
+      return;
+    }
+    setLinkStatus("Copied the formatted formula.");
     trackEvent("Formatter Copied", { label: mode === "format" ? "Formatted Power Fx" : "Minified Power Fx", path: window.location.pathname });
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
@@ -146,6 +156,21 @@ export function PowerFxFormatter({ functionLinks }: { functionLinks: FunctionLin
     { id: "functions", label: "Functions used", count: usedFunctions.length },
     { id: "patterns", label: "Patterns", count: detectedPatterns.length }
   ];
+
+  // Arrow keys, Home and End move between the tabs, as in the standard tabs pattern.
+  function onTabKey(event: KeyboardEvent<HTMLButtonElement>) {
+    const index = tabs.findIndex((item) => item.id === tab);
+    const next =
+      event.key === "ArrowRight" ? (index + 1) % tabs.length
+      : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+      : event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    setTab(tabs[next].id);
+    document.getElementById("fx-tab-" + tabs[next].id)?.focus();
+  }
 
   return (
     <ToolShell title="Power Fx formatter" description="Paste a Power Apps formula and the formatted version updates as you type. The review, delegation check and plain-English explanation are in the tabs underneath. Everything runs in your browser.">
@@ -281,7 +306,8 @@ export function PowerFxFormatter({ functionLinks }: { functionLinks: FunctionLin
         <button className="chip-button" disabled={!formatted} onClick={() => setFormula(formatted)} type="button">
           Replace input with result
         </button>
-        {linkStatus ? <p role="status" style={{ ...mutedText, alignSelf: "center" }}>{linkStatus}</p> : null}
+        {/* Always rendered, so screen readers announce each new message. */}
+        <p aria-live="polite" role="status" style={{ ...mutedText, alignSelf: "center", margin: 0 }}>{linkStatus}</p>
       </div>
 
       <div className="fx-tabs" role="tablist" aria-label="Formula review">
@@ -293,7 +319,9 @@ export function PowerFxFormatter({ functionLinks }: { functionLinks: FunctionLin
             id={"fx-tab-" + item.id}
             key={item.id}
             onClick={() => setTab(item.id)}
+            onKeyDown={onTabKey}
             role="tab"
+            tabIndex={tab === item.id ? 0 : -1}
             type="button"
           >
             {item.label}
