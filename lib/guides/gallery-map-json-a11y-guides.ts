@@ -1,233 +1,256 @@
 import { code, learnDoc, note, ol, p, section, table, tool, ul, type Guide } from "./types";
 
-// Checked on 2026-12-01 against the Power Fx reference (Collect, Clear and ClearCollect; Back and Navigate; Launch
-// and Param; ParseJSON; Dynamic values; RecordOf and Type) and the Power Apps docs on variables, collections,
-// accessible app structure, accessible colors, live regions, content visibility and accessibility properties.
+// Checked on 2026-12-01 against the Gallery control, Show a list of items, GroupBy, geospatial overview, Interactive
+// map, Address input and signals docs, the Power Fx reference (ParseJSON; Dynamic values; RecordOf and Type), and
+// the Power Apps docs on accessible app structure, colors, live regions, content visibility and accessibility properties.
 
 const published = "2026-12-01";
 
-export const collectionsGuide: Guide = {
-  slug: "power-apps-collections-explained",
-  title: "Power Apps collections: ClearCollect, Collect, Remove and when not to use them",
-  shortTitle: "Collections explained",
-  description: "What a collection is in a canvas app, how to create, add to, update and clear one, the delegation limit when you copy a data source into a collection, and when a named formula, variable or the data source itself is the better choice.",
+export const nestedGalleryGuide: Guide = {
+  slug: "power-apps-nested-galleries-grouped-lists",
+  title: "Nested galleries in Power Apps: show child records and grouped lists",
+  shortTitle: "Nested galleries",
+  description: "Put a gallery inside another gallery to show orders with their lines, or a list grouped by category. How to set the inner gallery's Items, group rows with GroupBy, size the rows, read values from the inner gallery, and keep it fast.",
   eyebrow: "Power Apps how-to",
   keywords: [
-    "Power Apps collection",
-    "ClearCollect Power Apps",
-    "Collect vs ClearCollect",
-    "Power Apps remove item from collection",
-    "Power Apps collection limit 2000",
-    "Power Apps collection vs variable"
+    "Power Apps nested gallery",
+    "gallery inside gallery Power Apps",
+    "Power Apps grouped gallery",
+    "Power Apps gallery GroupBy",
+    "Power Apps parent child gallery",
+    "Power Apps gallery AllItems"
   ],
   published,
   updated: published,
-  quickAnswer: "A collection is a table that lives in the app while it runs. ClearCollect(colCart, ...) empties it and fills it, Collect adds rows, Remove or RemoveIf deletes rows, Patch or UpdateIf changes them, and Clear empties it. Use one for data the user is building, like a cart or checklist, or to keep data offline with SaveData. Don't copy a big data source into a collection: ClearCollect isn't delegable, so you only get the first 500 to 2,000 rows.",
+  quickAnswer: "Select the outer gallery's first row template, then insert a second gallery into it. Set the inner gallery's Items to the child rows for the current outer row, such as Filter(OrderLines, OrderID = ThisItem.ID), or to ThisItem.Lines when the outer gallery is grouped with GroupBy. You can nest only two levels. Each inner gallery loads its own rows, so keep the outer list short.",
   sections: [
     section(
-      "functions",
-      "The functions",
-      table(
-        ["Function", "What it does"],
-        ["`ClearCollect(col, items)`", "Empties the collection, then adds the items. Creates it if needed"],
-        ["`Collect(col, items)`", "Adds a value, record or table of records"],
-        ["`Patch(col, record, changes)`", "Changes one row"],
-        ["`UpdateIf(col, condition, changes)`", "Changes every row that matches"],
-        ["`Remove(col, record)`", "Removes one row, such as `ThisItem` in a gallery"],
-        ["`RemoveIf(col, condition)`", "Removes every row that matches"],
-        ["`Clear(col)`", "Removes all rows and keeps the columns"]
-      ),
-      p("All of these are behavior functions, so they go in properties like OnSelect, OnVisible or App.OnStart, not in Items or Text.")
-    ),
-    section(
-      "example",
-      "A shopping cart example",
-      code(`// Add to cart button: OnSelect
-Collect(colCart, { ProductId: ThisItem.ID, Name: ThisItem.Title, Qty: 1, Price: ThisItem.Price })
-
-// Remove icon in the cart gallery: OnSelect
-Remove(colCart, ThisItem)
-
-// Change quantity
-Patch(colCart, ThisItem, { Qty: ThisItem.Qty + 1 })
-
-// Total label: Text
-Text(Sum(colCart, Qty * Price), "$#,##0.00")
-
-// After the order is saved
-Clear(colCart)`, "Collection formulas"),
-      p("Name collections with a `col` prefix so they're easy to tell apart from data sources in formulas. When a collection holds a single value, read it with `First(colName).Value`.")
-    ),
-    section(
-      "limit",
-      "The 500 to 2,000 row limit",
-      p("`ClearCollect(colOrders, Orders)` isn't delegable. Power Apps only fetches the first rows of the data source, up to the app's data row limit (500 by default, up to 2,000), and the collection quietly has fewer rows than the source."),
-      ul(
-        "Show large data straight from the data source with a delegable `Filter` in the gallery's Items.",
-        "Collect only what you need: `ClearCollect(colMine, Filter(Orders, Owner.Email = User().Email))`, where the filter is delegable.",
-        "Don't raise the limit and hope. It slows the app and still breaks past 2,000 rows."
-      ),
-      tool("power-apps-delegation-checker", "Check whether the formula you collect from is delegable.")
-    ),
-    section(
       "when",
-      "When a collection is the wrong tool",
-      table(
-        ["Need", "Use instead"],
-        ["A fixed lookup list, such as statuses", "A named formula in App.Formulas"],
-        ["A single value, such as the selected ID", "A variable with Set or UpdateContext"],
-        ["Show records from SharePoint or Dataverse", "The data source directly in Items"],
-        ["Keep data when the app closes", "A collection with SaveData and LoadData"]
+      "When to nest a gallery",
+      ul(
+        "**Parent and child records**: orders and their lines, projects and their tasks.",
+        "**A list grouped by a column**: requests grouped by status, with a heading for each group.",
+        "**Cards with a short list inside**: a team card listing its members."
       ),
-      p("Microsoft notes that collections don't recalculate automatically the way formulas do, which can make an app harder to understand. Use them for data the user is actively building or changing.")
+      p("If people only need the children of one selected record, a second gallery next to the first, filtered on `galOrders.Selected`, is simpler and makes far fewer data calls.")
     ),
     section(
-      "debug",
-      "See what's in a collection",
-      p("In Studio, open **Variables** in the left pane and look under **Collections** to see each collection's rows and where it's used. A temporary gallery or data table with Items set to the collection works too.")
+      "build",
+      "Build a parent and child gallery",
+      ol(
+        "Add a vertical gallery and set its **Items** to the parent table, such as `Orders`.",
+        "Select the gallery's first row (the template), so the edit pencil shows in its top-left corner.",
+        "Insert a second gallery. It's placed inside the template.",
+        "Set the inner gallery's **Items** to the child rows for the current parent."
+      ),
+      code(`// Inner gallery: Items, with a SharePoint or SQL lookup column of IDs
+Filter(OrderLines, OrderID = ThisItem.ID)
+
+// Inner gallery: Items, with a Dataverse one-to-many relationship
+ThisItem.'Order Lines'
+
+// Inner gallery: Height, so it fits its rows
+Self.AllItemsCount * Self.TemplateHeight`, "Inner gallery formulas"),
+      p("Inside the inner gallery, `ThisItem` means the child row. To use a value from the parent row there, refer to a control in the outer template, such as `lblOrderNumber.Text`.")
+    ),
+    section(
+      "group",
+      "Show a grouped list",
+      p("Group the rows in the outer gallery, then list each group's rows in the inner one."),
+      code(`// Outer gallery: Items
+GroupBy(Requests, Status, Rows)
+
+// Label in the outer template: Text
+ThisItem.Status & " (" & CountRows(ThisItem.Rows) & ")"
+
+// Inner gallery: Items
+SortByColumns(ThisItem.Rows, "Title")`, "Grouped list"),
+      note("GroupBy isn't delegable. It groups only the rows the app has fetched, up to the data row limit. Filter the data source with a delegable condition first, so you group the rows you actually want.")
+    ),
+    section(
+      "size",
+      "Size the rows",
+      ul(
+        "Use a **Blank flexible height** gallery for the outer gallery when groups have different numbers of child rows. Each row grows to fit its content.",
+        "Set the inner gallery's Height from its row count, as above, and turn off its scroll bar so the page scrolls as one list.",
+        "Microsoft notes that if someone scrolls a flexible height gallery before all items load, the item in view can be pushed down. Use a standard gallery if that matters."
+      )
+    ),
+    section(
+      "totals",
+      "Show totals for each parent",
+      code(`// Label in the outer template: Text
+"Items: " & CountRows(Filter(OrderLines, OrderID = ThisItem.ID)) &
+" | Total: " & Text(Sum(Filter(OrderLines, OrderID = ThisItem.ID), Quantity * Price), "$#,##0.00")`, "Totals per parent row"),
+      p("Calculate totals from the data, not from the inner gallery's controls. A gallery's AllItems only holds the rows that have loaded so far.")
+    ),
+    section(
+      "performance",
+      "Keep it fast",
+      ul(
+        "**Nesting is limited to two levels.** You can't put a gallery inside a gallery that's already inside another gallery.",
+        "**Each outer row can trigger its own query** when the inner Items filters a data source. Load the child rows once into a collection, or use a Dataverse relationship, when the outer list is long.",
+        "**Turn on DelayItemLoading** on the outer gallery so the screen appears before the rows load.",
+        "**Check calls with Live monitor** to see how many requests the screen makes."
+      )
     )
   ],
   faqs: [
     {
-      question: "What's the difference between Collect and ClearCollect?",
-      answer: "Collect adds rows to a collection and keeps what's already there. ClearCollect empties the collection first, then adds the rows, so it replaces the contents."
+      question: "How do I put a gallery inside another gallery in Power Apps?",
+      answer: "Select the first row template of the outer gallery, then insert a gallery. Set the inner gallery's Items to the child rows for ThisItem, such as Filter(OrderLines, OrderID = ThisItem.ID)."
     },
     {
-      question: "Why does my collection only have 500 or 2,000 rows?",
-      answer: "ClearCollect and Collect aren't delegable. When you collect from a data source, Power Apps only fetches up to the app's data row limit. Filter with a delegable formula first, or show the data source directly."
+      question: "How many levels can galleries be nested?",
+      answer: "Two. You can put a gallery inside a gallery, but not inside a gallery that is itself inside another gallery."
     },
     {
-      question: "How do I remove an item from a collection?",
-      answer: "Use Remove(colName, ThisItem) from a gallery, or RemoveIf(colName, condition) to remove every matching row. Clear(colName) removes all rows."
-    },
-    {
-      question: "Do collections keep their data when the app closes?",
-      answer: "No. A collection only lasts while the app runs. Use SaveData and LoadData to keep a collection on the device between sessions."
+      question: "How do I group a gallery by a column in Power Apps?",
+      answer: "Set the outer gallery's Items to GroupBy(Source, Column, Rows), show the group name in a label, and put a nested gallery inside with Items set to ThisItem.Rows."
     }
   ],
-  relatedTools: ["power-apps-delegation-checker"],
-  relatedPatterns: ["calculate-totals-gallery-collection", "patch-collection-checklist-items", "export-collection-to-csv-power-apps"],
+  relatedTools: ["gallery-search-filter-builder", "power-apps-delegation-checker"],
+  relatedPatterns: ["calculate-totals-gallery-collection", "power-apps-gallery-inline-edit-save"],
   relatedLinks: [
-    { href: "/guides/power-fx-set-vs-updatecontext-vs-with", label: "Set vs UpdateContext vs With" },
-    { href: "/guides/power-apps-offline-savedata-loaddata", label: "Offline with SaveData and LoadData" }
+    { href: "/functions/groupby", label: "GroupBy function" },
+    { href: "/guides/power-apps-live-monitor-app-checker", label: "Check calls with Live monitor" }
   ],
   sources: [
-    learnDoc("power-platform/power-fx/reference/function-clear-collect-clearcollect", "Collect, Clear and ClearCollect functions"),
-    learnDoc("power-apps/maker/canvas-apps/working-with-variables", "Understand canvas-app variables and collections"),
-    learnDoc("power-apps/maker/canvas-apps/create-update-collection", "Create and update a collection")
+    learnDoc("power-apps/maker/canvas-apps/controls/control-gallery", "Gallery control"),
+    learnDoc("power-apps/maker/canvas-apps/add-gallery", "Show a list of items in canvas apps"),
+    learnDoc("power-platform/power-fx/reference/function-groupby", "GroupBy and Ungroup functions")
   ]
 };
 
-export const navigateGuide: Guide = {
-  slug: "power-apps-navigate-screens-pass-data",
-  title: "Navigate between screens in Power Apps and pass data to the next screen",
-  shortTitle: "Navigate and pass data",
-  description: "Move between screens with Navigate and Back, choose a transition, pass a record or value to the next screen with a context variable, a global variable or the gallery's Selected item, and open the app on a specific screen with Param and StartScreen.",
+export const mapLocationGuide: Guide = {
+  slug: "power-apps-map-location-address-input",
+  title: "Maps and location in Power Apps: map control, address input and GPS",
+  shortTitle: "Maps and location",
+  description: "Show records as pins on an interactive map, let people pick an address with suggestions, read the device's GPS position with the Location signal, and know which features need your admin to turn on full geospatial support.",
   eyebrow: "Power Apps how-to",
   keywords: [
-    "Power Apps Navigate",
-    "Power Apps pass data between screens",
-    "Navigate context variable",
-    "Power Apps Back function",
-    "Power Apps StartScreen Param",
-    "Power Apps deep link to screen"
+    "Power Apps map control",
+    "Power Apps address input",
+    "Power Apps Location.Latitude",
+    "Power Apps GPS location",
+    "Power Apps show pins on map",
+    "Power Apps geospatial"
   ],
   published,
   updated: published,
-  quickAnswer: "Use Navigate(scrDetails, ScreenTransition.Cover) in a button's OnSelect to change screens, and Back() to return. To pass data, add a record as the third argument: Navigate(scrDetails, ScreenTransition.None, { locRequest: ThisItem }). locRequest is then a context variable on scrDetails. You can also just read galRequests.Selected from the next screen. To open the app on a screen, set App.StartScreen using Param(\"screen\").",
+  quickAnswer: "Insert > Media > Map adds an interactive map. Set its Items to a table with latitude and longitude columns, and set ItemsLatitudes, ItemsLongitudes and ItemsLabels to those column names in quotes. Location.Latitude and Location.Longitude give the device's position. The Address input control and pins from addresses need full geospatial support, which an admin turns on per environment in the Power Platform admin center.",
   sections: [
     section(
-      "basics",
-      "Navigate and Back",
-      code(`// Go to the details screen
-Navigate(scrDetails, ScreenTransition.Cover)
-
-// Return to the previous screen, with the reverse transition
-Back()`, "OnSelect"),
+      "support",
+      "Limited vs full support",
       table(
-        ["Transition", "Effect"],
-        ["ScreenTransition.None", "Instant switch (the default)"],
-        ["ScreenTransition.Fade", "The old screen fades out"],
-        ["ScreenTransition.Cover / CoverRight", "The new screen slides over the old one"],
-        ["ScreenTransition.UnCover / UnCoverRight", "The old screen slides away"]
+        ["Feature", "Limited (default)", "Full"],
+        ["Map tiles", "Yes", "Yes"],
+        ["Pins and shapes from latitude and longitude", "Yes", "Yes"],
+        ["Pins and route waypoints from addresses", "No", "Yes"],
+        ["Routes between waypoints", "No", "Yes"],
+        ["Address input suggestions", "No", "Yes"]
       ),
-      p("Back remembers every screen you navigated through and uses the reverse transition unless you pass one. It returns false if there's nowhere to go back to.")
+      p("To turn on full support, an admin opens the environment in the Power Platform admin center, goes to **Settings > Product > Features**, turns on **Full** under **Map and address services**, and agrees to the terms. The controls use the Spatial Services connector, so data policies must allow it. Geospatial controls aren't available in US Government clouds.")
     ),
     section(
-      "pass",
-      "Three ways to pass data",
-      table(
-        ["Method", "Formula", "Best when"],
-        ["Read the gallery", "`galRequests.Selected.Title` on the next screen", "One gallery leads to one detail screen"],
-        ["Context variable", "`Navigate(scrDetails, ScreenTransition.None, { locRequest: ThisItem })`", "Several screens or controls lead to the same screen"],
-        ["Global variable", "`Set(gblRequest, ThisItem); Navigate(scrDetails)`", "Many screens need the same record"]
-      ),
-      p("Screens that aren't showing keep running, so formulas on one screen can refer to controls on another. A context variable passed with Navigate is the only way to set a context variable on a screen other than the current one.")
-    ),
-    section(
-      "form",
-      "Open a form for new or existing records",
-      code(`// New request button
-NewForm(frmRequest);
-Navigate(scrEdit, ScreenTransition.Cover)
+      "pins",
+      "Show records as pins",
+      code(`// Map: Items
+Filter(Sites, Region = drpRegion.Selected.Value)
 
-// Edit icon in the gallery
-EditForm(frmRequest);
-Navigate(scrEdit, ScreenTransition.Cover, { locRequest: ThisItem })
-
-// frmRequest.Item on scrEdit
-locRequest`, "Form navigation"),
-      p("In the form's OnSuccess, call `Back()` so people return to the list after saving.")
-    ),
-    section(
-      "visible",
-      "Run code when a screen opens or closes",
+// Map: ItemsLabels, ItemsLatitudes, ItemsLongitudes (column names, in quotes)
+"Title"
+"Latitude"
+"Longitude"`, "Pins from a table"),
       ul(
-        "**OnVisible** on the new screen runs every time it appears. Use it to refresh data or reset controls.",
-        "**OnHidden** on the old screen runs when you leave it.",
-        "`App.ActiveScreen` tells you which screen is showing, for example to highlight the current item in a navigation menu."
-      ),
-      note("Heavy work in OnVisible runs on every visit. Load data once in a named formula or App.OnStart if it doesn't change between visits.")
+        "A map shows up to 5,000 pins from latitude and longitude, but only 50 from addresses, because addresses must be looked up first.",
+        "Store latitude and longitude in your data where you can. When both are set, the map uses them and skips the address.",
+        "Turn on **Cluster pins** to group nearby pins when people zoom out.",
+        "**ItemsColors** and **ItemsIcons** set a color or icon per pin from columns in the data."
+      )
     ),
     section(
-      "deep-link",
-      "Open the app on a specific screen",
-      p("Add parameters to the app's web link, such as `&screen=details&id=42`, and read them with `Param()`. Param always returns text."),
-      code(`// App.StartScreen
-If(Param("screen") = "details", scrDetails, scrHome)
+      "selected",
+      "React to what people select",
+      table(
+        ["Output", "What it gives you"],
+        ["`Map1.Selected`", "The record of the selected pin"],
+        ["`Map1.ClickedLocation`", "The latitude and longitude of the last place clicked"],
+        ["`Map1.CenterLocation`", "The map's center point"],
+        ["`Map1.GeocodedItems`", "Coordinates looked up for pins given as addresses"]
+      ),
+      p("For example, show a details panel with `Map1.Selected.Title`, or set **Show info cards** to *On click* to show the pin's fields in a card on the map.")
+    ),
+    section(
+      "address",
+      "Pick an address with suggestions",
+      p("Insert the **Address input** control. As people type, it suggests addresses and, once they pick one, returns it as separate fields."),
+      code(`// Save the chosen address
+Patch(Sites, Defaults(Sites), {
+    Title: txtName.Text,
+    Address: AddressInput1.FreeformAddress,
+    City: AddressInput1.Municipality,
+    PostalCode: AddressInput1.PostalCode,
+    Latitude: AddressInput1.SelectedLatitude,
+    Longitude: AddressInput1.SelectedLongitude
+})`, "Address input"),
+      ul(
+        "By default it searches around the user's location. Turn on **Search within radius** and set Latitude, Longitude and Radius in meters to narrow it.",
+        "**Country set** limits suggestions to countries, such as `US,CA`.",
+        "**Search result limit** sets how many suggestions show."
+      )
+    ),
+    section(
+      "gps",
+      "Read the device's location",
+      code(`// Where am I?
+Location.Latitude
+Location.Longitude
 
-// scrDetails: OnVisible
-If(
-    !IsBlank(Param("id")),
-    Set(gblRequest, LookUp(Requests, ID = Value(Param("id"))))
-)`, "Deep link"),
-      p("Use this in email notifications from a flow, so the link opens the right record. Get the app's web link from the app's **Details** page.")
+// Map: show the user's position
+// Show current location = On
+// CurrentLocationLatitude: Location.Latitude
+// CurrentLocationLongitude: Location.Longitude
+
+// Stamp a check-in with the position
+Patch(CheckIns, Defaults(CheckIns), {
+    Title: User().FullName,
+    Latitude: Location.Latitude,
+    Longitude: Location.Longitude
+})`, "Location signal"),
+      ul(
+        "The first time the app reads Location, the device asks the user for permission.",
+        "Location comes from GPS and other information, such as cell towers and the IP address, so accuracy varies, especially in a browser.",
+        "Formulas that use Location recalculate as the device moves, which uses battery. Use `Disable(Location)` and `Enable(Location)` to stop and start updates."
+      ),
+      note("To just open directions in the phone's maps app, use Launch with a maps link. It needs no geospatial support.")
     )
   ],
   faqs: [
     {
-      question: "How do I pass a value to another screen in Power Apps?",
-      answer: "Add a record as the third argument of Navigate, such as Navigate(scrDetails, ScreenTransition.None, { locRequest: ThisItem }). locRequest becomes a context variable on scrDetails. You can also read Gallery.Selected or use a global variable set with Set."
+      question: "Why doesn't the Address input control work in my app?",
+      answer: "Address input needs full geospatial support. An admin turns it on per environment in the Power Platform admin center under Settings > Product > Features > Map and address services, and data policies must allow the Spatial Services connector."
     },
     {
-      question: "How do I go back to the previous screen?",
-      answer: "Use Back(). It returns to the screen shown before, with the reverse of the transition used to get there."
+      question: "How do I get the current GPS location in Power Apps?",
+      answer: "Use Location.Latitude and Location.Longitude. The device asks for permission the first time. Use Disable(Location) when you don't need updates, to save battery."
     },
     {
-      question: "How do I open a Power Apps app on a specific screen?",
-      answer: "Add a parameter to the app's link, such as &screen=details, and set App.StartScreen to a formula that checks Param(\"screen\") and returns the screen to show."
+      question: "How many pins can the Power Apps map show?",
+      answer: "Up to 5,000 pins from latitude and longitude, and up to 50 from addresses. Store coordinates in your data to avoid the address limit."
     }
   ],
-  relatedTools: ["gallery-search-filter-builder"],
-  relatedPatterns: ["teams-channel-notification-deep-link-to-app", "power-apps-form-mode-new-edit-view"],
+  relatedTools: [],
+  relatedPatterns: ["power-apps-launch-email-phone-maps-links"],
   relatedLinks: [
-    { href: "/guides/power-fx-set-vs-updatecontext-vs-with", label: "Set vs UpdateContext vs With" },
-    { href: "/guides/power-apps-form-validation", label: "Power Apps form validation" }
+    { href: "/guides/power-platform-environments-data-policies", label: "Environments and data policies" }
   ],
   sources: [
-    learnDoc("power-platform/power-fx/reference/function-navigate", "Back and Navigate functions"),
-    learnDoc("power-platform/power-fx/reference/function-param", "Launch and Param functions"),
-    learnDoc("power-apps/maker/canvas-apps/add-screen-context-variables", "Add a screen and navigate between screens")
+    learnDoc("power-apps/maker/canvas-apps/geospatial-overview", "Add geospatial controls to canvas apps"),
+    learnDoc("power-apps/maker/canvas-apps/geospatial-component-map", "Interactive map control"),
+    learnDoc("power-apps/maker/canvas-apps/geospatial-component-input-address", "Address input control"),
+    learnDoc("power-platform/power-fx/reference/signals", "Acceleration, App, Compass, Connection and Location signals")
   ]
 };
 

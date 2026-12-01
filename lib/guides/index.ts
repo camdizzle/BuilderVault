@@ -1,4 +1,4 @@
-import { collectionsGuide, navigateGuide, fxParseJsonGuide, accessibilityGuide } from "./collections-nav-json-a11y-guides";
+import { nestedGalleryGuide, mapLocationGuide, fxParseJsonGuide, accessibilityGuide } from "./gallery-map-json-a11y-guides";
 import { licensingGuide, autonomousAgentGuide, voiceAgentGuide, studioPowerFxGuide } from "./agents-voice-fx-licensing-guides";
 import { teamsAppGuide, appVersionsGuide, entitiesGuide, agentTestingGuide } from "./teams-versions-agent-test-guides";
 import { dataflowsGuide, teamsDataverseGuide, pagesListsFormsGuide, environmentsGuide } from "./dataflow-teams-pages-env-guides";
@@ -177,8 +177,8 @@ export const guides: Guide[] = [
   voiceAgentGuide,
   studioPowerFxGuide,
   licensingGuide,
-  collectionsGuide,
-  navigateGuide,
+  nestedGalleryGuide,
+  mapLocationGuide,
   fxParseJsonGuide,
   accessibilityGuide,
   sharePointQuickStartGuide,
