@@ -1,3 +1,4 @@
+import { dataflowsGuide, teamsDataverseGuide, pagesListsFormsGuide, environmentsGuide } from "./dataflow-teams-pages-env-guides";
 import { columnChangeGuide, variablesComposeGuide, flowTimeZoneGuide, docApprovalGuide } from "./flow-change-vars-time-approval-guides";
 import { formValidationGuide, liveMonitorGuide, modernControlsGuide, copilotAppGuide } from "./apps-quality-guides";
 import { columnFormattingGuide, copilotAlmGuide, mcpGuide, webhooksServiceBusGuide } from "./mcp-webhooks-alm-format-guides";
@@ -161,6 +162,10 @@ export const guides: Guide[] = [
   variablesComposeGuide,
   flowTimeZoneGuide,
   docApprovalGuide,
+  dataflowsGuide,
+  teamsDataverseGuide,
+  pagesListsFormsGuide,
+  environmentsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
