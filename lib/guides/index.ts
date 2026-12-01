@@ -1,3 +1,4 @@
+import { columnFormattingGuide, copilotAlmGuide, mcpGuide, webhooksServiceBusGuide } from "./mcp-webhooks-alm-format-guides";
 import { businessEventsGuide, promptsGuide, publishAgentGuide } from "./prompts-publish-events-guides";
 import { customApiGuide, firstPcfGuide, multiAgentGuide } from "./agents-api-pcf-guides";
 import { elasticTablesGuide, firstPluginGuide, generativeOrchestrationGuide } from "./orchestration-elastic-plugin-guides";
@@ -146,6 +147,10 @@ export const guides: Guide[] = [
   promptsGuide,
   publishAgentGuide,
   businessEventsGuide,
+  mcpGuide,
+  webhooksServiceBusGuide,
+  copilotAlmGuide,
+  columnFormattingGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
