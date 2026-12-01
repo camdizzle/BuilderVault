@@ -76,7 +76,7 @@ const excelNoTable: ErrorPage = {
   description: "Why the Excel Online (Business) actions show no tables, or fail with an error that starts Error executing the api, and how to format the data as a table.",
   keywords: ["Error executing the api Excel", "Power Automate Excel no table", "Excel table not showing Power Automate", "List rows present in a table no table", "Excel Online table dropdown empty"],
   quickAnswer: "The Excel actions in Power Automate only work with data formatted as an Excel table, not a plain range of cells. If the Table box shows nothing, or a typed table name fails with an error that begins Error executing the api, open the workbook, select the data, and use Insert > Table. Then pick the table from the list.",
-  variants: [],
+  variants: ["could not retrieve values, error executing the API"],
   meaning: [
     p("**List rows present in a table**, **Add a row into a table** and most other Excel Online (Business) actions read and write named tables. A sheet of cells with headings looks like a table but isn't one until it is formatted as a table."),
     p("Microsoft notes that typing a table name that doesn't exist, or leaving the Table box empty, produces an error that begins **Error executing the api**.")
@@ -85,7 +85,8 @@ const excelNoTable: ErrorPage = {
     ol(
       "The data isn't formatted as a table.",
       "A table name was typed by hand and doesn't match, or the table was renamed.",
-      "The Table box was left empty, or filled from dynamic content that was blank for this run."
+      "The Table box was left empty, or filled from dynamic content that was blank for this run.",
+      "When the File or Table box shows could not retrieve values, Microsoft says OneDrive IP permissions can cause it. Check the account's access and any IP restrictions on OneDrive, and use the connector that matches where the file lives."
     )
   ],
   fixes: [
@@ -107,8 +108,8 @@ const excelNoTable: ErrorPage = {
   relatedTools: [],
   relatedPatterns: ["excel-list-rows-large-table-filter-power-automate", "office-scripts-run-script-excel-power-automate", "excel-date-serial-number-power-automate"],
   relatedLinks: [{ href: "/guides/power-automate-excel-quick-start", label: "Excel connector quick start" }],
-  relatedErrors: ["file-is-locked-for-shared-use-power-automate", "429-rate-limit-exceeded-power-automate"],
-  sources: [excelTableDoc, excelConnectorDoc]
+  relatedErrors: ["file-is-locked-for-shared-use-power-automate", "429-rate-limit-exceeded-power-automate", "excel-online-403-forbidden-power-automate"],
+  sources: [excelTableDoc, excelConnectorDoc, learnDoc("troubleshoot/power-platform/power-automate/flow-creation/fail-to-list-excel-online-tables-retrieving-values", "Fail to list Excel Online tables")]
 };
 
 export const flowErrorsThree: ErrorPage[] = [connectionProperty, excelNoTable];

@@ -230,7 +230,7 @@ const forbidden: ErrorPage = {
     { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" },
     { href: "/guides/power-automate-sharepoint-quick-start", label: "SharePoint connector quick start" }
   ],
-  relatedErrors: ["401-unauthorized-power-automate", "app-not-compliant-data-loss-prevention-policies", "principal-user-is-missing-privilege-dataverse", "approval-remote-endpoint-returned-error-http-403"],
+  relatedErrors: ["excel-online-403-forbidden-power-automate", "401-unauthorized-power-automate", "app-not-compliant-data-loss-prevention-policies", "principal-user-is-missing-privilege-dataverse", "approval-remote-endpoint-returned-error-http-403"],
   sources: [fixConnectionsDoc, brokenConnectionsDoc, manageConnectionsDoc]
 };
 

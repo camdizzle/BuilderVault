@@ -205,7 +205,7 @@ const badGateway: ErrorPage = {
     { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" },
     { href: "/standards/error-handling-standards", label: "Power Platform Error Handling Standards" }
   ],
-  relatedErrors: ["429-rate-limit-exceeded-power-automate", "actionfailed-no-dependent-actions-succeeded"],
+  relatedErrors: ["excel-online-502-badgateway-read-only-workbook", "429-rate-limit-exceeded-power-automate", "actionfailed-no-dependent-actions-succeeded"],
   sources: [troubleshootDoc, limitsDoc, errorHandlingDoc]
 };
 
@@ -314,6 +314,7 @@ const fileLocked: ErrorPage = {
       "Add a **Delay** of one or two minutes, and set it to run after the file action has failed, using **Run after** in its settings."
     ),
     p("The loop tries the action, waits when it fails, and leaves as soon as it succeeds. After the loop, check `varDone` and send a notification if it is still false. The [Do until pattern](/patterns/do-until-polling-loop-timeout-power-automate) covers the loop limits."),
+    p("**Excel workbooks.** Microsoft notes that an Excel file can stay locked for updates or deletes for up to 6 minutes after the Excel Online (Business) connector last used it. Make the retry loop's total wait longer than that before a flow moves, renames or deletes a workbook it just edited."),
     p("**When the flow locks its own file.** Add a short Delay between creating a file and updating its properties, or set the properties in the same action that creates it where the action allows."),
     p("**When the library requires check-out.** Use the **Check out file** action before the change and **Check in file** after it. If someone else has it checked out, the flow has to wait for them, or a library owner can discard the check-out.")
   ],
@@ -332,8 +333,8 @@ const fileLocked: ErrorPage = {
   relatedTools: [],
   relatedPatterns: ["do-until-polling-loop-timeout-power-automate", "move-copy-sharepoint-files-rename-conflict-power-automate", "power-automate-try-catch-scope-error-handling"],
   relatedLinks: [{ href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" }],
-  relatedErrors: ["412-precondition-failed-etag-mismatch", "badgateway-502-power-automate"],
-  sources: [sharePointConnectorDoc, automateDoc("sharepoint-overview", "Use SharePoint and Power Automate to build workflows"), errorHandlingDoc]
+  relatedErrors: ["412-precondition-failed-etag-mismatch", "badgateway-502-power-automate", "excel-online-502-badgateway-read-only-workbook"],
+  sources: [sharePointConnectorDoc, learnDoc("connectors/excelonlinebusiness", "Excel Online (Business) connector reference"), automateDoc("sharepoint-overview", "Use SharePoint and Power Automate to build workflows"), errorHandlingDoc]
 };
 
 const preconditionFailed: ErrorPage = {
