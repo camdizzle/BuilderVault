@@ -1,3 +1,4 @@
+import { copilotAnalyticsGuide, mobileOfflineGuide, xrmWebApiGuide } from "./mobile-webapi-analytics-guides";
 import { copilotHandoffGuide, formScriptsGuide, shareModelDrivenAppGuide } from "./script-share-handoff-guides";
 import { customPagesGuide, firstCopilotAgentGuide, viewsChartsDashboardsGuide } from "./pages-views-agent-guides";
 import { commandBarPowerFxGuide, copilotKnowledgeGuide, modelDrivenFormsGuide } from "./forms-knowledge-command-guides";
@@ -126,6 +127,9 @@ export const guides: Guide[] = [
   formScriptsGuide,
   shareModelDrivenAppGuide,
   copilotHandoffGuide,
+  mobileOfflineGuide,
+  xrmWebApiGuide,
+  copilotAnalyticsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
