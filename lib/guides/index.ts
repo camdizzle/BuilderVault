@@ -1,3 +1,4 @@
+import { formValidationGuide, liveMonitorGuide, modernControlsGuide, copilotAppGuide } from "./apps-quality-guides";
 import { columnFormattingGuide, copilotAlmGuide, mcpGuide, webhooksServiceBusGuide } from "./mcp-webhooks-alm-format-guides";
 import { businessEventsGuide, promptsGuide, publishAgentGuide } from "./prompts-publish-events-guides";
 import { customApiGuide, firstPcfGuide, multiAgentGuide } from "./agents-api-pcf-guides";
@@ -151,6 +152,10 @@ export const guides: Guide[] = [
   webhooksServiceBusGuide,
   copilotAlmGuide,
   columnFormattingGuide,
+  formValidationGuide,
+  liveMonitorGuide,
+  modernControlsGuide,
+  copilotAppGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
