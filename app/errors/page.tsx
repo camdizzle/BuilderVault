@@ -7,7 +7,7 @@ import { errorProductAnchor } from "@/lib/navigation";
 
 export const metadata = {
   title: "Power Automate, Power Apps, Power Pages and Solution Error Messages and Fixes",
-  description: "Look up a Power Automate or Power Apps error message and get its meaning, causes and fix. Covers InvalidTemplate, null values, Parse JSON, Filter Query, throttling, approvals, Dataverse plug-ins and limits, flows called from Power Apps, broken connections and sign-in, Patch errors, solution imports, desktop flows and the Power Pages Web API.",
+  description: "Look up a Power Automate or Power Apps error message and get its meaning, causes and fix. Covers InvalidTemplate, null values, Parse JSON, Filter Query, throttling, approvals, Dataverse plug-ins and limits, flows called from Power Apps, broken connections and sign-in, Patch errors, solution imports, desktop flows, the Power Pages Web API and Copilot Studio agent error codes.",
   alternates: { canonical: "/errors" }
 };
 
@@ -18,7 +18,8 @@ const productIntro: Record<string, string> = {
   Dataverse: "Errors from plug-ins and custom code on Dataverse tables, database timeouts, and the service protection limits that throttle busy flows and integrations.",
   "Solution import": "Errors from importing, upgrading and uninstalling solutions, and from flows after a deployment.",
   "Desktop flows": "Errors from Power Automate for desktop: browser and UI automation, machine sign-in, unattended sessions and desktop flow connections.",
-  "Power Pages": "Errors from the Power Pages Web API and site security: exposed columns, table permissions, request tokens and table names."
+  "Power Pages": "Errors from the Power Pages Web API and site security: exposed columns, table permissions, request tokens and table names.",
+  "Copilot Studio": "Error codes from Copilot Studio agents: agent flows that time out or return nothing, topic loops and redirects, usage limits, content filtering, sign-in and data policies."
 };
 
 const guideSlugs = ["troubleshoot-failed-flow-run", "fix-common-power-fx-formula-errors"];

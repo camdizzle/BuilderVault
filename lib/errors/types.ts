@@ -1,6 +1,6 @@
 import type { GuideBlock, GuideLink } from "../guides/types";
 
-export type ErrorProduct = "Power Automate" | "Power Apps" | "Dataverse" | "Solution import" | "Connections and sign-in" | "Desktop flows" | "Power Pages";
+export type ErrorProduct = "Power Automate" | "Power Apps" | "Dataverse" | "Solution import" | "Connections and sign-in" | "Desktop flows" | "Power Pages" | "Copilot Studio";
 
 export type ErrorPage = {
   slug: string;
