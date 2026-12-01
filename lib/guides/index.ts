@@ -1,3 +1,4 @@
+import { dataOperationsGuide, solutionFlowsGuide, copilotFlowGuide, columnTypesGuide } from "./dataops-solution-copilot-columns-guides";
 import { nestedGalleryGuide, mapLocationGuide, fxParseJsonGuide, accessibilityGuide } from "./gallery-map-json-a11y-guides";
 import { licensingGuide, autonomousAgentGuide, voiceAgentGuide, studioPowerFxGuide } from "./agents-voice-fx-licensing-guides";
 import { teamsAppGuide, appVersionsGuide, entitiesGuide, agentTestingGuide } from "./teams-versions-agent-test-guides";
@@ -181,6 +182,10 @@ export const guides: Guide[] = [
   mapLocationGuide,
   fxParseJsonGuide,
   accessibilityGuide,
+  dataOperationsGuide,
+  solutionFlowsGuide,
+  copilotFlowGuide,
+  columnTypesGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
