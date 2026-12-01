@@ -290,6 +290,7 @@ export const managedVsUnmanagedGuide: Guide = {
     "power-platform-pipelines-dev-test-prod"
   ],
   relatedLinks: [
+    { href: "/examples/power-platform-alm-checklist", label: "Power Platform ALM checklist" },
     { href: "/guides/power-platform-pipelines-guide", label: "Power Platform pipelines" },
     { href: "/guides/power-platform-connection-references-environment-variables", label: "Connection references and environment variables" },
     { href: "/alm/solutions", label: "Solution and deployment patterns" }

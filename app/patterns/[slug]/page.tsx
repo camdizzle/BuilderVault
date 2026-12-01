@@ -15,6 +15,7 @@ import {
   getRelatedPatterns
 } from "@/lib/patterns/patterns";
 import { isPatternIndexable } from "@/lib/patterns/indexing";
+import { getPagesLinkingToPattern, getSimilarPatterns } from "@/lib/patterns/links";
 import { getPatternSeo } from "@/lib/patterns/seo";
 import { absoluteUrl, authorStructuredData, formatDisplayDate, publisherOrganization, siteAuthor } from "@/lib/site";
 
@@ -78,6 +79,8 @@ export default async function PatternDetailPage({ params }: PatternDetailPagePro
   const seo = getPatternSeo(pattern);
   const relatedPatterns = getRelatedPatterns(pattern);
   const relatedCollections = getCollectionsForPattern(pattern.slug);
+  const explainedIn = getPagesLinkingToPattern(pattern.slug);
+  const similarPatterns = getSimilarPatterns(pattern, relatedPatterns.map((related) => related.slug), 3);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -286,6 +289,18 @@ export default async function PatternDetailPage({ params }: PatternDetailPagePro
                 </div>
               </div>
             ) : null}
+            {explainedIn.length > 0 ? (
+              <div className="card" style={{ padding: 20 }}>
+                <h2 style={{ fontSize: "1.15rem", marginTop: 0 }}>Explained in</h2>
+                <div style={{ display: "grid", gap: 10 }}>
+                  {explainedIn.map((link) => (
+                    <Link href={link.href} key={link.href}>
+                      {link.label} <span style={{ color: "var(--muted)", fontSize: "0.85rem" }}>({link.kind})</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             {relatedCollections.length > 0 ? (
               <div className="card" style={{ padding: 20 }}>
                 <h2 style={{ fontSize: "1.15rem", marginTop: 0 }}>Related collections</h2>
@@ -318,6 +333,20 @@ export default async function PatternDetailPage({ params }: PatternDetailPagePro
             >
               {relatedPatterns.map((relatedPattern) => (
                 <PatternCard key={relatedPattern.id} pattern={relatedPattern} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {similarPatterns.length > 0 ? (
+          <section style={{ display: "grid", gap: 18 }}>
+            <h2 className="section-title">More patterns like this</h2>
+            <div
+              className="grid"
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}
+            >
+              {similarPatterns.map((similarPattern) => (
+                <PatternCard key={similarPattern.id} pattern={similarPattern} />
               ))}
             </div>
           </section>

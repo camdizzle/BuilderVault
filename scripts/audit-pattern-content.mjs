@@ -17,7 +17,8 @@ const forbidden = [
   /TODO/i,
   /\bTBD\b/i,
   /placeholder/i,
-  /add .* here/i,
+  // Bounded so it only matches within one phrase, such as "add your code here", not words far apart in a built page.
+  /\badd [^.<>"\n]{0,40}\bhere\b/i,
   /implementation here/i,
   /configure controls/i,
   /\/\*.*implementation.*\*\//i
