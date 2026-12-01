@@ -1,3 +1,4 @@
+import { businessEventsGuide, promptsGuide, publishAgentGuide } from "./prompts-publish-events-guides";
 import { customApiGuide, firstPcfGuide, multiAgentGuide } from "./agents-api-pcf-guides";
 import { elasticTablesGuide, firstPluginGuide, generativeOrchestrationGuide } from "./orchestration-elastic-plugin-guides";
 import { copilotAdaptiveCardsGuide, serverLogicGuide, virtualTablesGuide } from "./logic-virtual-cards-guides";
@@ -142,6 +143,9 @@ export const guides: Guide[] = [
   multiAgentGuide,
   customApiGuide,
   firstPcfGuide,
+  promptsGuide,
+  publishAgentGuide,
+  businessEventsGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
