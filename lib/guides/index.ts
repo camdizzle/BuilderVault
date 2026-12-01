@@ -1,3 +1,4 @@
+import { docProcessingGuide, agentBuilderGuide, mainFormGuide, rollupGuide } from "./docproc-agentbuilder-forms-rollup-guides";
 import { siteMapGuide, tableOwnershipGuide, liquidGuide, pagesStylingGuide } from "./sitemap-ownership-liquid-styling-guides";
 import { dataOperationsGuide, solutionFlowsGuide, copilotFlowGuide, columnTypesGuide } from "./dataops-solution-copilot-columns-guides";
 import { nestedGalleryGuide, mapLocationGuide, fxParseJsonGuide, accessibilityGuide } from "./gallery-map-json-a11y-guides";
@@ -191,6 +192,10 @@ export const guides: Guide[] = [
   tableOwnershipGuide,
   liquidGuide,
   pagesStylingGuide,
+  docProcessingGuide,
+  agentBuilderGuide,
+  mainFormGuide,
+  rollupGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
