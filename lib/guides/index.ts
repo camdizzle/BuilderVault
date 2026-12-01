@@ -1,3 +1,4 @@
+import { siteMapGuide, tableOwnershipGuide, liquidGuide, pagesStylingGuide } from "./sitemap-ownership-liquid-styling-guides";
 import { dataOperationsGuide, solutionFlowsGuide, copilotFlowGuide, columnTypesGuide } from "./dataops-solution-copilot-columns-guides";
 import { nestedGalleryGuide, mapLocationGuide, fxParseJsonGuide, accessibilityGuide } from "./gallery-map-json-a11y-guides";
 import { licensingGuide, autonomousAgentGuide, voiceAgentGuide, studioPowerFxGuide } from "./agents-voice-fx-licensing-guides";
@@ -186,6 +187,10 @@ export const guides: Guide[] = [
   solutionFlowsGuide,
   copilotFlowGuide,
   columnTypesGuide,
+  siteMapGuide,
+  tableOwnershipGuide,
+  liquidGuide,
+  pagesStylingGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
