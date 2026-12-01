@@ -1,4 +1,4 @@
-import { code, learnDoc, note, ol, p, table, ul } from "../guides/types";
+import { code, learnDoc, ol, p, table, ul } from "../guides/types";
 import type { ErrorPage } from "./types";
 
 // Checked on 2026-12-01 against "Troubleshoot Dataverse Web API client errors" (No HTTP resource was found),
