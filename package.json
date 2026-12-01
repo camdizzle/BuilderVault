@@ -14,6 +14,7 @@
     "content:slug": "node scripts/slugify.mjs",
     "qa:routes": "node scripts/smoke-routes.mjs",
     "qa:sitemap": "node scripts/validate-sitemap-source.mjs",
+    "qa:links": "node scripts/check-links.mjs",
     "test:formatter": "node --experimental-strip-types --no-warnings scripts/test-power-fx-formatter.mjs",
     "test:tools": "node --experimental-strip-types --no-warnings --test \"scripts/tests/*.test.mjs\"",
     "qa": "npm run test:formatter && npm run test:tools && npm run validate:content && npm run content:audit && npm run qa:routes && npm run qa:sitemap",

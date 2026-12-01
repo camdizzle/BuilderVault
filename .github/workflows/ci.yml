@@ -29,3 +29,5 @@ jobs:
       - run: npm run build
       # Formatter tests, content validation, content audit, route smoke check, sitemap check
       - run: npm run qa
+      # Starts the built site and fails if any page links to a path that returns 404 or another error
+      - run: npm run qa:links
