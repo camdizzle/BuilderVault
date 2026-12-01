@@ -1591,3 +1591,9 @@ button {
   color: var(--accent-strong);
   font-weight: 700;
 }
+
+/* Error codes such as FlowActionInsufficientCredits have no spaces, so let them wrap on phones instead of widening the page.
+   Code blocks (pre) keep their own horizontal scroll. */
+.error-article :is(h1, h2, p, li, td, th) {
+  overflow-wrap: anywhere;
+}

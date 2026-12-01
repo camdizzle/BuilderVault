@@ -92,7 +92,7 @@ export default async function ErrorDetailPage({ params }: { params: Promise<{ sl
   };
 
   return (
-    <article style={{ padding: "54px 0" }}>
+    <article className="error-article" style={{ padding: "54px 0" }}>
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(articleData) }} type="application/ld+json" />
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} type="application/ld+json" />
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }} type="application/ld+json" />
