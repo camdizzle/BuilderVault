@@ -1,3 +1,4 @@
+import { customApiGuide, firstPcfGuide, multiAgentGuide } from "./agents-api-pcf-guides";
 import { elasticTablesGuide, firstPluginGuide, generativeOrchestrationGuide } from "./orchestration-elastic-plugin-guides";
 import { copilotAdaptiveCardsGuide, serverLogicGuide, virtualTablesGuide } from "./logic-virtual-cards-guides";
 import { copilotAnalyticsGuide, mobileOfflineGuide, xrmWebApiGuide } from "./mobile-webapi-analytics-guides";
@@ -138,6 +139,9 @@ export const guides: Guide[] = [
   generativeOrchestrationGuide,
   elasticTablesGuide,
   firstPluginGuide,
+  multiAgentGuide,
+  customApiGuide,
+  firstPcfGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
