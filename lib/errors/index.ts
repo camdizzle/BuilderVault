@@ -14,12 +14,13 @@ import { flowErrorsThree } from "./flow-errors-3";
 import { regexErrors } from "./regex-errors";
 import { formulaErrors } from "./formula-errors";
 import { moreErrors } from "./more-errors";
+import { flowFormulaErrors } from "./array-buffer-template-errors";
 import type { ErrorPage, ErrorProduct } from "./types";
 
 export type { ErrorPage, ErrorProduct } from "./types";
 export { errorSections } from "./types";
 
-export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...approvalErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...formulaErrors, ...moreErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...solutionErrors, ...desktopFlowErrors, ...powerPagesErrors];
+export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...approvalErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...solutionErrors, ...desktopFlowErrors, ...powerPagesErrors];
 
 export const errorProducts: ErrorProduct[] = ["Power Automate", "Connections and sign-in", "Power Apps", "Dataverse", "Solution import", "Desktop flows", "Power Pages"];
 

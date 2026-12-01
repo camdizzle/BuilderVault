@@ -1,3 +1,4 @@
+import { comboBoxGuide, flowNumbersGuide } from "./combobox-numbers-guides";
 import { docProcessingGuide, agentBuilderGuide, mainFormGuide, rollupGuide } from "./docproc-agentbuilder-forms-rollup-guides";
 import { siteMapGuide, tableOwnershipGuide, liquidGuide, pagesStylingGuide } from "./sitemap-ownership-liquid-styling-guides";
 import { dataOperationsGuide, solutionFlowsGuide, copilotFlowGuide, columnTypesGuide } from "./dataops-solution-copilot-columns-guides";
@@ -181,10 +182,12 @@ export const guides: Guide[] = [
   studioPowerFxGuide,
   licensingGuide,
   nestedGalleryGuide,
+  comboBoxGuide,
   mapLocationGuide,
   fxParseJsonGuide,
   accessibilityGuide,
   dataOperationsGuide,
+  flowNumbersGuide,
   solutionFlowsGuide,
   copilotFlowGuide,
   columnTypesGuide,
