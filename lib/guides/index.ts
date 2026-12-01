@@ -2,6 +2,7 @@ import { comboBoxGuide, flowNumbersGuide } from "./combobox-numbers-guides";
 import { peopleSearchGuide } from "./people-search-guide";
 import { systemTopicsGuide } from "./system-topics-guide";
 import { dataverseSearchGuide } from "./dataverse-search-guide";
+import { sharedMailboxGuide } from "./shared-mailbox-guide";
 import { docProcessingGuide, agentBuilderGuide, mainFormGuide, rollupGuide } from "./docproc-agentbuilder-forms-rollup-guides";
 import { siteMapGuide, tableOwnershipGuide, liquidGuide, pagesStylingGuide } from "./sitemap-ownership-liquid-styling-guides";
 import { dataOperationsGuide, solutionFlowsGuide, copilotFlowGuide, columnTypesGuide } from "./dataops-solution-copilot-columns-guides";
@@ -189,6 +190,7 @@ export const guides: Guide[] = [
   peopleSearchGuide,
   systemTopicsGuide,
   dataverseSearchGuide,
+  sharedMailboxGuide,
   mapLocationGuide,
   fxParseJsonGuide,
   accessibilityGuide,
