@@ -391,6 +391,23 @@ button {
   white-space: pre-wrap;
 }
 
+.copy-status {
+  color: #b8d8ce;
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 8px 12px 0;
+}
+
+/* Kept in the page while empty, so screen readers announce the next message. */
+.copy-status:empty {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
 @media (max-width: 920px) {
   .split-grid {
     grid-template-columns: 1fr;
@@ -497,6 +514,17 @@ button {
 
 .tool-panel > * {
   min-width: 0;
+}
+
+/* Long names with no spaces, such as SharePoint's Due_x0020_Date, wrap instead of pushing the page sideways on phones.
+   Code blocks (pre) keep their own horizontal scroll. Only the display changes, so copied text is unaffected. */
+.tool-panel {
+  overflow-wrap: anywhere;
+}
+
+.tool-panel .button {
+  max-width: 100%;
+  text-align: center;
 }
 
 .tool-panel .field span {
@@ -1249,7 +1277,7 @@ button {
   background: transparent;
   border: 0;
   color: var(--accent-strong);
-  min-height: 28px;
+  min-height: 32px;
   padding: 0;
   text-decoration: underline;
 }
@@ -1539,8 +1567,14 @@ button {
   cursor: pointer;
   font: inherit;
   font-weight: 800;
+  min-height: 32px;
   padding: 0;
   text-decoration: underline;
+}
+
+/* Text buttons inside tools, such as Remove column, get a finger-sized tap area on phones. */
+.tool-panel .link-button {
+  min-height: 32px;
 }
 
 .tool-trust-line {

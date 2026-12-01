@@ -12,7 +12,8 @@ export type ErrorEntry = {
   tools?: Array<{ href: string; title: string }>;
 };
 
-export type ErrorMatch = { entry: ErrorEntry; score: number; matched: string[] };
+/** exact: the message quotes the page's wording or its error code, or shares most of its distinctive words. */
+export type ErrorMatch = { entry: ErrorEntry; score: number; matched: string[]; exact: boolean };
 
 const stopWords = new Set(
   "a an and are as at be been but by can could did do does for from had has have if in into is it its not of on or our please so that the their then there these this to was were what when which while will with you your".split(" ")
@@ -38,6 +39,9 @@ function codes(text: string) {
   return unique((text.match(/0x[0-9a-fA-F]{6,8}|\b[A-Z][a-z]+(?:[A-Z][a-z]+)+\b/g) ?? []).map((code) => code.toLowerCase()));
 }
 
+/** HTTP status codes, such as 401 or 429. Many pages share one, so they count for less than an error code. */
+const statusCodes = (text: string) => unique(text.match(/\b[45]\d\d\b/g) ?? []);
+
 /** Names in quotes, such as an action or function name, differ between runs. */
 const quotedAsX = (text: string) => text.replace(/'[^'\s]{0,80}'/g, "'x'");
 
@@ -46,6 +50,7 @@ export function createErrorFinder(entries: ErrorEntry[]) {
     unique(errorTokens([entry.message, ...entry.variants, entry.title, ...entry.keywords].join(" ")))
   );
   const pageCodes = entries.map((entry) => codes([entry.message, ...entry.variants].join(" ")));
+  const pageStatuses = entries.map((entry) => statusCodes([entry.message, ...entry.variants, entry.title].join(" ")));
   const documentCount = new Map<string, number>();
   for (const tokens of pageTokens) for (const token of tokens) documentCount.set(token, (documentCount.get(token) ?? 0) + 1);
   const phraseOf = (text: string) => quotedAsX(text).toLowerCase().replace(/\s+/g, " ").replace(/[.…]+$/, "").slice(0, 70);
@@ -57,17 +62,23 @@ export function createErrorFinder(entries: ErrorEntry[]) {
   const idf = (token: string) => Math.log((entries.length + 1) / ((documentCount.get(token) ?? 0) + 0.5));
 
   return function find(input: string, limit = 5): ErrorMatch[] {
-    const tokens = unique(errorTokens(input)).filter((token) => documentCount.has(token));
+    const allTokens = unique(errorTokens(input));
+    const tokens = allTokens.filter((token) => documentCount.has(token));
     if (tokens.length === 0) return [];
     const inputWeight = tokens.reduce((sum, token) => sum + idf(token), 0);
     const inputCodes = codes(input);
+    const inputStatuses = statusCodes(input);
     const normalizedInput = quotedAsX(input).toLowerCase().replace(/\s+/g, " ");
 
     const results = entries.map((entry, index) => {
       const pageSet = new Set(pageTokens[index]);
       const matched = tokens.filter((token) => pageSet.has(token));
-      let score = matched.reduce((sum, token) => sum + idf(token), 0) / inputWeight;
-      if (inputCodes.some((code) => pageCodes[index].includes(code))) score += 0.5;
+      const weight = matched.reduce((sum, token) => sum + idf(token), 0);
+      let score = weight / inputWeight;
+      const codeHit = inputCodes.some((code) => pageCodes[index].includes(code));
+      if (codeHit) score += 0.5;
+      const statusHit = inputStatuses.some((status) => pageStatuses[index].includes(status));
+      if (statusHit) score += 0.25;
       // A message found word for word is strong evidence, shared between the pages that quote it.
       let phrase: { start: number; end: number; bonus: number } | null = null;
       for (const text of distinctPhrases[index]) {
@@ -76,7 +87,7 @@ export function createErrorFinder(entries: ErrorEntry[]) {
         if (start >= 0 && (!phrase || bonus > phrase.bonus)) phrase = { start, end: start + text.length, bonus };
       }
       if (phrase) score += phrase.bonus;
-      return { entry, score, matched, phrase };
+      return { entry, score, matched, phrase, codeHit, statusHit, weight };
     });
 
     // Flow errors wrap the specific reason inside a general message, such as "Unable to process template language
@@ -86,11 +97,18 @@ export function createErrorFinder(entries: ErrorEntry[]) {
       if (result.phrase && results.some((other) => other.phrase && other.phrase.start >= result.phrase!.end)) result.score -= 0.8;
     }
 
+    // Words the library has never seen still count when deciding how much of the message a page explains,
+    // so "my shopping list" doesn't match a page on the word "list" alone.
+    const coverage = (result: { matched: string[] }) => result.matched.length / allTokens.length;
+    const exact = (result: (typeof results)[number]) =>
+      Boolean(result.phrase) || result.codeHit || (coverage(result) >= 0.6 && result.weight >= 3 && result.score >= 0.8);
+
     return results
       .filter((result) => result.score >= 0.25 && result.matched.length > 0)
+      .filter((result) => exact(result) || result.statusHit || coverage(result) >= 0.4)
       .sort((a, b) => b.score - a.score)
       .slice(0, limit)
-      .map(({ entry, score, matched }) => ({ entry, score, matched }));
+      .map((result) => ({ entry: result.entry, score: result.score, matched: result.matched, exact: exact(result) }));
   };
 }
 

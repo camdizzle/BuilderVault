@@ -33,6 +33,24 @@ test("unrelated text finds nothing", () => {
   assert.deepEqual(find(""), []);
 });
 
+test("a page's own message is an exact match", () => {
+  for (const item of entries) {
+    const [top] = find(item.message);
+    assert.equal(top.entry.slug, item.slug);
+    assert.ok(top.exact, item.slug);
+  }
+});
+
+test("one shared word is not a match", () => {
+  assert.deepEqual(find("Hello world this is my shopping list item"), []);
+});
+
+test("a loose match is not called exact", () => {
+  const [top] = find("Please try again, the item was not found");
+  assert.ok(top);
+  assert.equal(top.exact, false);
+});
+
 test("status codes get a plain hint", () => {
   assert.ok(statusHint("Status code: 429")?.startsWith("HTTP 429"));
   assert.equal(statusHint("nothing here"), null);
