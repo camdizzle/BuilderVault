@@ -1,3 +1,4 @@
+import { elasticTablesGuide, firstPluginGuide, generativeOrchestrationGuide } from "./orchestration-elastic-plugin-guides";
 import { copilotAdaptiveCardsGuide, serverLogicGuide, virtualTablesGuide } from "./logic-virtual-cards-guides";
 import { copilotAnalyticsGuide, mobileOfflineGuide, xrmWebApiGuide } from "./mobile-webapi-analytics-guides";
 import { copilotHandoffGuide, formScriptsGuide, shareModelDrivenAppGuide } from "./script-share-handoff-guides";
@@ -134,6 +135,9 @@ export const guides: Guide[] = [
   serverLogicGuide,
   virtualTablesGuide,
   copilotAdaptiveCardsGuide,
+  generativeOrchestrationGuide,
+  elasticTablesGuide,
+  firstPluginGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,

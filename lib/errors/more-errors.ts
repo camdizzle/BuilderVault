@@ -1313,4 +1313,76 @@ const bpfVirtualTable: ErrorPage = {
   ]
 };
 
-export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit, onSavePreventDefaultBpf, bpfVirtualTable];
+const elasticDeepInsert: ErrorPage = {
+  product: "Dataverse",
+  published: "2026-12-01",
+  updated: "2026-12-01",
+  slug: "cannot-create-related-entities-elastic-table-deep-insert",
+  message: "Cannot create related entities. Create has to be called individually for each entity.",
+  title: "Fix \"Cannot create related entities. Create has to be called individually for each entity\"",
+  shortTitle: "Deep insert on an elastic table",
+  description: "Why creating a Dataverse row with its related rows in one request fails with \"Cannot create related entities\" on an elastic table, and how to create each row separately instead.",
+  keywords: [
+    "Cannot create related entities. Create has to be called individually for each entity",
+    "elastic table deep insert",
+    "Dataverse elastic table create related rows",
+    "deep insert not supported elastic table"
+  ],
+  quickAnswer: "Elastic tables don't support deep insert, which is creating a row and its related rows in one request. Create the parent row first, then create each related row in its own request, setting its lookup to the parent. For large loads, use CreateMultiple per table instead of one nested request.",
+  variants: [],
+  meaning: [
+    p("A deep insert sends a row together with related rows nested inside it, and Dataverse creates them all at once. Standard tables allow it. Elastic tables run on Azure Cosmos DB and don't support multi-row operations like this, so Dataverse rejects the request.")
+  ],
+  causes: [
+    table(
+      ["Where you see it", "Typical cause"],
+      ["Web API POST", "The body nests related rows, or a collection of child rows, under the new row"],
+      ["SDK for .NET", "The Entity passed to Create has RelatedEntities filled in"],
+      ["Code reused from a standard table", "The table was later created as, or moved to, an elastic table"]
+    )
+  ],
+  fixes: [
+    ol(
+      "Create the parent row on its own and keep the id it returns.",
+      "Create each related row in a separate request, with its lookup set to the parent.",
+      "For many related rows, send one CreateMultiple request per table.",
+      "Handle failures yourself. Elastic tables have no multi-row transactions, so a failed child doesn't undo the parent."
+    ),
+    code(`POST [org]/api/data/v9.2/contoso_orders
+{ "contoso_name": "Order 1001" }
+
+POST [org]/api/data/v9.2/contoso_orderlines
+{
+  "contoso_name": "Line 1",
+  "contoso_Order@odata.bind": "/contoso_orders(<order id>)"
+}`, "Create rows one at a time (Web API)")
+  ],
+  prevention: [
+    ul(
+      "Check whether a table is elastic before reusing code written for standard tables.",
+      "Don't rely on change sets or ExecuteTransaction for elastic tables. They run, but aren't all-or-nothing."
+    )
+  ],
+  faqs: [
+    {
+      question: "Do Dataverse elastic tables support deep insert?",
+      answer: "No. Create the parent row first, then create each related row in its own request."
+    },
+    {
+      question: "Can I use a batch change set to create related rows in an elastic table?",
+      answer: "The requests run, but elastic tables don't support transactions, so the change set isn't all-or-nothing. Handle partial failures in your code."
+    }
+  ],
+  relatedTools: [],
+  relatedPatterns: [],
+  relatedLinks: [
+    { href: "/guides/dataverse-elastic-tables-vs-standard-tables", label: "Elastic vs standard tables" },
+    { href: "/guides/dataverse-table-relationships-lookups-cascade", label: "Dataverse table relationships" }
+  ],
+  relatedErrors: [],
+  sources: [
+    learnDoc("power-apps/developer/data-platform/elastic-tables", "Elastic tables for developers")
+  ]
+};
+
+export const moreErrors: ErrorPage[] = [delegationWarning, sharePointFileNotFound, personMissingColumn, attachmentsDisabled, loadDataProblem, csvColumnsRequired, sendAsDenied, sharePointFileExists, childEmbeddedConnections, spRestPropertyMissing, rdpConsentRequired, officeScriptPayload, aiBuilderQuota, cannotDeleteAssociation, chartRecordLimit, onSavePreventDefaultBpf, bpfVirtualTable, elasticDeepInsert];
