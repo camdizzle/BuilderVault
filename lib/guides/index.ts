@@ -1,3 +1,4 @@
+import { licensingGuide, autonomousAgentGuide, voiceAgentGuide, studioPowerFxGuide } from "./agents-voice-fx-licensing-guides";
 import { teamsAppGuide, appVersionsGuide, entitiesGuide, agentTestingGuide } from "./teams-versions-agent-test-guides";
 import { dataflowsGuide, teamsDataverseGuide, pagesListsFormsGuide, environmentsGuide } from "./dataflow-teams-pages-env-guides";
 import { columnChangeGuide, variablesComposeGuide, flowTimeZoneGuide, docApprovalGuide } from "./flow-change-vars-time-approval-guides";
@@ -171,6 +172,10 @@ export const guides: Guide[] = [
   appVersionsGuide,
   entitiesGuide,
   agentTestingGuide,
+  autonomousAgentGuide,
+  voiceAgentGuide,
+  studioPowerFxGuide,
+  licensingGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
