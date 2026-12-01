@@ -85,8 +85,7 @@ const approvalTimedOut: ErrorPage = {
   keywords: ["Power Automate approval timed out", "approval 30 days limit", "Start and wait for an approval timed out", "ActionTimedOut approval", "approval expire Power Automate"],
   quickAnswer: "A flow run can last 30 days, counted from when the run started, and Microsoft's approvals documentation says an approval flow can wait for 28 days. When nobody answers in that time, the approval step shows Timed out and the run fails. The fix is in the design: set a shorter timeout on the approval action and add a branch that reminds or escalates, or split the work so that one flow creates the approval and another reacts to the response.",
   variants: [
-    "Start and wait for an approval: Timed out",
-    "Cannot wait on this approval in its current state."
+    "Start and wait for an approval: Timed out"
   ],
   meaning: [
     p("The run reached its maximum duration while the approval step was still waiting. The limit applies to the whole run, so time spent before the approval counts too."),
@@ -144,7 +143,7 @@ PT48H   forty-eight hours`, "Timeout"),
     { href: "/guides/power-automate-limits", label: "Power Automate limits reference" },
     { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" }
   ],
-  relatedErrors: ["approval-email-not-received-power-automate", "actionfailed-no-dependent-actions-succeeded", "approval-remote-endpoint-returned-error-http-403"],
+  relatedErrors: ["cannot-wait-on-this-approval-in-its-current-state", "approval-email-not-received-power-automate", "actionfailed-no-dependent-actions-succeeded", "approval-remote-endpoint-returned-error-http-403"],
   sources: [limitsDoc, knownIssuesDoc, automateDoc("modern-approvals", "Create and test an approval workflow"), approvalErrorsDoc]
 };
 
@@ -363,8 +362,7 @@ const approvalHttp403: ErrorPage = {
   keywords: ["The remote endpoint returned an error HTTP 403", "guest user cannot approve Power Automate", "cannot respond to approval", "approval email error try again later", "Sorry an error occurred approval"],
   quickAnswer: "The approver pressed Approve or Reject in the email and the response was refused. Microsoft documents this for guest users, who cannot respond from the card in the email. The workaround is to respond in the Power Automate portal, under Approvals. If the approver is not a guest, the request has probably been completed, cancelled or reassigned already, or the flow behind it has ended.",
   variants: [
-    "Sorry an error occurred please try again later.",
-    "Cannot wait on this approval in its current state."
+    "Sorry an error occurred please try again later."
   ],
   meaning: [
     p("The buttons in an approval email send the response from Outlook to Power Automate. HTTP 403 means Power Automate received it and refused it, because the person is not allowed to respond in that way or the request is no longer open."),
@@ -413,7 +411,7 @@ const approvalHttp403: ErrorPage = {
     { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" },
     { href: "/guides/power-automate-outlook-quick-start", label: "Outlook connector quick start" }
   ],
-  relatedErrors: ["approval-email-not-received-power-automate", "approval-timed-out-after-30-days-power-automate", "required-field-assignedto-contained-no-valid-users"],
+  relatedErrors: ["approval-email-not-received-power-automate", "approval-timed-out-after-30-days-power-automate", "cannot-wait-on-this-approval-in-its-current-state"],
   sources: [
     learnDoc("troubleshoot/power-platform/power-automate/approvals/guest-approval-email-error", "Error when guest users approve or reject a request in the email"),
     knownIssuesDoc,
