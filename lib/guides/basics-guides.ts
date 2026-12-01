@@ -217,6 +217,7 @@ export const firstCanvasAppGuide: Guide = {
   relatedTools: ["power-apps-naming-linter", "power-fx-formatter", "sharepoint-internal-name-helper"],
   relatedPatterns: ["build-modal-edit-form", "power-apps-empty-state-gallery", "sharepoint-internal-name-safe-column-design", "patch-sharepoint-choice-field"],
   relatedLinks: [
+    { href: "/examples/sharepoint-list-schema-examples", label: "SharePoint list schema examples" },
     { href: "/start", label: "Learn Power Apps step by step" },
     { href: "/guides/choose-data-source-power-apps", label: "Choose a data source" },
     { href: "/guides/share-power-apps-canvas-app", label: "Share a Power Apps canvas app" }

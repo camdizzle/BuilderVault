@@ -470,6 +470,7 @@ Patch(
   relatedTools: ["power-fx-formatter", "patch-sharepoint-columns-cheat-sheet", "power-apps-patch-cookbook"],
   relatedPatterns: ["power-apps-form-mode-new-edit-view", "forall-patch-multiple-records-power-apps", "power-apps-error-handling-iferror-patch", "submit-multiple-power-apps-forms", "refresh-selected-request-after-patch", "updateif-removeif-bulk-changes-power-apps"],
   relatedLinks: [
+    { href: "/examples/power-apps-collections-examples", label: "Power Apps collections examples" },
     { href: "/guides/power-fx-iferror-and-app-onerror", label: "Error handling with IfError and App.OnError" },
     { href: "/cheat-sheets/patch-sharepoint-columns-cheat-sheet", label: "Patch SharePoint columns cheat sheet" },
     { href: "/errors/function-patch-has-some-invalid-arguments", label: "Error: The function 'Patch' has some invalid arguments" }

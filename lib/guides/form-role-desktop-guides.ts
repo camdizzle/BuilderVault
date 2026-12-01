@@ -241,6 +241,7 @@ CanEditRequests = DataSourceInfo(Requests, DataSourceInfo.EditPermission);`, "As
   relatedTools: ["onstart-to-named-formulas", "dataverse-table-naming-helper", "power-fx-formatter"],
   relatedPatterns: ["check-dataverse-security-role-in-canvas-app", "dataverse-current-user-row-canvas-app"],
   relatedLinks: [
+    { href: "/examples/dataverse-security-roles-examples", label: "Dataverse security role examples" },
     { href: "/guides/power-apps-current-user-user-office365users-dataverse", label: "Get the current user's details" },
     { href: "/errors/principal-user-is-missing-privilege-dataverse", label: "Principal user is missing privilege" },
     { href: "/guides/share-power-apps-canvas-app", label: "Share a canvas app" }
