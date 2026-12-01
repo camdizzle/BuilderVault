@@ -17,12 +17,13 @@ import { moreErrors } from "./more-errors";
 import { copilotStudioErrors } from "./copilot-studio-errors";
 import { dataverseWebApiErrors } from "./dataverse-webapi-errors";
 import { flowFormulaErrors } from "./array-buffer-template-errors";
+import { teamsOutlookErrors } from "./teams-outlook-errors";
 import type { ErrorPage, ErrorProduct } from "./types";
 
 export type { ErrorPage, ErrorProduct } from "./types";
 export { errorSections } from "./types";
 
-export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...approvalErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...desktopFlowErrors, ...powerPagesErrors, ...copilotStudioErrors];
+export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...approvalErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...teamsOutlookErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...desktopFlowErrors, ...powerPagesErrors, ...copilotStudioErrors];
 
 export const errorProducts: ErrorProduct[] = ["Power Automate", "Connections and sign-in", "Power Apps", "Dataverse", "Solution import", "Desktop flows", "Power Pages", "Copilot Studio"];
 
