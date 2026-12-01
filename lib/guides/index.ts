@@ -1,3 +1,4 @@
+import { teamsAppGuide, appVersionsGuide, entitiesGuide, agentTestingGuide } from "./teams-versions-agent-test-guides";
 import { dataflowsGuide, teamsDataverseGuide, pagesListsFormsGuide, environmentsGuide } from "./dataflow-teams-pages-env-guides";
 import { columnChangeGuide, variablesComposeGuide, flowTimeZoneGuide, docApprovalGuide } from "./flow-change-vars-time-approval-guides";
 import { formValidationGuide, liveMonitorGuide, modernControlsGuide, copilotAppGuide } from "./apps-quality-guides";
@@ -166,6 +167,10 @@ export const guides: Guide[] = [
   teamsDataverseGuide,
   pagesListsFormsGuide,
   environmentsGuide,
+  teamsAppGuide,
+  appVersionsGuide,
+  entitiesGuide,
+  agentTestingGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
