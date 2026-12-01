@@ -1,3 +1,4 @@
+import { columnChangeGuide, variablesComposeGuide, flowTimeZoneGuide, docApprovalGuide } from "./flow-change-vars-time-approval-guides";
 import { formValidationGuide, liveMonitorGuide, modernControlsGuide, copilotAppGuide } from "./apps-quality-guides";
 import { columnFormattingGuide, copilotAlmGuide, mcpGuide, webhooksServiceBusGuide } from "./mcp-webhooks-alm-format-guides";
 import { businessEventsGuide, promptsGuide, publishAgentGuide } from "./prompts-publish-events-guides";
@@ -156,6 +157,10 @@ export const guides: Guide[] = [
   liveMonitorGuide,
   modernControlsGuide,
   copilotAppGuide,
+  columnChangeGuide,
+  variablesComposeGuide,
+  flowTimeZoneGuide,
+  docApprovalGuide,
   sharePointQuickStartGuide,
   outlookQuickStartGuide,
   teamsQuickStartGuide,
