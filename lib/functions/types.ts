@@ -5,7 +5,9 @@ export type FunctionCategory =
   | "Shape and summarise tables"
   | "Save and remove data"
   | "Logic, blanks and errors"
-  | "Text and dates"
+  | "Text"
+  | "Dates and times"
+  | "Numbers and maths"
   | "Variables, screens and messages";
 
 export type FunctionPage = {
@@ -55,7 +57,9 @@ export const categoryIntro: Record<FunctionCategory, string> = {
   "Shape and summarise tables": "Add, keep and group columns, count and total records, and turn tables into text and text into tables.",
   "Save and remove data": "Create, change and delete records in a data source or a collection, with a form or without one.",
   "Logic, blanks and errors": "Choose between results, deal with empty values and errors, and run a formula once or for every record.",
-  "Text and dates": "Format numbers and dates as text, and add to or measure the gap between dates and times.",
+  "Text": "Cut, join, clean, search and format text, change its case, and check it against a pattern.",
+  "Dates and times": "Get today's date, build dates from parts and from text, add to them, measure the gap between them, and read the day, month or week.",
+  "Numbers and maths": "Turn text into numbers, round them, find remainders, powers and roots, and make random numbers.",
   "Variables, screens and messages": "Hold values in variables, move between screens, and show the user a message."
 };
 

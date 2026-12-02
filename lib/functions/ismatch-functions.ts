@@ -9,7 +9,7 @@ const published = "2026-11-28";
 export const isMatchFunction: FunctionPage = {
   slug: "ismatch",
   name: "IsMatch, Match, MatchAll",
-  category: "Text and dates",
+  category: "Text",
   title: "IsMatch, Match and MatchAll in Power Apps: check text and pull values out of it",
   description: "How the Power Fx IsMatch function checks text against a pattern, and how Match and MatchAll return the parts that matched. Covers the Power Apps defaults, MatchOptions, the Match enum, named submatches and why the pattern must be a constant.",
   keywords: ["Power Apps IsMatch", "IsMatch function", "Power Apps Match function", "MatchAll Power Apps", "Power Fx regular expression", "IsMatch email Power Apps"],
