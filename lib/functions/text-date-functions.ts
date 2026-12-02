@@ -2,12 +2,11 @@ import { canvasDoc, code, note, p, section, table, ul } from "../guides/types";
 import { fxRef, type FunctionPage } from "./types";
 
 const published = "2026-11-21";
-const category = "Text and dates" as const;
 
 export const textFunction: FunctionPage = {
   slug: "text",
   name: "Text",
-  category,
+  category: "Text",
   title: "Text function in Power Apps: format numbers and dates as text",
   description: "How the Power Fx Text function formats numbers, currency and dates with format codes or built-in formats, sets the language of the result, and converts any value to text.",
   keywords: ["Power Apps Text function", "format date Power Apps", "format number Power Apps", "Text currency format", "DateTimeFormat Power Apps"],
@@ -104,7 +103,7 @@ Text(ThisItem.DueDate, "dddd d mmmm", "fr-FR")     // mardi 7 avril`)
 export const dateAddDiffFunction: FunctionPage = {
   slug: "dateadd-datediff",
   name: "DateAdd and DateDiff",
-  category,
+  category: "Dates and times",
   title: "DateAdd and DateDiff in Power Apps: add to dates and count the gap",
   description: "How the Power Fx DateAdd and DateDiff functions add days, months or hours to a date, count whole units between two dates, convert between local time and UTC, and count working days.",
   keywords: ["Power Apps DateAdd", "Power Apps DateDiff", "DateDiff days hours Power Apps", "add business days Power Apps", "TimeZoneOffset Power Apps"],

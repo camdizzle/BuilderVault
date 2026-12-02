@@ -6,12 +6,15 @@ import { textDateFunctions } from "./text-date-functions";
 import { appFunctions } from "./app-functions";
 import { refreshFunction, resetFunction } from "./reset-refresh-functions";
 import { isMatchFunction } from "./ismatch-functions";
+import { textFunctionsTwo } from "./text-functions";
+import { dateFunctionsTwo } from "./date-functions";
+import { numberFunctions } from "./number-functions";
 import type { FunctionCategory, FunctionPage } from "./types";
 
 export type { FunctionCategory, FunctionPage } from "./types";
 export { categoryIntro, functionCategories } from "./types";
 
-export const functionPages: FunctionPage[] = [...findFunctions, ...shapeFunctions, ...saveFunctions, ...logicFunctions, ...textDateFunctions, ...appFunctions, resetFunction, refreshFunction, isMatchFunction];
+export const functionPages: FunctionPage[] = [...findFunctions, ...shapeFunctions, ...saveFunctions, ...logicFunctions, ...textDateFunctions, ...appFunctions, resetFunction, refreshFunction, isMatchFunction, ...textFunctionsTwo, ...dateFunctionsTwo, ...numberFunctions];
 
 export const functionPath = (page: Pick<FunctionPage, "slug">) => `/functions/${page.slug}`;
 
