@@ -55,6 +55,8 @@ import { offlineSaveDataGuide, photosAttachmentsGuide, sharePointToCsvGuide } fr
 import { copyMoveSharePointFilesGuide, sendEmailFromPowerAppsGuide } from "./email-files-guides";
 import { adaptiveCardApprovalWorkedExample, formToPdfWorkedExample, excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
 import { learningPathGuides } from "./learning-path-guides";
+import { desktopSetupGuides } from "./desktop-flow-setup-guides";
+import { desktopBuildGuides } from "./desktop-flow-build-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -223,7 +225,9 @@ export const guides: Guide[] = [
   outlookCalendarQuickStartGuide,
   sqlServerQuickStartGuide,
   customConnectorQuickStartGuide,
-  ...learningPathGuides
+  ...learningPathGuides,
+  ...desktopSetupGuides,
+  ...desktopBuildGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

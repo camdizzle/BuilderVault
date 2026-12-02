@@ -257,7 +257,7 @@ export const desktopFlowsBasicsGuide: Guide = {
   title: "Power Automate for desktop: getting started with desktop flows",
   shortTitle: "Desktop flows: getting started",
   description: "What desktop flows are, which account and Windows edition you need, how to install Power Automate for desktop, how to build and run a first flow, how a cloud flow starts one, and the difference between attended and unattended runs.",
-  eyebrow: "Power Automate how-to",
+  eyebrow: "Desktop flows how-to",
   keywords: [
     "Power Automate Desktop",
     "Power Automate for desktop getting started",
