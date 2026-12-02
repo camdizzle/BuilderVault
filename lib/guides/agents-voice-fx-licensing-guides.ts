@@ -72,7 +72,7 @@ export const licensingGuide: Guide = {
         "**Pay-as-you-go**: links an environment to an Azure subscription and bills for the people who actually used the app each month.",
         "**Power Automate Premium**: per user, for premium and custom connectors, desktop flows in attended mode, and process mining.",
         "**Power Automate Process**: per flow or machine, for unattended desktop flows and business-critical flows.",
-        "**Developer Plan**: free, for building and testing in your own developer environment, not production."
+        "**Developer Plan**: free, for building and testing, not production. Since November 15, 2026 it no longer creates a developer environment, and new developer environments are managed, so running things there needs premium licences."
       ),
       p("Copilot Studio agents use Copilot Credits rather than these licenses. Prices change, so check Microsoft's pricing pages and the Power Platform Licensing Guide for current terms.")
     ),
