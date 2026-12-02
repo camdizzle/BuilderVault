@@ -117,6 +117,7 @@ export const navMenus: NavMenu[] = [
           { href: "/functions", label: "Power Fx function reference" },
           { href: "/expressions", label: "Power Automate expression reference" },
           { href: "/controls", label: "Canvas app controls" },
+          { href: "/glossary", label: "Power Platform glossary" },
           { href: "/cheat-sheets", label: "Cheat sheets" },
           { href: "/standards", label: "Team standards" }
         ]

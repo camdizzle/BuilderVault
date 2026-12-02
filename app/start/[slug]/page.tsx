@@ -44,7 +44,7 @@ export default async function MoreLearningPathPage({ params }: { params: Promise
     <LearningPathView
       afterPath={
         <>
-          When you get stuck, paste the message into the <Link href="/errors" style={linkStyle}>error library</Link>, or browse every <Link href="/guides" style={linkStyle}>how-to guide</Link>. Other learning paths:{" "}
+          When you get stuck, paste the message into the <Link href="/errors" style={linkStyle}>error library</Link>, look up a term in the <Link href="/glossary" style={linkStyle}>glossary</Link>, or browse every <Link href="/guides" style={linkStyle}>how-to guide</Link>. Other learning paths:{" "}
           {others.map((other, index) => (
             <span key={other.href}>
               <Link href={other.href} style={linkStyle}>{other.label}</Link>
