@@ -54,6 +54,7 @@ import { choiceLookupPersonColumnsGuide } from "./column-guides";
 import { offlineSaveDataGuide, photosAttachmentsGuide, sharePointToCsvGuide } from "./files-offline-guides";
 import { copyMoveSharePointFilesGuide, sendEmailFromPowerAppsGuide } from "./email-files-guides";
 import { adaptiveCardApprovalWorkedExample, formToPdfWorkedExample, excelNamedFormulasWorkedExample, galleryToolsWorkedExample, patchToolsWorkedExample, reminderFlowWorkedExample, triggerParseJsonWorkedExample } from "./worked-example-guides";
+import { learningPathGuides } from "./learning-path-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -221,7 +222,8 @@ export const guides: Guide[] = [
   httpQuickStartGuide,
   outlookCalendarQuickStartGuide,
   sqlServerQuickStartGuide,
-  customConnectorQuickStartGuide
+  customConnectorQuickStartGuide,
+  ...learningPathGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
