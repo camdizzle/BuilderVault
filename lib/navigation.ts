@@ -111,6 +111,7 @@ export const navMenus: NavMenu[] = [
         title: "Look up",
         links: [
           { href: "/functions", label: "Power Fx function reference" },
+          { href: "/expressions", label: "Power Automate expression reference" },
           { href: "/cheat-sheets", label: "Cheat sheets" },
           { href: "/standards", label: "Team standards" }
         ]
