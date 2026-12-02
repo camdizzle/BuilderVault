@@ -144,7 +144,7 @@ export default async function FunctionDetailPage({ params }: { params: Promise<{
                   </tr>
                   <tr>
                     <th scope="row" style={{ ...headStyle, borderBottom: "1px solid var(--line)" }}>Use it in</th>
-                    <td style={cellStyle}>{page.usableIn === "Any formula" ? "Any formula, including properties such as Items, Text and Visible" : "Behaviour formulas only, such as OnSelect, OnVisible and OnSuccess"}</td>
+                    <td style={cellStyle}>{page.usableIn === "Any formula" ? "Any formula, including properties such as Items, Text and Visible" : page.usableIn === "Behaviour formulas only" ? "Behaviour formulas only, such as OnSelect, OnVisible and OnSuccess" : page.usableInDetail ?? "Only in some places"}</td>
                   </tr>
                   <tr>
                     <th scope="row" style={{ ...headStyle, borderBottom: "1px solid var(--line)" }}>Delegation</th>
