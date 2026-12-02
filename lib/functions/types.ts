@@ -8,6 +8,9 @@ export type FunctionCategory =
   | "Text"
   | "Dates and times"
   | "Numbers and maths"
+  | "Types, records and JSON"
+  | "Performance and testing"
+  | "App, device and user"
   | "Variables, screens and messages";
 
 export type FunctionPage = {
@@ -32,7 +35,9 @@ export type FunctionPage = {
   /** What the function gives back. Supports `code` and **bold**. */
   returns: string;
   /** Where the function can be used. */
-  usableIn: "Any formula" | "Behaviour formulas only";
+  usableIn: "Any formula" | "Behaviour formulas only" | "Only in some places";
+  /** Where exactly, when usableIn is "Only in some places". Plain text. */
+  usableInDetail?: string;
   /** One line on delegation. Supports `code`, **bold** and links. */
   delegation: string;
   sections: GuideSection[];
@@ -60,7 +65,10 @@ export const categoryIntro: Record<FunctionCategory, string> = {
   "Text": "Cut, join, clean, search and format text, change its case, and check it against a pattern.",
   "Dates and times": "Get today's date, build dates from parts and from text, add to them, measure the gap between them, and read the day, month or week.",
   "Numbers and maths": "Turn text into numbers, round them, find remainders, powers and roots, and make random numbers.",
-  "Variables, screens and messages": "Hold values in variables, move between screens, and show the user a message."
+  "Types, records and JSON": "Convert values to true or false, read and write JSON, define your own types, cast polymorphic lookups, and make IDs.",
+  "Performance and testing": "Load data in parallel, write to Monitor and Application Insights, and check results in Test Studio.",
+  "App, device and user": "Find out who the user is and what device they're on, open links and other apps, print, copy and download, and read sensors.",
+  "Variables, screens and messages": "Hold values in variables, move between screens, show the user a message or ask them to confirm, move the focus, and pick colours."
 };
 
 export const functionCategories = Object.keys(categoryIntro) as FunctionCategory[];

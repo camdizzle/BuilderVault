@@ -9,12 +9,15 @@ import { isMatchFunction } from "./ismatch-functions";
 import { textFunctionsTwo } from "./text-functions";
 import { dateFunctionsTwo } from "./date-functions";
 import { numberFunctions } from "./number-functions";
+import { logicTypeFunctions } from "./logic-type-functions";
+import { tableDataFunctions } from "./table-data-functions";
+import { appDeviceFunctions } from "./app-device-functions";
 import type { FunctionCategory, FunctionPage } from "./types";
 
 export type { FunctionCategory, FunctionPage } from "./types";
 export { categoryIntro, functionCategories } from "./types";
 
-export const functionPages: FunctionPage[] = [...findFunctions, ...shapeFunctions, ...saveFunctions, ...logicFunctions, ...textDateFunctions, ...appFunctions, resetFunction, refreshFunction, isMatchFunction, ...textFunctionsTwo, ...dateFunctionsTwo, ...numberFunctions];
+export const functionPages: FunctionPage[] = [...findFunctions, ...shapeFunctions, ...saveFunctions, ...logicFunctions, ...textDateFunctions, ...appFunctions, resetFunction, refreshFunction, isMatchFunction, ...textFunctionsTwo, ...dateFunctionsTwo, ...numberFunctions, ...logicTypeFunctions, ...tableDataFunctions, ...appDeviceFunctions];
 
 export const functionPath = (page: Pick<FunctionPage, "slug">) => `/functions/${page.slug}`;
 
