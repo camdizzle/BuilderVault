@@ -47,6 +47,11 @@ const groups = [
     text: "Filter data, control triggers, read expressions, check limits and troubleshoot failed runs."
   },
   {
+    eyebrow: "Desktop flows how-to",
+    title: "Desktop flows and RPA",
+    text: "Automate Windows apps and websites with Power Automate for desktop: install it, register machines, run flows attended or unattended, build reliable flows, and scale with queues and hosted machines."
+  },
+  {
     eyebrow: "Worked examples",
     title: "Worked examples with the free tools",
     text: "One real task from start to finish, using two or three tools together, including the mistake a later change usually introduces and how the tools catch it."
