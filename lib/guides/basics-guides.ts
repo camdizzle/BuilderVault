@@ -49,7 +49,7 @@ export const chooseDataSourceGuide: Guide = {
       p("Dataverse is the database built into Power Platform. Tables have typed columns, real relationships, business rules and role-based security that can limit each user to their own rows. It supports more delegable functions than SharePoint, including `Search` and the `in` operator on columns of the table you're querying."),
       ul(
         "**Good fit:** apps with several related tables, data that only some users may see, model-driven apps, or anything that will grow into a business system.",
-        "**Licensing:** every user of a standalone app that uses Dataverse needs a premium license. If you only want to learn, the free Power Apps Developer Plan gives you an environment with Dataverse to practise in.",
+        "**Licensing:** every user of a standalone app that uses Dataverse needs a premium license. If you only want to learn, a trial environment with Dataverse is free for 30 days, or ask your admin for a developer environment.",
         "**Dataverse for Teams** is a lighter version that lives inside one team. It's included in most Teams licenses and holds up to 1 million rows and 2 GB per team. Apps built on it run inside Teams, and the environment can be upgraded to full Dataverse later."
       ),
       tool("dataverse-table-naming-helper", "Generate consistent display, schema and logical names for a new Dataverse table.")

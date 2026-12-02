@@ -77,6 +77,11 @@ const groups = [
     text: "Build a website for people outside your organization on Dataverse data, and control who sees what."
   },
   {
+    eyebrow: "Admin and governance",
+    title: "Admin, governance and licensing",
+    text: "Run Power Platform for your organization: managed environments, environment groups, data policies, security, capacity, request limits, and how Power Apps, Power Automate and Copilot Studio are licensed."
+  },
+  {
     eyebrow: "Power Platform how-to",
     title: "Across the Power Platform",
     text: "Connect Power BI with Power Apps and Power Automate: visuals in reports, tiles in apps, and refreshing, querying and exporting from flows."

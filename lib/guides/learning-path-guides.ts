@@ -74,7 +74,7 @@ export const whatIsDataverseGuide: Guide = {
       "start",
       "Where to start",
       ol(
-        "Get an environment with Dataverse. The free Power Apps Developer Plan gives you one to practise in.",
+        "Get an environment with Dataverse. A trial environment is free for 30 days, or ask your admin for a developer environment. The Developer Plan no longer creates one for you.",
         "[Create your first table](/guides/dataverse-create-first-table).",
         "Build a [model-driven app](/guides/power-apps-build-first-model-driven-app) or a canvas app on it.",
         "Follow the [Dataverse learning path](/start/dataverse) for the rest."
@@ -83,7 +83,7 @@ export const whatIsDataverseGuide: Guide = {
   ],
   faqs: [
     { question: "Is Dataverse the same as Common Data Service?", answer: "Yes. Common Data Service was renamed Dataverse in 2020, and entities, fields and records became tables, columns and rows." },
-    { question: "Is Dataverse free?", answer: "Not for production use from Power Apps or Power Automate. It needs a premium licence. The Power Apps Developer Plan is free for learning and building." },
+    { question: "Is Dataverse free?", answer: "Not for production use from Power Apps or Power Automate. It needs a premium licence. To learn, use a 30-day trial environment or a developer environment from your admin." },
     { question: "Is Dataverse a SQL database?", answer: "It runs on Azure services, including Azure SQL, but you don't manage the database. You work with tables, columns and relationships through Power Platform and its APIs." }
   ],
   relatedTools: [],

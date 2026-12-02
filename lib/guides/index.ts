@@ -57,6 +57,8 @@ import { adaptiveCardApprovalWorkedExample, formToPdfWorkedExample, excelNamedFo
 import { learningPathGuides } from "./learning-path-guides";
 import { desktopSetupGuides } from "./desktop-flow-setup-guides";
 import { desktopBuildGuides } from "./desktop-flow-build-guides";
+import { adminGovernanceGuides } from "./admin-governance-guides";
+import { adminCapacityLicensingGuides } from "./admin-capacity-licensing-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -227,7 +229,9 @@ export const guides: Guide[] = [
   customConnectorQuickStartGuide,
   ...learningPathGuides,
   ...desktopSetupGuides,
-  ...desktopBuildGuides
+  ...desktopBuildGuides,
+  ...adminGovernanceGuides,
+  ...adminCapacityLicensingGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

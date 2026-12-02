@@ -124,7 +124,7 @@ const dataverse: LearningPathDef = {
   ],
   faqs: [
     { question: "How long does it take to learn Dataverse?", answer: "Makers who already build canvas apps can work through the first five steps in a few sessions. Security and business logic take longer, because they depend on your organization's rules." },
-    { question: "Can I learn Dataverse for free?", answer: "Yes. The Power Apps Developer Plan gives you a free environment with Dataverse for learning and building." },
+    { question: "Can I learn Dataverse for free?", answer: "You can try it. A trial environment with Dataverse is free for 30 days. Since November 15, 2026, signing up for the Power Apps Developer Plan no longer creates a developer environment, so for longer practice ask your admin for a developer environment, which is now a managed environment, one per person." },
     { question: "Do I need to know SQL to use Dataverse?", answer: "No. You create tables and columns in Power Apps and query them with Power Fx, flows or views. SQL knowledge helps with design ideas such as keys and relationships." }
   ]
 };

@@ -191,7 +191,7 @@ const terms: GlossaryTerm[] = [
   // Admin and ALM
   t("environment", "Environment", "Admin and ALM", "A container for apps, flows, agents and data, with its own Dataverse database and security. Teams usually separate development, test and production.", ["/guides/power-platform-environments-data-policies", "Environments and data policies"]),
   t("default-environment", "Default environment", "Admin and ALM", "The environment every tenant has, where everyone with a licence can build by default.", ["/patterns/default-environment-governance-routing", "Govern the default environment"]),
-  t("developer-environment", "Developer environment", "Admin and ALM", "A personal environment for building and learning, available free through the Power Apps Developer Plan."),
+  t("developer-environment", "Developer environment", "Admin and ALM", "A personal environment for building and learning. Since November 15, 2026 new ones are managed environments, one per person, and unmanaged ones are being suspended and deleted."),
   t("managed-environment", "Managed Environment", "Admin and ALM", "An environment with extra governance features turned on, such as sharing limits, usage insights and pipelines.", ["/patterns/managed-environments-sharing-limits-weekly-digest", "Managed Environments"]),
   t("environment-group", "Environment group", "Admin and ALM", "A set of environments managed together with shared rules."),
   t("dlp-policy", "Data policy (DLP)", "Admin and ALM", "A policy that sorts connectors into business, non-business and blocked groups, so data can't flow between business and non-business connectors.", ["/patterns/dlp-policy-connector-groups", "Design a DLP policy"], ["data loss prevention policy"]),
@@ -222,7 +222,7 @@ const terms: GlossaryTerm[] = [
   t("power-bi", "Power BI", "Across the platform", "Microsoft's reporting and analytics service, which can embed and be embedded in Power Apps.", ["/guides/power-bi-power-apps-power-automate-integration", "Power BI with Power Apps and Power Automate"]),
   t("copilot-in-power-platform", "Copilot in Power Platform", "Across the platform", "AI assistance inside the makers' tools, such as building an app or flow from a description.", ["/guides/power-apps-build-app-with-copilot", "Build an app with Copilot"]),
   t("microsoft-entra-id", "Microsoft Entra ID", "Across the platform", "Microsoft's identity service, formerly Azure Active Directory, which signs people in to Power Platform.", undefined, ["Azure AD", "AAD"]),
-  t("developer-plan", "Power Apps Developer Plan", "Across the platform", "A free plan that gives you a developer environment with Dataverse for learning and building.")
+  t("developer-plan", "Power Apps Developer Plan", "Across the platform", "A free plan for learning and building. Since November 15, 2026, signing up no longer creates a developer environment, and unmanaged developer environments are being retired.")
 ];
 
 // Fuller pages for the most searched terms.

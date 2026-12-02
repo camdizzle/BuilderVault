@@ -163,7 +163,7 @@ export const learningPathFaqs = [
   },
   {
     question: "What license do I need to learn Power Apps?",
-    answer: "Many Microsoft 365 work accounts can already build apps on SharePoint and other standard connectors. To practise with Dataverse and premium features, Microsoft offers a free Power Apps Developer Plan."
+    answer: "Many Microsoft 365 work accounts can already build apps on SharePoint and other standard connectors. To practise with Dataverse and premium features, start a free 30-day trial, or ask your admin for a developer environment."
   },
   {
     question: "Should I learn canvas apps or model-driven apps first?",
