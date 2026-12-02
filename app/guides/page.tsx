@@ -77,6 +77,21 @@ const groups = [
     text: "Build a website for people outside your organization on Dataverse data, and control who sees what."
   },
   {
+    eyebrow: "Client API how-to",
+    title: "Model-driven form scripting",
+    text: "JavaScript for model-driven forms: columns and controls, OnSave validation, lookup filters, dialogs, tabs, subgrids and user context."
+  },
+  {
+    eyebrow: "AI Builder how-to",
+    title: "AI Builder models",
+    text: "Add AI to apps and flows: text analysis, entity extraction, classification, OCR, ID documents, prediction and object detection, and how AI Builder is paid for."
+  },
+  {
+    eyebrow: "Power BI how-to",
+    title: "Power BI with Power Platform",
+    text: "Put apps and flows inside Power BI reports, Power BI inside apps, build reports on Dataverse and automate refreshes and exports."
+  },
+  {
     eyebrow: "Admin and governance",
     title: "Admin, governance and licensing",
     text: "Run Power Platform for your organization: managed environments, environment groups, data policies, security, capacity, request limits, and how Power Apps, Power Automate and Copilot Studio are licensed."

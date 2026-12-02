@@ -359,6 +359,141 @@ Patch(Requests, galRequests.Selected, { Photo: AddMediaButton1.Media })`,
       }
     ]
   }),
+  item({
+    slug: "model-driven-client-api-cheat-sheet",
+    kind: "cheat-sheet",
+    title: "Model-Driven Client API Cheat Sheet",
+    eyebrow: "Cheat sheet",
+    description: "The model-driven form JavaScript you reach for most: get formContext, read and set columns, require and hide fields, notifications, cancel a save, filter a lookup, dialogs, subgrids and user roles.",
+    keywords: ["model-driven Client API cheat sheet", "formContext cheat sheet", "Dynamics 365 JavaScript cheat sheet", "Xrm.Navigation", "setRequiredLevel setVisible"],
+    audience: "Makers and developers writing JavaScript web resources for model-driven forms who want the right call without opening the reference.",
+    summaryBullets: [
+      "Always start from executionContext.getFormContext(); Xrm.Page is deprecated.",
+      "Columns (getAttribute) hold data; controls (getControl) are how they look.",
+      "setValue doesn't fire OnChange; call fireOnChange() when other logic depends on it.",
+      "Choices are numbers and lookups are arrays of { id, name, entityType }.",
+      "Script tidies the form; security roles and server-side rules protect data."
+    ],
+    examples: [
+      {
+        title: "Get the form context",
+        problem: "Every handler needs formContext. Tick Pass execution context as first parameter when you register it.",
+        code: `function onLoad(executionContext) {
+    const formContext = executionContext.getFormContext();
+    const formType = formContext.ui.getFormType(); // 1 create, 2 update
+}`,
+        expectedResult: "formContext is the form, or the row in an editable grid.",
+        commonMistakes: ["Using Xrm.Page.", "Forgetting to tick Pass execution context."]
+      },
+      {
+        title: "Read and set columns",
+        problem: "Read a value, set another, and let OnChange logic run.",
+        code: `const status = formContext.getAttribute("statuscode").getValue();           // number
+formContext.getAttribute("cr123_priority").setValue(100000000);             // choice
+formContext.getAttribute("cr123_priority").fireOnChange();
+formContext.getAttribute("parentcustomerid").setValue([
+    { id: accountId, name: "Contoso", entityType: "account" }               // lookup
+]);
+formContext.getAttribute("cr123_duedate").setValue(new Date());             // date`,
+        expectedResult: "The fields change and any OnChange handlers on the priority run.",
+        commonMistakes: ["Passing a choice label instead of its number.", "Passing a single object instead of an array to a lookup."]
+      },
+      {
+        title: "Require, hide and lock",
+        problem: "Change a field's behaviour based on the record.",
+        code: `formContext.getAttribute("cr123_reason").setRequiredLevel("required"); // none | recommended | required
+formContext.getControl("cr123_reason").setVisible(true);
+formContext.getControl("cr123_amount").setDisabled(true);
+formContext.getAttribute("cr123_amount").setSubmitMode("always");      // save values set on locked fields
+formContext.ui.tabs.get("tab_finance").sections.get("sec_credit").setVisible(false);`,
+        expectedResult: "Reason is required and visible, Amount is locked but still saved, and the credit section is hidden.",
+        commonMistakes: ["Calling setRequiredLevel on a control.", "Using labels instead of tab and section names."]
+      },
+      {
+        title: "Notifications",
+        problem: "Tell the user something at form or field level.",
+        code: `formContext.ui.setFormNotification("Credit hold on this account.", "WARNING", "credit");
+formContext.ui.clearFormNotification("credit");
+
+formContext.getControl("emailaddress1").setNotification("Enter a valid email.", "email");
+formContext.getControl("emailaddress1").clearNotification("email");`,
+        expectedResult: "A banner at the top of the form, and a message under the email field that blocks save until cleared.",
+        commonMistakes: ["Reusing one ID for different messages.", "Forgetting to clear a field notification, which leaves the form unsaveable."]
+      },
+      {
+        title: "Cancel a save",
+        problem: "Stop the save when a rule fails.",
+        code: `function onSave(executionContext) {
+    const args = executionContext.getEventArgs();
+    if (args.getSaveMode() === 70) return;            // ignore auto-save
+    if (!isValid(executionContext.getFormContext())) {
+        args.preventDefault();
+    }
+}`,
+        expectedResult: "The record isn't saved and the user stays on the form.",
+        commonMistakes: ["Calling preventDefault inside a promise callback; it must be synchronous."]
+      },
+      {
+        title: "Filter a lookup",
+        problem: "Only offer contacts from the selected account.",
+        code: `formContext.getControl("cr123_contact").addPreSearch(() => {
+    const account = formContext.getAttribute("cr123_account").getValue();
+    if (!account) return;
+    const id = account[0].id.replace(/[{}]/g, "");
+    formContext.getControl("cr123_contact").addCustomFilter(
+        \`<filter><condition attribute="parentcustomerid" operator="eq" value="\${id}" /></filter>\`,
+        "contact"
+    );
+});`,
+        expectedResult: "The contact lookup only lists the account's contacts.",
+        commonMistakes: ["Calling addCustomFilter outside addPreSearch.", "Leaving braces on the GUID."]
+      },
+      {
+        title: "Dialogs and navigation",
+        problem: "Confirm an action, open a record in a side pane and show progress.",
+        code: `const { confirmed } = await Xrm.Navigation.openConfirmDialog({ text: "Close this request?" });
+if (!confirmed) return;
+
+Xrm.Utility.showProgressIndicator("Working...");
+try { await doWork(); } finally { Xrm.Utility.closeProgressIndicator(); }
+
+await Xrm.Navigation.navigateTo(
+    { pageType: "entityrecord", entityName: "contact", entityId: id },
+    { target: 2, position: 2, width: { value: 500, unit: "px" } }
+);`,
+        expectedResult: "A confirm dialog, a progress spinner, then the contact opens docked to the side.",
+        commonMistakes: ["Using window.confirm or alert.", "Not closing the progress indicator on errors."]
+      },
+      {
+        title: "Subgrids and user roles",
+        problem: "Refresh a subgrid and tailor the form to the user's role.",
+        code: `formContext.getControl("Contacts").refresh();
+const ids = formContext.getControl("Contacts").getGrid().getSelectedRows().get()
+    .map(r => r.getData().getEntity().getId());
+
+const roles = Xrm.Utility.getGlobalContext().userSettings.roles.get();
+const isManager = roles.some(r => r.name === "Request Manager");`,
+        expectedResult: "The subgrid reloads, you have the selected row IDs, and you know whether the user has the role.",
+        commonMistakes: ["Using the subgrid label instead of its name.", "Treating a role check in script as security."]
+      }
+    ],
+    relatedPatterns: [],
+    relatedTools: [],
+    faqs: [
+      {
+        question: "Where do I register these functions?",
+        answer: "Upload the script as a JavaScript web resource, add it to the form's libraries, then add an event handler on the form, a column or a tab, and tick Pass execution context as first parameter."
+      },
+      {
+        question: "Is Xrm.Page still OK to use?",
+        answer: "It's deprecated. Use executionContext.getFormContext() in form scripts and Xrm.Utility.getGlobalContext() for global information."
+      },
+      {
+        question: "How do I read a choice's label?",
+        answer: "Use getText() on the column, for example formContext.getAttribute(\"statuscode\").getText(). getValue() returns the number."
+      }
+    ]
+  }),
   item({ slug: "power-apps-gallery-filtering-cheat-sheet", kind: "cheat-sheet", title: "Power Apps Gallery Filtering Cheat Sheet", eyebrow: "Cheat sheet", description: "Delegation-aware gallery filter formulas for search boxes, status chips, date ranges, user filters, and queue screens.", keywords: ["Power Apps gallery filter", "delegation", "Search gallery"], audience: "Makers building galleries that need to keep working after the list gets large.", summaryBullets: ["Start with delegable filters first.", "Use StartsWith for SharePoint search when possible.", "Combine status and ownership filters carefully.", "Avoid wrapping columns in non-delegable transformations."], examples: [{ title: "Status and search", problem: "Filter a request gallery by status and title search.", code: `Filter(
     Requests,
     RequestStatus.Value = cmbStatus.Selected.Value,
