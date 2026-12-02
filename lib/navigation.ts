@@ -92,9 +92,11 @@ export const navMenus: NavMenu[] = [
       links: [
         { href: "/start", label: "Learn Power Apps step by step", note: "A seven-step path for new makers" },
         { href: "/start/flows", label: "Learn Power Automate step by step", note: "A six-step path for new flow makers" },
-        { href: "/guides/format-power-fx-formulas", label: "Format Power Fx formulas", note: "Readable formulas your team can maintain" },
-        { href: "/guides/power-apps-delegation-warning-explained", label: "Delegation warnings explained", note: "What the yellow triangle means" },
-        { href: "/guides/fix-common-power-fx-formula-errors", label: "Fix common formula errors", note: "The errors makers hit most" }
+        { href: "/start/dataverse", label: "Learn Dataverse", note: "From your first table to secure data" },
+        { href: "/start/model-driven", label: "Learn model-driven apps", note: "Forms, views, processes and sharing" },
+        { href: "/start/copilot-studio", label: "Learn Copilot Studio", note: "Build and publish an agent" },
+        { href: "/start/power-pages", label: "Learn Power Pages", note: "A secure external website" },
+        { href: "/start/admin", label: "Learn admin and ALM", note: "Environments, policies and deployment" }
       ],
       more: { href: "/guides", label: "All guides" }
     },
@@ -103,6 +105,8 @@ export const navMenus: NavMenu[] = [
         title: "Read",
         links: [
           { href: "/guides", label: "How-to guides" },
+          { href: "/guides/power-apps-delegation-warning-explained", label: "Delegation warnings explained" },
+          { href: "/guides/fix-common-power-fx-formula-errors", label: "Fix common formula errors" },
           { href: "/examples", label: "Worked examples" },
           { href: "/cookbooks", label: "Cookbooks" }
         ]
@@ -113,6 +117,7 @@ export const navMenus: NavMenu[] = [
           { href: "/functions", label: "Power Fx function reference" },
           { href: "/expressions", label: "Power Automate expression reference" },
           { href: "/controls", label: "Canvas app controls" },
+          { href: "/glossary", label: "Power Platform glossary" },
           { href: "/cheat-sheets", label: "Cheat sheets" },
           { href: "/standards", label: "Team standards" }
         ]

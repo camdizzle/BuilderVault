@@ -1,3 +1,5 @@
+import { glossaryTermPath, glossaryTermsWithPages } from "@/lib/glossary/terms";
+import { moreLearningPaths } from "@/lib/more-learning-paths";
 import type { MetadataRoute } from "next";
 import { patternCollections } from "@/lib/patterns/collections";
 import { getAllPatterns } from "@/lib/patterns/patterns";
@@ -79,10 +81,13 @@ const staticRoutes: Array<{
   { route: "/guides", changeFrequency: "weekly", priority: 0.84 },
   { route: "/start", changeFrequency: "monthly", priority: 0.86 },
   { route: "/start/flows", changeFrequency: "monthly", priority: 0.84 },
+  ...moreLearningPaths.map((path) => ({ route: path.path, changeFrequency: "monthly" as const, priority: 0.82 })),
   { route: "/errors", changeFrequency: "weekly", priority: 0.84 },
   { route: "/functions", changeFrequency: "weekly", priority: 0.84 },
   { route: "/expressions", changeFrequency: "weekly", priority: 0.84 },
   { route: "/controls", changeFrequency: "weekly", priority: 0.84 },
+  { route: "/glossary", changeFrequency: "monthly", priority: 0.8 },
+  ...glossaryTermsWithPages.map((term) => ({ route: glossaryTermPath(term), changeFrequency: "monthly" as const, priority: 0.66 })),
   { route: "/downloads", changeFrequency: "monthly", priority: 0.7 },
   ...pmoRoutes.map((route) => ({ route, changeFrequency: "weekly" as const, priority: route === "/pmo" ? 0.86 : 0.64 })),
   ...resourceGroups.map((group) => ({ route: group.path, changeFrequency: "weekly" as const, priority: 0.78 })),
