@@ -10,6 +10,7 @@ export type FunctionCategory =
   | "Numbers and maths"
   | "Types, records and JSON"
   | "Performance and testing"
+  | "App, device and user"
   | "Variables, screens and messages";
 
 export type FunctionPage = {
@@ -66,7 +67,8 @@ export const categoryIntro: Record<FunctionCategory, string> = {
   "Numbers and maths": "Turn text into numbers, round them, find remainders, powers and roots, and make random numbers.",
   "Types, records and JSON": "Convert values to true or false, read and write JSON, define your own types, cast polymorphic lookups, and make IDs.",
   "Performance and testing": "Load data in parallel, write to Monitor and Application Insights, and check results in Test Studio.",
-  "Variables, screens and messages": "Hold values in variables, move between screens, and show the user a message."
+  "App, device and user": "Find out who the user is and what device they're on, open links and other apps, print, copy and download, and read sensors.",
+  "Variables, screens and messages": "Hold values in variables, move between screens, show the user a message or ask them to confirm, move the focus, and pick colours."
 };
 
 export const functionCategories = Object.keys(categoryIntro) as FunctionCategory[];
