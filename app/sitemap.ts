@@ -9,6 +9,7 @@ import { exampleGuides } from "@/lib/example-guides";
 import { errorPages, errorPath } from "@/lib/errors";
 import { functionPages, functionPath } from "@/lib/functions";
 import { expressionPages, expressionPath } from "@/lib/expressions";
+import { controlPages, controlPath } from "@/lib/controls";
 import { guidePath, guides } from "@/lib/guides";
 import { pmoLifecycleStages } from "@/lib/pmo-toolkit";
 
@@ -81,6 +82,7 @@ const staticRoutes: Array<{
   { route: "/errors", changeFrequency: "weekly", priority: 0.84 },
   { route: "/functions", changeFrequency: "weekly", priority: 0.84 },
   { route: "/expressions", changeFrequency: "weekly", priority: 0.84 },
+  { route: "/controls", changeFrequency: "weekly", priority: 0.84 },
   { route: "/downloads", changeFrequency: "monthly", priority: 0.7 },
   ...pmoRoutes.map((route) => ({ route, changeFrequency: "weekly" as const, priority: route === "/pmo" ? 0.86 : 0.64 })),
   ...resourceGroups.map((group) => ({ route: group.path, changeFrequency: "weekly" as const, priority: 0.78 })),
@@ -126,6 +128,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...expressionPages.map((page) => ({
       url: absoluteUrl(expressionPath(page)),
+      lastModified: new Date(page.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.8
+    })),
+    ...controlPages.map((page) => ({
+      url: absoluteUrl(controlPath(page)),
       lastModified: new Date(page.updated),
       changeFrequency: "monthly" as const,
       priority: 0.8
