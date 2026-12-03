@@ -67,6 +67,7 @@ import { powerBiGuides } from "./power-bi-guides";
 import { copilotStudioDepthGuides } from "./copilot-studio-depth-guides";
 import { connectorQuickStarts6a } from "./connector-quick-starts-6a";
 import { connectorQuickStarts6b } from "./connector-quick-starts-6b";
+import { connectorChooserGuide } from "./connector-chooser-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -247,7 +248,8 @@ export const guides: Guide[] = [
   ...powerBiGuides,
   ...copilotStudioDepthGuides,
   ...connectorQuickStarts6a,
-  ...connectorQuickStarts6b
+  ...connectorQuickStarts6b,
+  connectorChooserGuide
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
