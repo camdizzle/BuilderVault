@@ -68,6 +68,7 @@ import { copilotStudioDepthGuides } from "./copilot-studio-depth-guides";
 import { connectorQuickStarts6a } from "./connector-quick-starts-6a";
 import { connectorQuickStarts6b } from "./connector-quick-starts-6b";
 import { connectorChooserGuide } from "./connector-chooser-guide";
+import { triggerSettingsLogicAppsGuides } from "./trigger-settings-logic-apps-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -249,7 +250,8 @@ export const guides: Guide[] = [
   ...copilotStudioDepthGuides,
   ...connectorQuickStarts6a,
   ...connectorQuickStarts6b,
-  connectorChooserGuide
+  connectorChooserGuide,
+  ...triggerSettingsLogicAppsGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

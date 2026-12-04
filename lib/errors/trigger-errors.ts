@@ -1,7 +1,8 @@
 import { code, learnDoc, note, ol, p, ul } from "../guides/types";
 import type { ErrorPage } from "./types";
 
-// Checked on 2026-12-04. The concurrency behaviour ("You can't disable concurrency after you enable the concurrency
+// Checked on 2026-12-04. Power Automate's limits page says turning on concurrency control "can't be undone without
+// deleting and re-adding the trigger". The concurrency behaviour ("You can't disable concurrency after you enable the concurrency
 // control") is from the Azure Logic Apps workflow definition reference, which Power Automate cloud flows run on. The
 // quoted error messages are as reported by makers in the Power Automate community.
 
@@ -17,7 +18,7 @@ const cannotDisableConcurrency: ErrorPage = {
   shortTitle: "CannotDisableTriggerConcurrency",
   description: "Why Power Automate won't save a flow after you switch off the trigger's concurrency control, what CannotDisableTriggerConcurrency means, and the ways around it.",
   keywords: ["CannotDisableTriggerConcurrency", "Trigger concurrency runtime configuration cannot be removed", "turn off concurrency control Power Automate", "disable trigger concurrency", "Flow save failed concurrency"],
-  quickAnswer: "Once concurrency control is turned on for a flow's trigger, it can't be turned off again. The setting can only be changed, not removed, so the save fails. Either keep it on and set the degree of parallelism you want, or build the flow again without it: a new flow, or an exported copy with the concurrency setting removed.",
+  quickAnswer: "Once concurrency control is turned on for a flow's trigger, it can't simply be switched off, so the save fails. Microsoft's fix is to delete the trigger and add it again, which removes the setting. Or keep it on and set the degree of parallelism you want.",
   variants: ["Flow save failed with code 'CannotDisableTriggerConcurrency'", "Trigger concurrency runtime configuration cannot be removed"],
   meaning: [
     p("Concurrency control on a trigger limits how many runs of the flow can happen at the same time. Turning it on adds a concurrency setting to the trigger's definition. Microsoft's Logic Apps reference, which cloud flows are built on, says plainly that you can't disable concurrency after you enable it."),
@@ -31,9 +32,10 @@ const cannotDisableConcurrency: ErrorPage = {
     )
   ],
   fixes: [
-    p("**Option 1: keep it on and change the number.** Open the trigger's **Settings**, leave **Concurrency control** on, and set **Degree of parallelism** to what you need. Raising it lets more runs happen at once, close to how the flow behaved before, but the setting stays."),
-    p("**Option 2: make a new flow without it.** Create a new flow with the same trigger and actions, and don't turn on concurrency control. Turn the old flow off once the new one works. The new flow starts with an empty run history."),
-    p("**Option 3: remove it from an exported copy.** Makers in the Power Automate community report this works, though Microsoft doesn't document it. Try it on a copy first."),
+    p("**Option 1: delete the trigger and add it again.** Microsoft's limits page says this is the way to undo concurrency control. Note the trigger's settings and any trigger conditions first. Delete the trigger, add the same trigger back, fill in its fields, then check that the actions using its outputs still show them. Save and test."),
+    p("**Option 2: keep it on and change the number.** Open the trigger's **Settings**, leave **Concurrency control** on, and set **Degree of parallelism** to what you need. Raising it lets more runs happen at once, close to how the flow behaved before, but the setting stays."),
+    p("**Option 3: make a new flow without it.** Create a new flow with the same trigger and actions, and don't turn on concurrency control. Turn the old flow off once the new one works. The new flow starts with an empty run history."),
+    p("**Option 4: remove it from an exported copy.** Makers in the Power Automate community report this works, though Microsoft doesn't document it. Try it on a copy first."),
     ol(
       "Export the flow as a **Package (.zip)** and extract it.",
       "Open the flow's `definition.json` under the **Microsoft.Flow** folder.",
@@ -49,14 +51,14 @@ const cannotDisableConcurrency: ErrorPage = {
   ],
   prevention: [
     ul(
-      "Treat trigger concurrency as a one-way switch. Decide before you turn it on.",
+      "Decide before you turn on trigger concurrency, because undoing it means deleting and re-adding the trigger.",
       "If you only need a loop's items handled one at a time, set concurrency on that **Apply to each** loop instead of on the trigger.",
       "Keep flows in a solution under source control, so you can rebuild one without the setting."
     ),
     note("Microsoft also warns that with trigger concurrency on, a long-running run can leave new runs waiting, even below the limit. Cancelling the oldest runs that are still going clears it.")
   ],
   faqs: [
-    { question: "Can I turn off trigger concurrency in Power Automate?", answer: "No. Once it is on you can change the degree of parallelism but you can't remove the setting. To get rid of it, rebuild the flow or edit an exported copy." },
+    { question: "Can I turn off trigger concurrency in Power Automate?", answer: "Not with the toggle. Microsoft says to delete the trigger and add it again, which removes the setting. Then check that the actions using the trigger's outputs still work." },
     { question: "Does Save As remove the setting?", answer: "No. Save As copies the flow's definition, so the copy has the same trigger settings. Build a new flow instead." },
     { question: "What happens if I set the degree of parallelism to the maximum?", answer: "More runs can happen at the same time, which is close to having concurrency off. The setting is still there, so the waiting and split-on limits Microsoft describes for concurrency still apply." }
   ],
@@ -64,7 +66,7 @@ const cannotDisableConcurrency: ErrorPage = {
   relatedPatterns: ["apply-to-each-concurrency-variables-power-automate"],
   relatedLinks: [{ href: "/guides/power-automate-trigger-conditions-guide", label: "Trigger conditions guide" }],
   relatedErrors: ["triggerinputschemamismatch-power-automate"],
-  sources: [logicAppsTriggers]
+  sources: [logicAppsTriggers, learnDoc("power-automate/limits-and-config#concurrency-looping-and-debatching-limits", "Concurrency, looping and debatching limits (Power Automate)")]
 };
 
 const triggerInputSchemaMismatch: ErrorPage = {
