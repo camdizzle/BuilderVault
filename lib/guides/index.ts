@@ -69,6 +69,7 @@ import { connectorQuickStarts6a } from "./connector-quick-starts-6a";
 import { connectorQuickStarts6b } from "./connector-quick-starts-6b";
 import { connectorChooserGuide } from "./connector-chooser-guide";
 import { triggerSettingsLogicAppsGuides } from "./trigger-settings-logic-apps-guides";
+import { slowFlowGuide } from "./slow-flow-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -251,7 +252,8 @@ export const guides: Guide[] = [
   ...connectorQuickStarts6a,
   ...connectorQuickStarts6b,
   connectorChooserGuide,
-  ...triggerSettingsLogicAppsGuides
+  ...triggerSettingsLogicAppsGuides,
+  slowFlowGuide
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
