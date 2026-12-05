@@ -5,6 +5,8 @@ import { code, learnDoc, note, ol, p, section, table, ul, type Guide } from "./t
 // SDK for .NET console quick start, Authenticate with OAuth, register an app with Microsoft Entra ID, Link to
 // Microsoft Fabric, long term data retention overview, Dataverse MCP server (overview, configure, FAQ); and the
 // Power Platform ALM docs (Git integration overview, connect to Git, Azure DevOps and GitHub, solution layers).
+// The solution layers guide was expanded on 2026-12-05 from "View solution layers" (maker/data-platform/solution-layers.md)
+// and the support article "Remove an active unmanaged layer of the ribbon in Power Apps".
 
 const published = "2026-12-02";
 const eyebrow = "Dataverse how-to";
@@ -485,12 +487,12 @@ export const solutionLayersGuide: Guide = {
   slug: "dataverse-solution-layers",
   title: "Dataverse solution layers: why your change didn't show up",
   shortTitle: "Solution layers",
-  description: "How managed and unmanaged layers stack in Dataverse, the top-wins rule and the merge exceptions for apps, forms and site maps, how to see a component's layers, and how to remove an unmanaged layer that blocks a deployment.",
+  description: "How managed and unmanaged layers stack in Dataverse, why a change you imported doesn't show up, the top-wins rule and the merge exceptions for apps, forms and site maps, how to read the layers view, and how to remove an unmanaged layer safely, including on command bar buttons.",
   eyebrow,
-  keywords: ["Dataverse solution layers", "unmanaged layer", "remove active customizations", "top wins solution", "managed solution not updating", "see solution layers"],
+  keywords: ["Dataverse solution layers", "unmanaged layer", "remove active customizations", "top wins solution", "managed solution not updating", "see solution layers", "change not showing after import", "remove unmanaged layer ribbon"],
   published,
-  updated: published,
-  quickAnswer: "Each component can have several layers: the system layer, one per managed solution in install order, and a single unmanaged layer on top. For most components the top layer wins, so an unmanaged change made directly in test or production hides what your next managed import brings. Model-driven apps, forms and site maps merge layers instead. Open the component's Solution layers view to see the stack, and select Remove active customizations to delete the unmanaged layer.",
+  updated: "2026-12-05",
+  quickAnswer: "Each component can have several layers: the system layer, one per managed solution in install order, and a single unmanaged layer on top. For most components the top layer wins, so an unmanaged change made directly in test or production hides what your next managed import brings. Model-driven apps, forms and site maps merge layers instead. Open the component's Solution layers view to see the stack. Removing the unmanaged layer with Remove active customizations fixes it, but Microsoft warns it can't be undone and data tied to that customization can be lost, so check the layer first.",
   sections: [
     section(
       "stack",
@@ -501,7 +503,7 @@ export const solutionLayersGuide: Guide = {
         ["Managed solutions", "Each imported managed solution, the latest on top"],
         ["System", "The base Dataverse definitions"]
       ),
-      p("Within a managed solution there can be a base, patches and a pending upgrade. Microsoft doesn't recommend patches.")
+      p("Within a managed solution there can be a base, patches and a pending upgrade. The top of those defines the component at runtime. Microsoft doesn't recommend patches.")
     ),
     section(
       "rules",
@@ -509,31 +511,90 @@ export const solutionLayersGuide: Guide = {
       ul(
         "Most components, such as columns, views and flows: the top layer decides behaviour at runtime.",
         "Model-driven apps, forms and site maps: layers merge, so a change can come from several solutions.",
-        "Apply upgrade flattens a staged upgrade and its patches into one layer."
+        "A staged upgrade sits on top until you select **Apply upgrade**, which flattens it and its patches into a new base layer."
       ),
       note("The classic surprise: someone fixes a view directly in production. The fix is an unmanaged layer, and your next managed release doesn't change what users see until you remove it.")
     ),
     section(
-      "fix",
-      "See and fix layers",
-      ol(
-        "Open the solution, select the component and choose **Advanced** > **See solution layers**.",
-        "Compare layers to see which property each one changes.",
-        "If an unmanaged layer is in the way, select it and **Remove active customizations**.",
-        "Prevent repeats: lock down customization in test and production, and make every change in development."
+      "not-showing",
+      "Why didn't my change show up?",
+      table(
+        ["What you see", "Likely layer cause", "What to check"],
+        ["A column, view or flow change from your managed import doesn't appear", "An unmanaged layer sits above your solution", "Solution layers: is **Unmanaged layer** at the top?"],
+        ["The change appears in one environment but not another", "Someone customized that environment directly", "Compare the layers for the component in both environments"],
+        ["Another vendor's or team's managed solution overrides yours", "Their solution was installed after yours, so it's higher", "Solution layers: which managed solution is on top?"],
+        ["Your upgrade's change isn't there yet", "The upgrade was staged and not applied", "In **Solutions**, look for the solution ending in _Upgrade and apply it"],
+        ["A form shows a mix of old and new changes", "Forms merge layers rather than top wins", "Compare the form's layers to see what each one adds"],
+        ["A command bar button still runs old logic", "The ribbon command has its own unmanaged layer", "Command checker's solution layers for the button (below)"]
       ),
-      p("The [solution layering checklist generator](/tools/solution-layering-checklist-generator) helps you plan this before a release.")
+      p("Also rule out the simple things first: the solution was published after import, and the browser isn't showing a cached page.")
+    ),
+    section(
+      "read",
+      "Read the layers view",
+      ol(
+        "In Power Apps, open **Solutions**, open a solution, select the component and choose **Advanced** > **See solution layers**. You can also select **...** next to the component and **See solution layers**.",
+        "The most recent layer is at the top. It is usually labelled **Active**, and it decides runtime behaviour.",
+        "Select a layer. The **Updated** tab shows only the properties that layer changed. **All Properties** shows every property in that layer.",
+        "Some components have extra tabs, such as **Localized Labels** for translated text, **RolePrivileges** for security roles, and the choice values of a choice column."
+      ),
+      p("Compare the **Updated** tab of the top layer with the layer you expected to win. That tells you exactly which property is being overridden.")
+    ),
+    section(
+      "remove",
+      "Remove an unmanaged layer safely",
+      note("Microsoft warns that removing active unmanaged customizations can't be reversed or undone, and that data associated with the unmanaged customization can be lost."),
+      ol(
+        "Open **See solution layers** for the component and select the **Updated** tab on the unmanaged layer. Write down or screenshot what it changes.",
+        "If any of those changes should stay, add them to your solution in development first, so they come back with the next managed release.",
+        "Select the unmanaged layer, then **Remove active customizations** on the command bar.",
+        "Check the component now behaves as your managed solution defines it."
+      ),
+      p("If the unmanaged layer is the only layer, it is the component's base, and **Remove active customizations** isn't available. Microsoft says to delete the unmanaged component instead."),
+      p("Development environments are expected to have unmanaged layers. Remove them in test and production, where managed solutions should decide behaviour.")
+    ),
+    section(
+      "command-bar",
+      "Command bar buttons have layers too",
+      p("Classic command bar (ribbon) commands, buttons and rules are layered like other components. Microsoft's tool for seeing and removing those layers is Command checker:"),
+      ol(
+        "Add `&ribbondebug=true` to the app's address and reload. A **Command checker** button appears on the command bar.",
+        "Select Command checker, then the button, then **View button solution layers** (or **View command definition solution layers** on the **Command Properties** tab).",
+        "Select two layers and **Compare** to see what changed.",
+        "To drop an unmanaged ribbon customization, select **Remove active customization** next to the unmanaged layer, then regenerate the ribbon metadata."
+      ),
+      p("If the unmanaged customization doesn't appear in Command checker, Microsoft describes a manual route: export an unmanaged solution with the table or application ribbon, remove the node from `RibbonDiffXml` in customizations.xml, import it, and publish all customizations. A button that errors because of a bad customization is covered in [Invalid JavaScript Action Library](/errors/invalid-javascript-action-library-command-bar).")
+    ),
+    section(
+      "prevent",
+      "Stop it happening again",
+      ul(
+        "Make every change in development and ship it as a managed solution.",
+        "Limit who can customize test and production, and use Managed Environments or pipelines so changes go through one route.",
+        "Check the layers of the components you changed after each import, especially forms and views.",
+        "Use the [solution layering checklist generator](/tools/solution-layering-checklist-generator) to plan a release."
+      )
     )
   ],
   faqs: [
     { question: "Can I remove a managed layer?", answer: "Uninstall the managed solution, or import an update that removes the component. You can't delete one managed layer from the middle." },
     { question: "Why did my form change come from a different solution?", answer: "Forms merge layers, so changes from several managed solutions and the unmanaged layer combine." },
-    { question: "Does removing active customizations lose data?", answer: "It removes the unmanaged definition changes for that component, not table data. Check the layer first so you know what reverts." }
+    { question: "Does removing active customizations lose data?", answer: "It can. Microsoft warns that removing an unmanaged layer can't be undone and that data associated with the unmanaged customization can be lost. Check what the layer changes first, and copy anything you need into your solution in development." },
+    { question: "Why can't I select Remove active customizations?", answer: "If the unmanaged layer is the only layer, it is the component's base. Microsoft says to delete the unmanaged component instead." },
+    { question: "How do I see the layers of a command bar button?", answer: "Use Command checker. Add &ribbondebug=true to the app's address, select Command checker and the button, then View button solution layers." }
   ],
   relatedTools: ["solution-layering-checklist-generator"],
   relatedPatterns: [],
-  relatedLinks: [{ href: "/guides/dataverse-git-integration", label: "Dataverse Git integration" }, { href: "/guides/power-platform-pipelines-guide", label: "Power Platform pipelines" }],
-  sources: [almDoc("solution-layers-alm", "Solution layers"), learnDoc("power-apps/maker/data-platform/solution-layers", "View solution layers")]
+  relatedLinks: [
+    { href: "/guides/power-platform-managed-vs-unmanaged-solutions", label: "Managed vs unmanaged solutions" },
+    { href: "/guides/dataverse-git-integration", label: "Dataverse Git integration" },
+    { href: "/guides/power-platform-pipelines-guide", label: "Power Platform pipelines" }
+  ],
+  sources: [
+    almDoc("solution-layers-alm", "Solution layers"),
+    makerDoc("solution-layers", "View solution layers"),
+    learnDoc("troubleshoot/power-platform/power-apps/create-and-use-apps/remove-an-unmanaged-layer-for-ribbon", "Remove an active unmanaged layer of the ribbon")
+  ]
 };
 
 export const dataverseProDevGuides: Guide[] = [
