@@ -73,6 +73,7 @@ import { slowFlowGuide } from "./slow-flow-guide";
 import { powerPagesWebApiWildcardGuide } from "./power-pages-webapi-wildcard-guide";
 import { gridViewTroubleshootingGuide } from "./grid-view-troubleshooting-guide";
 import { slowModelDrivenAppGuide } from "./slow-model-driven-app-guide";
+import { agentNotAnsweringGuide } from "./agent-not-answering-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -259,7 +260,8 @@ export const guides: Guide[] = [
   slowFlowGuide,
   powerPagesWebApiWildcardGuide,
   gridViewTroubleshootingGuide,
-  slowModelDrivenAppGuide
+  slowModelDrivenAppGuide,
+  agentNotAnsweringGuide
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
