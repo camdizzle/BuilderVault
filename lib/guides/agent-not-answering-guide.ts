@@ -9,6 +9,7 @@ import { code, learnDoc, note, ol, p, section, table, ul, type Guide } from "./t
 // orchestration and test/debug guides, which this one links to rather than repeats.
 
 const published = "2026-12-10";
+const updated = "2026-12-11";
 const mcs = (page: string, label: string) => learnDoc(`microsoft-copilot-studio/${page}`, label);
 const support = (page: string, label: string) => learnDoc(`troubleshoot/power-platform/copilot-studio/${page}`, label);
 
@@ -28,7 +29,7 @@ export const agentNotAnsweringGuide: Guide = {
     "Copilot Studio agent not responding"
   ],
   published,
-  updated: published,
+  updated,
   quickAnswer: "First find which kind of failure it is. If the agent works in the test pane but not in Teams or on your site, publish it and type \"start over\" in the chat, because running conversations keep the old version. If it says \"I'm not sure how to help with that\", its knowledge search found nothing it could use: usually the content isn't indexed yet, the user can't open the file, the file is encrypted, a filter or Search only selected sources excludes it, or content moderation blocked the answer without saying so. If it picks the wrong topic, the topic descriptions (or trigger phrases, in classic orchestration) overlap. If it shows an error code, look the code up. Then use the activity map to confirm the cause before you change anything.",
   sections: [
     section(
@@ -122,8 +123,9 @@ export const agentNotAnsweringGuide: Guide = {
         ["Error", "What it means", "Fix"],
         ["ContentFiltered", "The question or the answer tripped the responsible AI filter", "See [ContentFiltered](/errors/contentfiltered-responsible-ai-copilot-studio)"],
         ["OpenAIRateLimitReached and the other usage limit codes", "The environment hit a per-minute or per-hour generative AI quota", "See [OpenAIRateLimitReached](/errors/openairatelimitreached-usage-limit-reached-copilot-studio)"],
-        ["\"This agent is currently unavailable. It has reached its usage limit.\"", "The environment is out of Copilot Credits capacity", "An admin allocates credits or allows drawing from tenant capacity, then waits up to 15 minutes"],
-        ["GenerativeAINotAvailable", "Generative AI needs data to move across regions and that's off", "An admin turns on **Move data across regions** for the environment, or you turn off generative features in the agent"],
+        ["\"This agent is currently unavailable. It has reached its usage limit.\"", "The environment is out of Copilot Credits capacity", "See [agent unavailable](/errors/enforcementmessage-agent-currently-unavailable-usage-limit-copilot-studio)"],
+        ["GenerativeAINotAvailable", "Generative AI needs data to move across regions and that's off", "See [GenerativeAINotAvailable](/errors/generativeainotavailable-features-with-generative-ai-not-available-copilot-studio)"],
+        ["FlowActionBadRequest", "An agent flow's inputs or outputs no longer match the agent, often only in Teams", "See [FlowActionBadRequest](/errors/flowactionbadrequest-copilot-studio-agent-flow-teams)"],
         ["AuthenticationNotConfigured", "A knowledge source or tool needs sign-in the agent doesn't have", "See [AuthenticationNotConfigured](/errors/authenticationnotconfigured-bot-requires-sign-in-copilot-studio)"]
       ),
       p("The two other usage limit codes are long, so here they are in full. Both mean the same as OpenAIRateLimitReached, one for knowledge search and one for generative orchestration:"),
