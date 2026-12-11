@@ -80,6 +80,7 @@ const allowedCategories = new Set([
   "Power Platform Admin",
   "Power Pages",
   "Teams & Adaptive Cards",
+  "Copilot Studio",
   "PMO / Project Management"
 ]);
 const allowedDifficulties = new Set(["Beginner", "Intermediate", "Advanced"]);

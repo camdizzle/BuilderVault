@@ -17,6 +17,7 @@ import { formulaErrors } from "./formula-errors";
 import { moreErrors } from "./more-errors";
 import { copilotStudioErrors } from "./copilot-studio-errors";
 import { copilotStudioErrorsTwo } from "./copilot-studio-errors-2";
+import { copilotStudioVoiceErrors } from "./copilot-studio-voice-errors";
 import { dataverseWebApiErrors } from "./dataverse-webapi-errors";
 import { flowFormulaErrors } from "./array-buffer-template-errors";
 import { teamsOutlookErrors } from "./teams-outlook-errors";
@@ -35,7 +36,7 @@ import type { ErrorPage, ErrorProduct } from "./types";
 export type { ErrorPage, ErrorProduct } from "./types";
 export { errorSections } from "./types";
 
-export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...flowCodeErrors, ...approvalErrors, ...approvalErrorsTwo, ...designerErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...modelDrivenErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...teamsOutlookErrors, ...excelErrors, ...connectorErrorsSix, ...triggerErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...pluginPipelineErrors, ...desktopFlowErrors, ...desktopFlowErrors2, ...powerPagesErrors, ...powerPagesErrorsTwo, ...copilotStudioErrors, ...copilotStudioErrorsTwo, ...aiBuilderErrors];
+export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...flowCodeErrors, ...approvalErrors, ...approvalErrorsTwo, ...designerErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...modelDrivenErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...teamsOutlookErrors, ...excelErrors, ...connectorErrorsSix, ...triggerErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...pluginPipelineErrors, ...desktopFlowErrors, ...desktopFlowErrors2, ...powerPagesErrors, ...powerPagesErrorsTwo, ...copilotStudioErrors, ...copilotStudioErrorsTwo, ...copilotStudioVoiceErrors, ...aiBuilderErrors];
 
 export const errorProducts: ErrorProduct[] = ["Power Automate", "Connections and sign-in", "Power Apps", "Dataverse", "Solution import", "Desktop flows", "Power Pages", "Copilot Studio", "AI Builder"];
 

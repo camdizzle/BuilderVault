@@ -7,6 +7,7 @@
   | "Power Platform Admin"
   | "Power Pages"
   | "Teams & Adaptive Cards"
+  | "Copilot Studio"
   | "PMO / Project Management";
 
 export type PatternPlatform =

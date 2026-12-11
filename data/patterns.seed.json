@@ -19166,5 +19166,476 @@
         "answer": "Use Split when the text is cut on a fixed separator, such as a comma. Use Match when you need to find a value by its shape somewhere in the text."
       }
     ]
+  },
+  {
+    "id": "pat-1667",
+    "slug": "copilot-studio-escalate-raise-ticket-agent-flow",
+    "title": "Raise a service desk ticket from the Copilot Studio Escalate topic",
+    "shortDescription": "When the agent can't help and there's no live chat team, ask for a short description, create a ticket in a SharePoint list with an agent flow, and give the user the ticket number.",
+    "fullDescription": "Out of the box the Escalate system topic only tells users they need a person. This pattern turns it into a real next step for internal agents without an engagement hub: confirm the user wants a ticket, capture what's wrong, create a SharePoint list item through an agent flow, and reply with the ticket number so the user can follow it up.",
+    "category": "Copilot Studio",
+    "subCategory": "Escalation and handoff",
+    "platform": [
+      "Power Automate",
+      "SharePoint",
+      "Teams"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Escalate",
+      "Agent flow",
+      "SharePoint",
+      "Service desk"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "1 hour",
+    "problemStatement": "An IT or HR agent in Teams eventually meets a question it can't answer. Without a live chat hub, the default Escalate topic leaves the user with nowhere to go, and the request is lost.",
+    "whenToUse": [
+      "Internal agents in Teams or Microsoft 365 with no live agent service behind them",
+      "Teams that already track requests in a SharePoint list",
+      "You want every failed conversation to end with a ticket number"
+    ],
+    "whenNotToUse": [
+      "You have Dynamics 365 Customer Service or another engagement hub. Use a Transfer conversation node instead",
+      "Anonymous website agents, where you can't tell who the user is",
+      "Requests that need a person straight away, such as safety issues. Give a phone number"
+    ],
+    "formulaOrCode": "// SharePoint list \"Service desk tickets\": Title (text), Details (multiple lines),\n// RequestedBy (text), ConversationId (text), Status (choice: New, In progress, Closed)\n\n// 1. Agent flow (Copilot Studio > Tools > Add a tool > New agent flow)\nTrigger: When an agent calls the flow\n  Inputs: Summary (Text), Details (Text), RequestedBy (Text), ConversationId (Text)\n\nCreate item (SharePoint)\n  Site address: https://contoso.sharepoint.com/sites/servicedesk\n  List name:    Service desk tickets\n  Title:          Summary\n  Details:        Details\n  RequestedBy:    RequestedBy\n  ConversationId: ConversationId\n  Status Value:   New\n\nRespond to the agent\n  TicketNumber (Text) = outputs('Create_item')?['body/ID']\n\n// 2. Escalate system topic (replace the default message)\nMessage: \"I can't sort this one out myself, but I can raise a ticket with the service desk.\"\nQuestion: \"Shall I raise a ticket for you?\"    Identify: Boolean    Save as: Topic.RaiseTicket\nCondition: Topic.RaiseTicket = true\n  Question: \"In a sentence, what do you need help with?\"   Identify: User's entire response   Save as: Topic.Problem\n  Action: Create service desk ticket (the agent flow)\n    Summary        = Left(Topic.Problem, 120)\n    Details        = Topic.Problem\n    RequestedBy    = System.User.DisplayName\n    ConversationId = System.Conversation.Id\n  Message: \"Done. Your ticket number is {Topic.TicketNumber}. The service desk will contact you in Teams or by email.\"\nAll other conditions\n  Message: \"No problem. You can also call the service desk on extension 4400.\"\nTopic management: End current topic",
+    "stepByStepInstructions": [
+      "Create the SharePoint list with the columns shown, and give the service desk team edit access.",
+      "In Copilot Studio, go to Tools > Add a tool > New agent flow, add the four text inputs to When an agent calls the flow, then add Create item and Respond to the agent.",
+      "Publish the flow and give it a description such as \"Creates a service desk ticket and returns its number\".",
+      "Open Topics > System > Escalate, delete the default message and build the nodes shown, picking the flow under Add a tool.",
+      "Set the agent to Authenticate with Microsoft so System.User.DisplayName is filled in.",
+      "Test by typing \"talk to a person\" in the test pane, check the new list item, then publish the agent."
+    ],
+    "commonMistakes": [
+      "Passing System.Activity.Text as the summary. When Escalate runs, the last message is usually \"talk to a person\", not the problem.",
+      "Leaving the agent on No authentication, so RequestedBy is blank and the service desk can't reply.",
+      "Forgetting the All other conditions branch, so users who say no hear nothing.",
+      "Running the flow with the maker's connection and showing list data back to users who couldn't open the list themselves."
+    ],
+    "troubleshooting": [
+      "If the flow isn't listed under Add a tool, check it's published, in a solution, and uses both When an agent calls the flow and Respond to the agent.",
+      "If Topic.TicketNumber is blank, open the flow run and check Create item succeeded and the output name matches.",
+      "If users see FlowActionBadRequest in Teams after you changed the flow, refresh the Action node, publish, and type start over in the chat.",
+      "If the ticket is created twice, check the topic isn't reached both from Escalate and from a redirect in another topic."
+    ],
+    "relatedPatterns": [
+      "post-adaptive-card-and-wait-for-response"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-hand-off-to-person",
+        "label": "Hand a conversation off to a person"
+      },
+      {
+        "href": "/guides/copilot-studio-agent-call-power-automate-flow",
+        "label": "Let an agent run a flow"
+      },
+      {
+        "href": "/guides/copilot-studio-system-topics",
+        "label": "Copilot Studio system topics"
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "seoTitle": "Raise a ticket from the Copilot Studio Escalate topic with an agent flow",
+    "seoDescription": "Turn the Copilot Studio Escalate topic into a real next step: ask what's wrong, create a SharePoint ticket with an agent flow and reply with the ticket number.",
+    "primaryKeyword": "Copilot Studio escalate create ticket",
+    "secondaryKeywords": [
+      "Copilot Studio Escalate topic",
+      "Copilot Studio agent flow SharePoint",
+      "Copilot Studio without live agent",
+      "Copilot Studio service desk agent",
+      "Copilot Studio hand off to human"
+    ],
+    "faqs": [
+      {
+        "question": "Can a Copilot Studio agent escalate without a live chat service?",
+        "answer": "Yes. Edit the Escalate system topic to offer a ticket, phone number or Teams channel instead of a transfer. This pattern creates a SharePoint ticket with an agent flow."
+      },
+      {
+        "question": "How do I get the ticket number back into the conversation?",
+        "answer": "Return it from the flow's Respond to the agent action as a text output. The Action node saves it to a topic variable you can use in a Message node."
+      }
+    ]
+  },
+  {
+    "id": "pat-1668",
+    "slug": "copilot-studio-adaptive-card-form-save-dataverse",
+    "title": "Collect a form with an Adaptive Card in Copilot Studio and save it to Dataverse",
+    "shortDescription": "Ask for several values at once with an Ask with Adaptive Card node, check which card was submitted, save the row with an agent flow and confirm with the new record's number.",
+    "fullDescription": "A Question node asks one thing at a time. For a short form, such as an equipment or leave request, an Adaptive Card collects every field in one step. This pattern shows the card, the submit check that stops an old card being submitted twice, the agent flow that adds the Dataverse row, and the confirmation message.",
+    "category": "Copilot Studio",
+    "subCategory": "Forms and input",
+    "platform": [
+      "Dataverse",
+      "Power Automate",
+      "Teams"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Adaptive Cards",
+      "Dataverse",
+      "Agent flow",
+      "Forms"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "1.5 hours",
+    "problemStatement": "Collecting five fields with five Question nodes is slow for the user and easy to derail. Users want to fill in a form once and get a reference number.",
+    "whenToUse": [
+      "Requests with three to eight fields, such as equipment, leave or access requests",
+      "Agents in Teams, where Adaptive Cards render well",
+      "Data that should land in a Dataverse table for a model-driven app or a flow to pick up"
+    ],
+    "whenNotToUse": [
+      "One or two values. A Question node is simpler",
+      "Long forms with attachments or complex validation. Link to a Power Apps form instead",
+      "Channels that don't render Adaptive Cards, such as voice"
+    ],
+    "formulaOrCode": "// 1. Ask with Adaptive Card node: card JSON (schema 1.5 for Teams)\n{\n  \"type\": \"AdaptiveCard\",\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\n  \"version\": \"1.5\",\n  \"body\": [\n    { \"type\": \"TextBlock\", \"text\": \"Request equipment\", \"weight\": \"Bolder\", \"size\": \"Medium\" },\n    { \"type\": \"Input.ChoiceSet\", \"id\": \"item\", \"label\": \"Item\", \"isRequired\": true,\n      \"choices\": [\n        { \"title\": \"Laptop\", \"value\": \"laptop\" },\n        { \"title\": \"Monitor\", \"value\": \"monitor\" },\n        { \"title\": \"Headset\", \"value\": \"headset\" }\n      ] },\n    { \"type\": \"Input.Number\", \"id\": \"quantity\", \"label\": \"How many\", \"min\": 1, \"max\": 5, \"value\": 1 },\n    { \"type\": \"Input.Date\", \"id\": \"neededBy\", \"label\": \"Needed by\", \"isRequired\": true },\n    { \"type\": \"Input.Text\", \"id\": \"reason\", \"label\": \"Reason\", \"isMultiline\": true }\n  ],\n  \"actions\": [\n    { \"type\": \"Action.Submit\", \"title\": \"Submit request\", \"data\": { \"actionSubmitId\": \"equipment_submit\" } }\n  ]\n}\n// Outputs: Topic.item, Topic.quantity, Topic.neededBy, Topic.reason, Topic.actionSubmitId\n\n// 2. Condition (formula): only continue for this card's button\nTopic.actionSubmitId = \"equipment_submit\"\n\n// 3. Agent flow\nTrigger: When an agent calls the flow\n  Inputs: Item (Text), Quantity (Number), NeededBy (Text), Reason (Text), RequestedBy (Text)\nAdd a new row (Microsoft Dataverse)\n  Table name:  Equipment requests\n  Item:        Item\n  Quantity:    Quantity\n  Needed by:   NeededBy\n  Reason:      Reason\n  Requested by: RequestedBy\nRespond to the agent\n  RequestNumber (Text) = outputs('Add_a_new_row')?['body/cr123_requestnumber']\n\n// 4. Action node inputs\nItem        = Topic.item\nQuantity    = Topic.quantity\nNeededBy    = Text(Topic.neededBy)\nReason      = Coalesce(Topic.reason, \"\")\nRequestedBy = System.User.DisplayName\n\n// 5. Message\n\"Thanks. Request {Topic.RequestNumber} is in. You'll get an email when it's approved.\"",
+    "stepByStepInstructions": [
+      "Create the Equipment requests table with an autonumber column for the request number, and the other columns as text, whole number and date.",
+      "In the topic, add an Ask with Adaptive Card node, select Edit adaptive card and paste the JSON. Check the output variables it creates.",
+      "Add a Condition node in formula mode that checks Topic.actionSubmitId before using the answers.",
+      "Create the agent flow with Add a new row and Respond to the agent, publish it, and add it to the topic under Add a tool.",
+      "Map the card outputs to the flow inputs and add the confirmation message.",
+      "Test in the test pane and in Teams, submitting once with every field and once leaving the optional reason empty."
+    ],
+    "commonMistakes": [
+      "Using card schema 1.6 for an agent published to Teams. Keep to 1.5 so every element renders.",
+      "Skipping the actionSubmitId check, so a user pressing Submit on an older card saves a second request.",
+      "Passing a blank optional input straight to the flow, which can fail the flow call. Use Coalesce.",
+      "Switching the card to Formula mode without saving a copy of the JSON. You can't switch back."
+    ],
+    "troubleshooting": [
+      "If an output variable is missing or the wrong type, select Edit Schema on the node and check each input id.",
+      "If the flow fails on the date, check the column's format and pass the date as text in ISO format.",
+      "If the agent says the flow timed out, check the Dataverse call and keep work after Respond to the agent.",
+      "If the card doesn't show in Teams, preview it with schema 1.5 and remove any element Teams doesn't support."
+    ],
+    "relatedPatterns": [
+      "adaptive-card-input-form-teams-collect-data",
+      "copilot-studio-escalate-raise-ticket-agent-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-adaptive-cards-topics",
+        "label": "Adaptive Cards in Copilot Studio topics"
+      },
+      {
+        "href": "/tools/adaptive-card-preview-snippets",
+        "label": "Preview Adaptive Card JSON"
+      },
+      {
+        "href": "/guides/copilot-studio-agent-call-power-automate-flow",
+        "label": "Let an agent run a flow"
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "seoTitle": "Copilot Studio Adaptive Card form that saves to Dataverse",
+    "seoDescription": "Collect a request with an Ask with Adaptive Card node in Copilot Studio, guard against double submits, save it to Dataverse with an agent flow and reply with the request number.",
+    "primaryKeyword": "Copilot Studio Adaptive Card form",
+    "secondaryKeywords": [
+      "Ask with Adaptive Card node",
+      "Copilot Studio save to Dataverse",
+      "Copilot Studio actionSubmitId",
+      "Copilot Studio form Teams",
+      "Copilot Studio agent flow add row"
+    ],
+    "faqs": [
+      {
+        "question": "How do I read the values a user submits on an Adaptive Card in Copilot Studio?",
+        "answer": "The Ask with Adaptive Card node creates an output variable for each input id, such as Topic.item and Topic.quantity. Use them in later nodes or pass them to a flow."
+      },
+      {
+        "question": "How do I stop a user submitting an old card again?",
+        "answer": "Give each card's Action.Submit a distinct actionSubmitId in its data, and check it in a Condition node before using the answers."
+      }
+    ]
+  },
+  {
+    "id": "pat-1669",
+    "slug": "copilot-studio-agent-flow-respond-first-then-continue",
+    "title": "Answer fast from an agent flow, then finish the slow work",
+    "shortDescription": "Return the answer to the agent within seconds with Respond to the agent, and run emails, logging and updates after it, so the agent never hits the 100 second flow timeout.",
+    "fullDescription": "An agent waits up to 100 seconds for an agent flow, and users notice long before that. Actions after Respond to the agent keep running once the agent has its reply. This pattern restructures a lookup flow so the user gets the answer straight away and the slow parts happen afterwards.",
+    "category": "Copilot Studio",
+    "subCategory": "Agent flows",
+    "platform": [
+      "Power Automate",
+      "Dataverse"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Agent flow",
+      "Performance",
+      "FlowActionTimedOut",
+      "Respond to the agent"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "45 minutes",
+    "problemStatement": "An order status flow also logs the request, emails the account manager and updates a last-checked date before it replies. The agent sits silent for 30 seconds, and on a busy day it times out with FlowActionTimedOut.",
+    "whenToUse": [
+      "Agent flows that do anything besides producing the answer",
+      "Flows that sometimes take longer than a few seconds",
+      "Flows that report FlowActionTimedOut"
+    ],
+    "whenNotToUse": [
+      "The later steps decide the answer, such as an approval. Tell the user it's in progress and send the result later instead",
+      "Work that must not run when the lookup fails. Keep it behind a condition on the lookup's result"
+    ],
+    "formulaOrCode": "Trigger: When an agent calls the flow\n  Inputs: OrderNumber (Text)\n\n// --- Only what the answer needs goes before the response ---\nList rows (Microsoft Dataverse)\n  Table name:      Orders\n  Select columns:  cr123_ordernumber,cr123_status,cr123_promiseddate\n  Filter rows:     cr123_ordernumber eq '@{triggerBody()?['text']}'\n  Row count:       1\n\nCompose: Order\n  first(outputs('List_rows')?['body/value'])\n\nRespond to the agent        (Settings > Networking > Asynchronous response: Off)\n  Found        (Yes/No) = not(empty(outputs('List_rows')?['body/value']))\n  Status       (Text)   = coalesce(outputs('Order')?['cr123_status@OData.Community.Display.V1.FormattedValue'], '')\n  PromisedDate (Text)   = coalesce(outputs('Order')?['cr123_promiseddate'], '')\n\n// --- Slow work after the response: the agent isn't waiting for any of this ---\nCondition: Found is equal to true\n  Yes:\n    Update a row (Dataverse): Orders / last checked = utcNow()\n    Send an email (V2): account manager, \"Customer asked about order @{triggerBody()?['text']}\"\n    Add a new row (Dataverse): Agent lookups log",
+    "stepByStepInstructions": [
+      "Open the flow's run history and note which actions take the time.",
+      "Move Respond to the agent up so it comes straight after the actions that produce the answer.",
+      "Narrow the lookup: filter at the source, set Row count to 1 and Select columns to only what you return.",
+      "Put logging, emails and updates after Respond to the agent, behind a condition on whether the lookup found anything.",
+      "Check Asynchronous response is off in the Respond to the agent action's Networking settings.",
+      "Test with a real order number and confirm the reply arrives in a few seconds, then check the later actions ran."
+    ],
+    "commonMistakes": [
+      "Leaving an email or approval before Respond to the agent, which holds the whole conversation.",
+      "Returning the whole row as JSON when the agent needs two fields, which slows every step after it.",
+      "Forgetting the not-found case, so the response fails or returns blanks the agent turns into a wrong answer.",
+      "Turning on Asynchronous response, which makes the agent stop waiting for the outputs."
+    ],
+    "troubleshooting": [
+      "If the agent still reports FlowActionTimedOut, check the run: the slow action is before Respond to the agent.",
+      "If later actions don't run, check they aren't inside a branch that only runs on failure.",
+      "If the agent asks for the order number again, give the input a clear name and description on the trigger.",
+      "If the environment supports it, try express mode for logic-heavy flows, within its two-minute and 100-action limits."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-escalate-raise-ticket-agent-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/errors/flowactiontimedout-copilot-studio-flow-timed-out",
+        "label": "FlowActionTimedOut"
+      },
+      {
+        "href": "/guides/why-is-my-copilot-studio-agent-slow",
+        "label": "Why is my Copilot Studio agent slow?"
+      },
+      {
+        "href": "/guides/dataverse-list-rows-filter-rows",
+        "label": "Dataverse List rows filter"
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "seoTitle": "Copilot Studio agent flow: respond first, then do the slow work",
+    "seoDescription": "Stop FlowActionTimedOut and slow agent replies: return the answer with Respond to the agent first, then log, email and update after it in the same agent flow.",
+    "primaryKeyword": "Copilot Studio agent flow slow",
+    "secondaryKeywords": [
+      "Respond to the agent",
+      "FlowActionTimedOut fix",
+      "agent flow 100 seconds",
+      "Copilot Studio flow performance",
+      "When an agent calls the flow"
+    ],
+    "faqs": [
+      {
+        "question": "Do actions after Respond to the agent still run?",
+        "answer": "Yes. The agent gets its outputs at Respond to the agent, and the rest of the flow carries on running."
+      },
+      {
+        "question": "How long does a Copilot Studio agent wait for a flow?",
+        "answer": "Up to 100 seconds. After that the conversation fails with FlowActionTimedOut."
+      }
+    ]
+  },
+  {
+    "id": "pat-1670",
+    "slug": "copilot-studio-answer-only-from-your-documents",
+    "title": "Make a Copilot Studio agent answer only from your own documents",
+    "shortDescription": "Turn off web search and general knowledge, write instructions that require citations, and give the Fallback topic a useful next step, so a policy agent says it doesn't know instead of guessing.",
+    "fullDescription": "For HR, finance or compliance questions, a confident answer from the internet is worse than no answer. This pattern combines the generative AI settings, agent instructions and the Fallback system topic so the agent answers only from your SharePoint or uploaded documents, cites them, and hands off when they don't cover the question.",
+    "category": "Copilot Studio",
+    "subCategory": "Knowledge and grounding",
+    "platform": [
+      "SharePoint",
+      "Microsoft 365"
+    ],
+    "difficulty": "Beginner",
+    "tags": [
+      "Copilot Studio",
+      "Knowledge",
+      "Grounding",
+      "SharePoint",
+      "Fallback"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "30 minutes",
+    "problemStatement": "A policy agent answers questions its documents don't cover, using web results or the model's general knowledge. Users can't tell which answers came from the company's policies.",
+    "whenToUse": [
+      "HR, finance, legal or IT policy agents",
+      "Any agent where a wrong answer has consequences",
+      "Agents grounded in SharePoint sites or uploaded files"
+    ],
+    "whenNotToUse": [
+      "General helper agents where web answers are useful",
+      "Agents whose answers come from tools and flows rather than documents"
+    ],
+    "formulaOrCode": "// 1. Settings > Generative AI\nUse information from the Web ........ Off   (the same switch as Web Search on Overview)\nAllow ungrounded responses .......... Off\nContent moderation .................. High (the default)\n\n// 2. Knowledge\nSource: SharePoint  https://contoso.sharepoint.com/sites/HR/Policies\nName:        HR policies\nDescription: Leave, sickness, expenses, travel and hybrid working policies for UK employees.\n\n// 3. Agent instructions\nYou answer questions about Contoso HR policies for employees.\nOnly answer from the HR policies knowledge source.\nAlways include an in-text citation to the source document.\nIf the policies don't cover the question, say you don't know and don't guess.\nKeep answers to three sentences or fewer and link to the policy.\n\n// 4. Fallback system topic: replace the default message\nMessage: \"I couldn't find that in the HR policies. You can ask the HR team at hr@contoso.com\n          or raise a request in the HR portal.\"\n// Optional: redirect to the Escalate topic to raise a ticket\n\n// 5. Generative answers nodes in topics (if any)\nAllow the AI to use its own general knowledge ... Off",
+    "stepByStepInstructions": [
+      "In Settings > Generative AI, turn off Use information from the Web and Allow ungrounded responses, and save.",
+      "Add your SharePoint site or files as knowledge with a specific name and a description of what they cover.",
+      "Paste the instructions into the agent's Instructions and adjust the names to your knowledge source.",
+      "Open Topics > System > Fallback and replace the message with a real next step.",
+      "Check every Create generative answers node and turn off general knowledge there too.",
+      "Test with five questions the policies answer and five they don't, and check every answer has a citation."
+    ],
+    "commonMistakes": [
+      "Turning off web search but leaving ungrounded responses on, so the model fills gaps from general knowledge.",
+      "Instructions that force a rigid format, which can strip citations so answers are withheld.",
+      "A vague knowledge description, so the agent doesn't search the right source.",
+      "Testing only with your own account, which can open files your users can't."
+    ],
+    "troubleshooting": [
+      "If the agent now says it's not sure about things the policies do cover, check the files are indexed and the user can open them.",
+      "If answers are withheld even though the content is there, check the instructions ask for citations and don't force a format.",
+      "If a topic still gives web answers, look for a generative answers node with general knowledge or web search on.",
+      "If nothing answers at all, check Restricted SharePoint Search isn't turned on for the tenant."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-escalate-raise-ticket-agent-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-knowledge-sources",
+        "label": "Copilot Studio knowledge sources"
+      },
+      {
+        "href": "/guides/copilot-studio-agent-not-answering",
+        "label": "Why isn't my Copilot Studio agent answering?"
+      },
+      {
+        "href": "/guides/copilot-studio-system-topics",
+        "label": "Copilot Studio system topics"
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "seoTitle": "Make a Copilot Studio agent answer only from your documents",
+    "seoDescription": "Stop a Copilot Studio agent answering from the web or general knowledge: the settings, instructions and Fallback topic that keep a policy agent to your own documents.",
+    "primaryKeyword": "Copilot Studio answer only from knowledge",
+    "secondaryKeywords": [
+      "Copilot Studio turn off web search",
+      "Allow ungrounded responses",
+      "Copilot Studio grounding",
+      "Copilot Studio citations",
+      "Copilot Studio HR policy agent"
+    ],
+    "faqs": [
+      {
+        "question": "How do I stop a Copilot Studio agent using general knowledge?",
+        "answer": "In Settings > Generative AI, turn off Allow ungrounded responses and Use information from the Web, and turn off general knowledge in any generative answers node."
+      },
+      {
+        "question": "What happens when the documents don't cover a question?",
+        "answer": "With ungrounded responses off, the answer is blocked and the Fallback topic runs. Edit Fallback to point users to a person or a form."
+      }
+    ]
+  },
+  {
+    "id": "pat-1671",
+    "slug": "copilot-studio-validate-input-ismatch-question-node",
+    "title": "Validate an order number with IsMatch in a Copilot Studio Question node",
+    "shortDescription": "Check a typed reference such as ORD-123456 with a Power Fx condition before calling a flow, reprompt with a helpful message, and escalate after two failed tries.",
+    "fullDescription": "When a user types a reference number, a typo means a wasted flow call and a confusing \"not found\". The Question node's additional entity validation runs a Power Fx condition on the answer, reprompts with your message when it fails, and decides what happens if the user never gets it right.",
+    "category": "Copilot Studio",
+    "subCategory": "Input validation",
+    "platform": [
+      "Power Platform"
+    ],
+    "difficulty": "Beginner",
+    "tags": [
+      "Copilot Studio",
+      "Power Fx",
+      "IsMatch",
+      "Question node",
+      "Validation"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "20 minutes",
+    "problemStatement": "Users type order numbers in every format: ord123456, ORD 123456, or a phone number by mistake. The lookup flow runs anyway, returns nothing, and the agent says the order doesn't exist.",
+    "whenToUse": [
+      "Reference numbers with a fixed shape: orders, tickets, employee IDs",
+      "Before calling a flow, connector or API with the value",
+      "Any question where you can describe a valid answer as a pattern"
+    ],
+    "whenNotToUse": [
+      "Values a built-in entity already validates, such as Email or Number",
+      "Free-text answers such as a description",
+      "Checking the value exists. That needs the lookup itself"
+    ],
+    "formulaOrCode": "// Question node\nMessage:   \"What's your order number? It looks like ORD-123456.\"\nIdentify:  User's entire response\nSave as:   Topic.OrderNumber\n\n// Properties > Question behavior > Additional entity validation\n// Condition (Power Fx, must return true or false):\nIsMatch(Upper(Trim(Topic.OrderNumber)), \"ORD-?[0-9]{6}\")\n\n// Condition not met prompt:\n\"That doesn't look like an order number. It's ORD followed by six digits, like ORD-123456.\"\n\n// How many reprompts: Repeat up to 2 times\n// Action if no entity found: Redirect to topic > Escalate\n\n// Set a variable value node: tidy the value before using it\n// Topic.CleanOrder =\nSubstitute(Upper(Trim(Topic.OrderNumber)), \"ORD\", \"ORD-\")\n// ...then fix a doubled dash if the user typed one\nSubstitute(Topic.CleanOrder, \"ORD--\", \"ORD-\")\n\n// Then call the lookup tool with Topic.CleanOrder",
+    "stepByStepInstructions": [
+      "Add an Ask a question node, set Identify to User's entire response and save to Topic.OrderNumber.",
+      "Open the node's Properties, Question behavior, and add the IsMatch condition under Additional entity validation.",
+      "Write a condition not met prompt that shows a valid example, not just \"invalid input\".",
+      "Set reprompts to 2 and the no-entity action to redirect to Escalate or a help topic.",
+      "Add Set a variable value nodes to normalise the value, then call the flow or tool with the clean value.",
+      "Test with ORD-123456, ord123456, a six-digit number and a sentence, and check each path."
+    ],
+    "commonMistakes": [
+      "Writing the pattern for the exact case only. Upper and Trim the value first, or users typing lower case fail.",
+      "Anchoring with ^ and $ inside IsMatch. IsMatch already checks the whole text, so they aren't needed.",
+      "Using semicolons between arguments. Copilot Studio formulas use commas.",
+      "Leaving the no-entity action on its default without checking where it goes."
+    ],
+    "troubleshooting": [
+      "If valid numbers are rejected, test the pattern in the Power Fx regex tester with real examples, including spaces.",
+      "If the question is skipped, Skip behavior is set to allow skipping and the variable already has a value. Choose Ask every time.",
+      "If the user can leave the topic mid-question, check the Interruptions setting.",
+      "If the flow still finds nothing, pass the cleaned value, not the raw answer."
+    ],
+    "relatedPatterns": [
+      "extract-text-with-match-matchall-power-apps",
+      "validate-power-apps-form-with-ismatch"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-question-node-conditions",
+        "label": "Question nodes and conditions"
+      },
+      {
+        "href": "/guides/copilot-studio-power-fx-formulas",
+        "label": "Power Fx in Copilot Studio"
+      },
+      {
+        "href": "/tools/power-fx-regex-tester",
+        "label": "Power Fx regex tester"
+      }
+    ],
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "seoTitle": "Validate input in Copilot Studio with IsMatch and a Question node",
+    "seoDescription": "Check an order or ticket number in a Copilot Studio Question node with an IsMatch Power Fx condition, reprompt with an example, and escalate after two tries.",
+    "primaryKeyword": "Copilot Studio validate user input",
+    "secondaryKeywords": [
+      "Copilot Studio IsMatch",
+      "Additional entity validation",
+      "Copilot Studio Question node reprompt",
+      "Copilot Studio Power Fx condition",
+      "Copilot Studio order number"
+    ],
+    "faqs": [
+      {
+        "question": "How do I validate an answer in a Copilot Studio Question node?",
+        "answer": "In the node's Properties, under Question behavior, add a Power Fx condition in Additional entity validation and a message to show when it fails."
+      },
+      {
+        "question": "Does IsMatch need ^ and $ in Copilot Studio?",
+        "answer": "No. IsMatch checks the whole text by default, so the pattern only matches when the entire answer fits it."
+      }
+    ]
   }
 ]

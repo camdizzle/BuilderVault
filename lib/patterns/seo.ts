@@ -43,7 +43,8 @@ const categoryTopicMap: Record<string, { label: string; path: string }> = {
   "Power Pages": { label: "Power Pages", path: "/patterns" },
   "Power Platform Admin": { label: "Power Platform admin", path: "/alm" },
   SharePoint: { label: "SharePoint", path: "/sharepoint" },
-  "Teams & Adaptive Cards": { label: "Teams and Adaptive Cards", path: "/power-automate" }
+  "Teams & Adaptive Cards": { label: "Teams and Adaptive Cards", path: "/power-automate" },
+  "Copilot Studio": { label: "Copilot Studio", path: "/guides" }
 };
 
 const deepTopicRules = [
@@ -85,6 +86,11 @@ export function getPatternSeo(pattern: Pattern): PatternSeo {
 }
 
 export function getTopic(pattern: Pattern) {
+  // Copilot Studio patterns mention Teams, flows and solutions in passing; their hub is always Copilot Studio.
+  if (pattern.category === "Copilot Studio") {
+    return categoryTopicMap[pattern.category];
+  }
+
   const searchable = searchableText(pattern);
   const deepTopic = deepTopicRules.find((rule) => rule.terms.some((term) => searchable.includes(term)));
 

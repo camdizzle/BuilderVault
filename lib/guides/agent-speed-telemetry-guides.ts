@@ -127,7 +127,7 @@ export const slowAgentGuide: Guide = {
     }
   ],
   relatedTools: [],
-  relatedPatterns: [],
+  relatedPatterns: ["copilot-studio-agent-flow-respond-first-then-continue"],
   relatedLinks: [
     { href: "/guides/copilot-studio-agent-call-power-automate-flow", label: "Call a flow from a Copilot Studio agent" },
     { href: "/guides/copilot-studio-test-debug-agent", label: "Test and debug a Copilot Studio agent" },
