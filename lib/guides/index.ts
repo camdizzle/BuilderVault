@@ -76,6 +76,7 @@ import { slowModelDrivenAppGuide } from "./slow-model-driven-app-guide";
 import { agentNotAnsweringGuide } from "./agent-not-answering-guide";
 import { agentSpeedTelemetryGuides } from "./agent-speed-telemetry-guides";
 import { agentTestSetsGuide } from "./agent-test-sets-guide";
+import { copilotStudioHubGuide } from "./copilot-studio-hub-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -265,7 +266,8 @@ export const guides: Guide[] = [
   slowModelDrivenAppGuide,
   agentNotAnsweringGuide,
   ...agentSpeedTelemetryGuides,
-  agentTestSetsGuide
+  agentTestSetsGuide,
+  copilotStudioHubGuide
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

@@ -19637,5 +19637,459 @@
         "answer": "No. IsMatch checks the whole text by default, so the pattern only matches when the entire answer fits it."
       }
     ]
+  },
+  {
+    "id": "pat-1672",
+    "slug": "copilot-studio-connector-tool-ai-and-fixed-inputs",
+    "title": "Add a connector as a Copilot Studio tool: let AI fill some inputs and fix the rest",
+    "shortDescription": "Add Office 365 Outlook Send an email (V2) as a tool that only ever emails the signed-in user: the recipient is a fixed value, while the subject and body are filled by AI.",
+    "fullDescription": "By default every input on a connector tool is set to Dynamically fill with AI, so the agent decides all of them, including ones it should never choose, such as who an email goes to. This pattern adds an \"Email me this\" tool where the recipient is locked to the signed-in user with a Custom value, the agent writes the subject and body, the user confirms before it runs, and the agent sends a fixed reply afterwards.",
+    "category": "Copilot Studio",
+    "subCategory": "Tools and connectors",
+    "platform": [
+      "Microsoft 365",
+      "Teams"
+    ],
+    "difficulty": "Beginner",
+    "tags": [
+      "Copilot Studio",
+      "Tools",
+      "Connector",
+      "Office 365 Outlook",
+      "Tool inputs"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "30 minutes",
+    "problemStatement": "Users ask the agent to email them an answer or a set of steps. A connector tool with every input left to AI can put any address in the To field, or ask the user for their own email address, which the agent already knows.",
+    "whenToUse": [
+      "Any connector tool where some inputs must never be chosen by the agent",
+      "Tools that act for the signed-in user, such as emailing or saving something for them",
+      "Agents that use Authenticate with Microsoft, so the user's email is known"
+    ],
+    "whenNotToUse": [
+      "Agents with no authentication, where System.User.Email has no value",
+      "Emails to other people. Use an agent flow with an approval or a fixed list of recipients instead"
+    ],
+    "formulaOrCode": "Tools > Add a tool > Office 365 Outlook > Send an email (V2)\n\nDetails\n  Name:         Email me this\n  Description:  Emails the signed-in user a copy of something from this conversation,\n                such as an answer, a summary or a list of steps. Use only when the user\n                asks to have something emailed to them. It can't email anyone else.\n  Allow agent to decide dynamically when to use the tool:  On\n  Ask the end user before running:  Yes\n  Authentication:  End user\n\nInputs\n  To          Fill using: Custom value              Value: System.User.Email\n  Subject     Fill using: Dynamically fill with AI\n              Description: A short subject of under 10 words saying what is being sent\n  Body        Fill using: Dynamically fill with AI\n              Description: The content the user asked for, in plain paragraphs,\n                           including any links from the conversation\n  Importance  Fill using: Custom value              Value: Normal\n\nCompletion\n  After running:  Send specific response\n  Message:        Sent to {System.User.Email}. It can take a minute to arrive.",
+    "stepByStepInstructions": [
+      "Check the agent's authentication is Authenticate with Microsoft, under Settings > Security > Authentication, so System.User.Email has a value.",
+      "Open the agent's Tools page, select Add a tool, search for Office 365 Outlook and choose Send an email (V2), then create or pick the connection.",
+      "Give the tool a clear name and a description that says when to use it and that it only emails the user.",
+      "Set Ask the end user before running to Yes and Authentication to End user, so each email goes from the user's own mailbox after they agree.",
+      "In Inputs, change To to Custom value and set it to System.User.Email, then add descriptions to Subject and Body so the AI fills them well.",
+      "Under Completion, choose Send specific response and write a short confirmation, then test by asking the agent to email you an answer."
+    ],
+    "commonMistakes": [
+      "Leaving To on Dynamically fill with AI, so the agent asks for an address or uses one from the conversation.",
+      "A vague tool description, so the agent emails people who only asked a question.",
+      "Using Maker-provided authentication, so every email comes from the maker's mailbox.",
+      "Leaving After running on Don't respond, so the user isn't told the email was sent."
+    ],
+    "troubleshooting": [
+      "If the tool fails with HTTP401Unauthorized, the user's connection needs to be signed in again.",
+      "If To is blank, the agent isn't using Authenticate with Microsoft, or the test user has no mailbox.",
+      "If the agent never uses the tool, check the Enabled toggle and make the description match how users ask.",
+      "If the tool isn't in the Add a tool list, a data policy may block the Office 365 Outlook connector."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-greet-signed-in-user-by-first-name",
+      "copilot-studio-escalate-raise-ticket-agent-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-tools-connectors",
+        "label": "Give an agent tools and connectors"
+      },
+      {
+        "href": "/errors/http401unauthorized-invalidauthenticationtoken-copilot-studio-tool-call",
+        "label": "HTTP401Unauthorized in a tool call"
+      }
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "seoTitle": "Copilot Studio connector tool: AI-filled and fixed inputs",
+    "seoDescription": "Add a connector as a Copilot Studio tool and set some inputs to Custom value, such as System.User.Email, while AI fills the rest. Includes confirmation and reply settings.",
+    "primaryKeyword": "Copilot Studio connector tool inputs",
+    "secondaryKeywords": [
+      "Dynamically fill with AI",
+      "Copilot Studio Custom value input",
+      "Copilot Studio Send an email tool",
+      "Ask the end user before running",
+      "System.User.Email Copilot Studio"
+    ],
+    "faqs": [
+      {
+        "question": "How do I stop Copilot Studio asking for a tool input?",
+        "answer": "Open the tool's Inputs, change Fill using from Dynamically fill with AI to Custom value, and enter a value, a variable or a Power Fx formula."
+      },
+      {
+        "question": "Can a tool ask the user before it runs?",
+        "answer": "Yes. In the tool's Details, set Ask the end user before running to Yes."
+      }
+    ]
+  },
+  {
+    "id": "pat-1673",
+    "slug": "copilot-studio-autonomous-agent-daily-summary-recurrence",
+    "title": "Post a daily summary to Teams from an autonomous Copilot Studio agent",
+    "shortDescription": "Use a Recurrence trigger to wake an agent every weekday morning, read open requests from a SharePoint list, and post a short summary to a Teams channel with no one in the chat.",
+    "fullDescription": "An autonomous agent can run from an event instead of a message. This pattern uses the Recurrence trigger so an agent reads open requests at 8 AM on weekdays, writes a summary with counts, anything overdue and the top items to act on, and posts it to the team's channel. It also covers the parts that catch people out: triggers run with the agent author's credentials, every run uses Copilot Credits, and nothing happens until the agent is published.",
+    "category": "Copilot Studio",
+    "subCategory": "Autonomous agents",
+    "platform": [
+      "SharePoint",
+      "Teams",
+      "Power Automate"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Autonomous agent",
+      "Recurrence trigger",
+      "Teams",
+      "SharePoint"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "2 hours",
+    "problemStatement": "A team lead opens the request list every morning to see what's open, what's overdue and what to do first. The list is too long to read quickly, and a scheduled flow can only send the raw rows, not a summary.",
+    "whenToUse": [
+      "A team wants a short written summary of a list or table every day",
+      "The summary needs judgement, such as picking the most urgent items, not just a count",
+      "The data source has a connector the agent can use as a tool"
+    ],
+    "whenNotToUse": [
+      "A fixed report with no judgement. A scheduled cloud flow is cheaper and needs no Copilot Credits",
+      "Data the agent author shouldn't be able to read, because triggers run with the author's credentials",
+      "Runs every few minutes, which use credits on every run and can be throttled"
+    ],
+    "formulaOrCode": "Agent instructions (Overview > Instructions)\n  When you receive the daily summary trigger:\n  1. Use the \"Get open requests\" tool to read every open request.\n  2. Write a summary of under 150 words: the number open by priority,\n     any request older than 5 days, and the 3 to act on first, with their titles.\n  3. Use the \"Post summary to channel\" tool to post it.\n  Don't ask questions. Nobody is in this conversation to answer them.\n\nTrigger (Overview > Triggers > Add trigger > Recurrence)\n  Frequency:      Week\n  On these days:  Monday, Tuesday, Wednesday, Thursday, Friday\n  At these hours: 8\n  Time zone:      your team's time zone\n  Payload:        Daily summary: summarise open service requests and post the summary\n                  to the team channel.\n\nTool 1: SharePoint > Get items              Name: Get open requests\n  Site address:  Custom value  https://contoso.sharepoint.com/sites/servicedesk\n  List name:     Custom value  Service requests\n  Filter Query:  Custom value  Status ne 'Closed'\n  Top Count:     Custom value  500\n\nTool 2: Microsoft Teams > Post message in a chat or channel     Name: Post summary to channel\n  Post as:   Custom value  Flow bot\n  Post in:   Custom value  Channel\n  Team:      Custom value  Service desk\n  Channel:   Custom value  General\n  Message:   Dynamically fill with AI",
+    "stepByStepInstructions": [
+      "Turn on generative orchestration for the agent. Event triggers don't work without it.",
+      "Write the instructions so the agent knows exactly which tools to use and in what order when the trigger arrives.",
+      "Add the two tools, setting every input except the Teams message to Custom value so the agent can't change the list or the channel.",
+      "On the Overview page, select Add trigger, choose Recurrence, set the days, hour and time zone, and write the payload text.",
+      "Test it: select the test trigger icon beside the trigger, start testing, and read the activity map to check both tools ran.",
+      "Read the warning about author credentials, then publish. The trigger doesn't run on its own until the agent is published."
+    ],
+    "commonMistakes": [
+      "Leaving the list or channel on Dynamically fill with AI, so the agent picks a different one.",
+      "Instructions that let the agent ask a question, which stalls a run with nobody to answer.",
+      "Forgetting the trigger uses the author's credentials, so the summary can include items other team members can't open.",
+      "Scheduling it every hour when once a day is enough, which multiplies Copilot Credit use."
+    ],
+    "troubleshooting": [
+      "If nothing is posted, check the agent is published and the trigger is on, then check the run in the activity map.",
+      "If the Recurrence trigger isn't offered, a data policy in the environment may block it.",
+      "If the summary misses requests, raise Top Count or narrow Filter Query so the open items fit.",
+      "If runs stop with a usage message, check the environment's Copilot Credit capacity."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-connector-tool-ai-and-fixed-inputs",
+      "copilot-studio-proactive-teams-message-from-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-autonomous-agents-event-triggers",
+        "label": "Autonomous agents and event triggers"
+      },
+      {
+        "href": "/guides/copilot-studio-licensing-copilot-credits",
+        "label": "Copilot Studio licensing and Copilot Credits"
+      }
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "seoTitle": "Copilot Studio autonomous agent: daily summary to Teams",
+    "seoDescription": "Build an autonomous Copilot Studio agent with a Recurrence trigger that reads a SharePoint list every weekday and posts a summary to a Teams channel.",
+    "primaryKeyword": "Copilot Studio autonomous agent daily summary",
+    "secondaryKeywords": [
+      "Copilot Studio Recurrence trigger",
+      "Copilot Studio event trigger",
+      "autonomous agent post to Teams",
+      "Copilot Studio scheduled agent",
+      "Copilot Studio trigger payload"
+    ],
+    "faqs": [
+      {
+        "question": "Can a Copilot Studio agent run on a schedule?",
+        "answer": "Yes. Add a Recurrence trigger from the Triggers section on the agent's Overview page. Generative orchestration must be on, and the agent must be published."
+      },
+      {
+        "question": "Whose account does a trigger use?",
+        "answer": "The agent author's. Event triggers can only be authenticated with the maker's credentials, and Copilot Studio warns about this before you publish."
+      },
+      {
+        "question": "Do scheduled runs cost Copilot Credits?",
+        "answer": "Yes. Each trigger payload is processed like a user message, so every run uses credits."
+      }
+    ]
+  },
+  {
+    "id": "pat-1674",
+    "slug": "copilot-studio-child-agent-inputs-outputs",
+    "title": "Pass context to a Copilot Studio child agent with inputs and outputs",
+    "shortDescription": "Give a child agent explicit inputs, such as an order number and customer tier, and explicit outputs it returns, so the main agent gets values it can branch on instead of a paragraph of text.",
+    "fullDescription": "By default a child agent receives a task in plain language from the main agent and returns a summary in plain language. That's fine for answers, but not when the main agent needs a yes or no to act on. This pattern adds required inputs to a returns child agent, has it return an Eligible flag and a reason, and stops it messaging the user directly so the main agent stays in charge of the conversation.",
+    "category": "Copilot Studio",
+    "subCategory": "Multi-agent",
+    "platform": [
+      "Power Platform"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Child agent",
+      "Multi-agent",
+      "Inputs",
+      "Outputs"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "1 hour",
+    "problemStatement": "A support agent hands returns questions to a child agent. The child sometimes asks the user for an order number the main agent already had, and its answer comes back as a paragraph the main agent can't reliably act on.",
+    "whenToUse": [
+      "A child agent needs specific values the main agent already has",
+      "The main agent must act on the child's result, such as starting a return only when it's allowed",
+      "Several child agents should return results in the same shape"
+    ],
+    "whenNotToUse": [
+      "The child only answers questions from its own knowledge. The default plain-language handover is enough",
+      "One small topic would do the job. Each child agent adds an orchestration step and some latency"
+    ],
+    "formulaOrCode": "Main agent > Agents > Add > New child agent\n  Name:                       Returns specialist\n  When will this be used?:    The agent chooses - Based on description\n  Description:                Decides whether an order can be returned and why.\n  Instructions:\n    Check the order with the Get order tool. A return is allowed within 30 days\n    of delivery, or 60 days for Gold customers, and never for clearance items.\n    Set Eligible and Reason. Don't send messages to the user and don't ask\n    questions; return your outputs to the main agent.\n\nInputs (select the child agent > Add Input)\n  OrderNumber    Data type: String   Make this input required: On\n                 Description: The customer's order number, such as SO-104233\n  CustomerTier   Data type: String   Make this input required: On\n                 Description: Standard or Gold, from the customer's profile\n\nOutputs (Outputs > Advanced > Add output)\n  Eligible       Data type: Boolean  Description: True when the return is allowed\n  Reason         Data type: String   Description: One sentence the main agent can show the user\n\nMain agent instructions\n  For return requests, use Returns specialist. If Eligible is true, tell the user\n  the Reason and offer to start the return with the Start return tool.\n  If Eligible is false, tell the user the Reason and offer to escalate.",
+    "stepByStepInstructions": [
+      "On the main agent's Agents page, select Add, then New child agent, and give it a name and a description of what it decides.",
+      "Write the child's instructions with the business rule, and tell it to return outputs rather than message the user.",
+      "Select the child agent, choose Add Input, and add each value the main agent should pass, with a description and data type, marked as required.",
+      "In the Outputs section, expand Advanced and add the outputs the main agent needs, starting with a Boolean it can branch on.",
+      "Update the main agent's instructions to say when to use the child and what to do with each output.",
+      "Test in the test pane with an order number in the first message, and check in the activity map that the child received both inputs and returned both outputs."
+    ],
+    "commonMistakes": [
+      "Vague input descriptions, so the main agent passes the wrong value or the child asks the user again.",
+      "Relying on After running set to Don't respond to keep the child quiet. It doesn't stop later steps messaging the user, so say it in the instructions too.",
+      "Returning everything as text, so the main agent has to read a paragraph to decide what to do.",
+      "Letting the child ask clarifying questions when a topic calls it in a loop with no user present."
+    ],
+    "troubleshooting": [
+      "If the child asks for the order number, the main agent didn't have it or the input description didn't match. Improve the description.",
+      "If the user sees two answers, the child is still messaging the user. Strengthen its instruction not to.",
+      "If the main agent ignores Eligible, name the output in the main agent's instructions.",
+      "If the child is never used, make its description say clearly which requests it handles."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-escalate-raise-ticket-agent-flow",
+      "copilot-studio-connector-tool-ai-and-fixed-inputs"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-child-and-connected-agents",
+        "label": "Child and connected agents"
+      },
+      {
+        "href": "/guides/copilot-studio-generative-orchestration",
+        "label": "Generative orchestration"
+      }
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "seoTitle": "Copilot Studio child agent inputs and outputs",
+    "seoDescription": "Pass context from a main agent to a Copilot Studio child agent with required inputs, and return a Boolean and a reason as outputs the main agent can act on.",
+    "primaryKeyword": "Copilot Studio child agent inputs",
+    "secondaryKeywords": [
+      "Copilot Studio child agent outputs",
+      "pass variables to child agent",
+      "Copilot Studio multi-agent",
+      "Copilot Studio subagent context",
+      "Copilot Studio Add Input"
+    ],
+    "faqs": [
+      {
+        "question": "How do I pass a variable to a Copilot Studio child agent?",
+        "answer": "Select the child agent, choose Add Input, and give the input a name, description and data type. Mark it required if the child can't work without it."
+      },
+      {
+        "question": "Can a child agent return values to the main agent?",
+        "answer": "Yes. In the child agent's Outputs section, expand Advanced and select Add output. Without outputs, the child returns a summary in plain language."
+      }
+    ]
+  },
+  {
+    "id": "pat-1675",
+    "slug": "copilot-studio-greet-signed-in-user-by-first-name",
+    "title": "Greet the signed-in user by first name in Copilot Studio",
+    "shortDescription": "Use System.User.FirstName in a Message node, with Coalesce as a fallback, so the agent says \"Hi Priya\" to signed-in users and \"Hi there\" when the name is blank.",
+    "fullDescription": "When an agent uses Authenticate with Microsoft, Copilot Studio fills System.User variables such as FirstName, DisplayName and Email. This pattern uses the first name in the Greeting topic with a Power Fx fallback, because these values can be blank for some accounts, and in test chats with a guest or an account without a name set.",
+    "category": "Copilot Studio",
+    "subCategory": "Conversation design",
+    "platform": [
+      "Teams",
+      "Microsoft 365"
+    ],
+    "difficulty": "Beginner",
+    "tags": [
+      "Copilot Studio",
+      "System variables",
+      "Power Fx",
+      "Greeting",
+      "Authentication"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "15 minutes",
+    "problemStatement": "An internal agent greets everyone with the same line, and makers who try to add the user's name end up with \"Hi ,\" when the name is missing.",
+    "whenToUse": [
+      "Internal agents in Teams or Microsoft 365 with Authenticate with Microsoft",
+      "Any message that should use the user's name, email or ID"
+    ],
+    "whenNotToUse": [
+      "Agents with No authentication, where the User variables aren't available",
+      "Public website agents, where users aren't signed in"
+    ],
+    "formulaOrCode": "Topics > System > Greeting\n\nMessage node > Insert variable > Formula:\n  \"Hi \" & Coalesce(System.User.FirstName, \"there\") & \", what can I help you with today?\"\n\n// Other values from Authenticate with Microsoft:\n//   System.User.DisplayName    System.User.Email       System.User.PrincipalName\n//   System.User.LastName       System.User.Id          System.User.IsLoggedIn\n\n// Reuse it in another topic, for example before a tool call:\nSet variable value: Global.FirstName = Coalesce(System.User.FirstName, \"there\")",
+    "stepByStepInstructions": [
+      "Go to Settings > Security > Authentication and check the agent uses Authenticate with Microsoft.",
+      "Open Topics, select System, and open the Greeting topic.",
+      "In the Message node, choose Insert variable, then Formula, and paste the formula using Coalesce with a fallback word.",
+      "Save, then test in the test pane and in Teams, because the test pane may use a different account.",
+      "Test with an account that has no first name set to check the fallback reads naturally."
+    ],
+    "commonMistakes": [
+      "Typing User.FirstName without the System. prefix in a formula.",
+      "No fallback, so a blank name produces \"Hi ,\".",
+      "Using the user's name in every message, which reads as automated.",
+      "Expecting User variables with No authentication. They aren't available there."
+    ],
+    "troubleshooting": [
+      "If the name is always blank, check the authentication setting and publish again.",
+      "If only some users have no name, their accounts have no first name in Microsoft Entra ID. The fallback covers them.",
+      "If the formula shows as text, it was typed into the message rather than added with Insert variable > Formula."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-connector-tool-ai-and-fixed-inputs",
+      "copilot-studio-validate-input-ismatch-question-node"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-variables-global-topic-scope",
+        "label": "Copilot Studio variables and scope"
+      },
+      {
+        "href": "/guides/copilot-studio-power-fx-formulas",
+        "label": "Power Fx in Copilot Studio"
+      }
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "seoTitle": "Greet a user by name in Copilot Studio with System.User.FirstName",
+    "seoDescription": "Show the signed-in user's first name in a Copilot Studio message with System.User.FirstName and a Coalesce fallback, and see which User variables need sign-in.",
+    "primaryKeyword": "Copilot Studio user name variable",
+    "secondaryKeywords": [
+      "System.User.FirstName",
+      "System.User.DisplayName",
+      "Copilot Studio greet user by name",
+      "Copilot Studio system variables",
+      "Copilot Studio Coalesce"
+    ],
+    "faqs": [
+      {
+        "question": "How do I get the user's name in Copilot Studio?",
+        "answer": "Use System.User.FirstName or System.User.DisplayName in a formula. They're filled when the agent uses Authenticate with Microsoft or manual authentication."
+      },
+      {
+        "question": "Why is System.User.DisplayName blank?",
+        "answer": "The agent may have no authentication, or the account has no name set. Microsoft notes these values might be empty, so add a fallback with Coalesce."
+      }
+    ]
+  },
+  {
+    "id": "pat-1676",
+    "slug": "copilot-studio-proactive-teams-message-from-flow",
+    "title": "Send a proactive Teams message from a Copilot Studio agent with a flow",
+    "shortDescription": "When a request is completed in SharePoint, a cloud flow posts a message to the requester as the agent in their Teams chat with it, with an email fallback for users who haven't installed the agent.",
+    "fullDescription": "An agent normally only speaks when spoken to. With the Teams connector's Post message in a chat or channel action, a flow can post as the agent into a user's personal chat with it. This pattern tells requesters their request is done, and uses the action's status codes to send an email instead when the user hasn't installed the agent.",
+    "category": "Copilot Studio",
+    "subCategory": "Notifications",
+    "platform": [
+      "Power Automate",
+      "Teams",
+      "SharePoint"
+    ],
+    "difficulty": "Intermediate",
+    "tags": [
+      "Copilot Studio",
+      "Proactive message",
+      "Teams",
+      "Power Automate",
+      "Notifications"
+    ],
+    "isPremium": false,
+    "estimatedTimeSaved": "45 minutes",
+    "problemStatement": "Users raise requests through an agent in Teams, but they're told the request is complete by a generic email from a flow bot, and then come back to the agent to ask about it.",
+    "whenToUse": [
+      "Agents published to Teams that users have installed",
+      "Updates that belong in the same chat where the request was raised",
+      "Notifications to one person at a time"
+    ],
+    "whenNotToUse": [
+      "Users who haven't installed the agent, unless you add the fallback",
+      "Agents on the Microsoft Copilot harness, which doesn't support proactive messages",
+      "Messages you need in transcripts or analytics, because proactive messages aren't recorded there"
+    ],
+    "formulaOrCode": "Trigger: When an item is created or modified (SharePoint)\n  Site address: https://contoso.sharepoint.com/sites/servicedesk\n  List name:    Service requests\n  Trigger condition:\n    @equals(triggerOutputs()?['body/Status/Value'], 'Completed')\n\nPost message in a chat or channel (Microsoft Teams)\n  Post as:    Microsoft Copilot Studio agent\n  Post in:    Chat with agent\n  Agent:      Service desk agent\n  Recipient:  triggerOutputs()?['body/RequestedBy/Email']\n  Message:    Your request \"@{triggerOutputs()?['body/Title']}\" is complete.\n              Reply here if anything still isn't right.\n  Advanced options\n    Label as notification:              Yes\n    If the agent is not installed:      Succeed with status code\n\nCondition: outputs('Post_message_in_a_chat_or_channel')?['statusCode'] is equal to 100\n  Yes:  Send an email (V2) to the requester with the same message\n// Status codes: 200 delivered, 100 agent not installed,\n//               300 user is in an active chat (only with \"Don't send and succeed\")",
+    "stepByStepInstructions": [
+      "Publish the agent and make it available in Teams, and share it with the users who should receive messages.",
+      "Create the cloud flow in the same environment as the agent, with the SharePoint trigger and the trigger condition on Status.",
+      "Add Post message in a chat or channel, set Post as to Microsoft Copilot Studio agent and Post in to Chat with agent, then pick the agent and the recipient.",
+      "Open Show advanced options and set If the agent is not installed to Succeed with status code, so the flow can handle it.",
+      "Add a condition on the status code and send an email when it's 100.",
+      "Test with one user who has the agent installed and one who doesn't, and check each gets the right message."
+    ],
+    "commonMistakes": [
+      "Creating the flow in a different environment from the agent, which isn't supported.",
+      "Leaving If the agent is not installed on Fail, so every user without the agent fails the run.",
+      "Messaging large groups in a loop without concurrency control, which hits Teams throttling.",
+      "Expecting the message in the agent's analytics or transcripts."
+    ],
+    "troubleshooting": [
+      "If users stop getting messages after the agent was reconnected to Teams, they need to install it again.",
+      "If delivery fails for one user, they may have blocked the agent or not have permission to chat with it. Share the agent with them.",
+      "If the action can't find the agent, check it's published to Teams in the same environment.",
+      "If the trigger fires on every edit, check the trigger condition and the Status column's internal name."
+    ],
+    "relatedPatterns": [
+      "copilot-studio-autonomous-agent-daily-summary-recurrence",
+      "copilot-studio-escalate-raise-ticket-agent-flow"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/guides/copilot-studio-publish-agent-channels-sign-in",
+        "label": "Publish an agent and set up sign-in"
+      },
+      {
+        "href": "/guides/power-automate-trigger-conditions-guide",
+        "label": "Trigger conditions"
+      }
+    ],
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "seoTitle": "Send a proactive Teams message from a Copilot Studio agent",
+    "seoDescription": "Use Post message in a chat or channel to message users as your Copilot Studio agent in Teams from a flow, with status codes and an email fallback.",
+    "primaryKeyword": "Copilot Studio proactive message Teams",
+    "secondaryKeywords": [
+      "Post message as Copilot Studio agent",
+      "Chat with agent Power Automate",
+      "Copilot Studio agent notification",
+      "Copilot Studio proactive message flow",
+      "Teams agent message from flow"
+    ],
+    "faqs": [
+      {
+        "question": "Can a Copilot Studio agent message a user first?",
+        "answer": "Yes, in Teams. A Power Automate flow uses Post message in a chat or channel with Post as set to Microsoft Copilot Studio agent and Post in set to Chat with agent."
+      },
+      {
+        "question": "What does status code 100 mean when posting as an agent?",
+        "answer": "The recipient hasn't installed the agent in Teams. You only get it when If the agent is not installed is set to Succeed with status code."
+      }
+    ]
   }
 ]
