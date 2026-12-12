@@ -184,7 +184,7 @@ GenAIToolPlannerRateLimitReached`, "Usage limit error codes"),
     }
   ],
   relatedTools: [],
-  relatedPatterns: [],
+  relatedPatterns: ["copilot-studio-answer-only-from-your-documents", "copilot-studio-validate-input-ismatch-question-node"],
   relatedLinks: [
     { href: "/guides/copilot-studio-knowledge-sources", label: "Copilot Studio knowledge sources" },
     { href: "/guides/copilot-studio-generative-orchestration", label: "Copilot Studio generative orchestration" },
