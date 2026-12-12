@@ -314,7 +314,8 @@ const copilotStudio: LearningPathDef = {
       links: [
         { href: "/guides/copilot-studio-autonomous-agents-event-triggers", label: "Autonomous agents", kind: "Guide", note: "Run from an event" },
         { href: "/guides/copilot-studio-agent-alm-solutions", label: "Agent ALM with solutions", kind: "Guide", note: "Dev, test and production" },
-        { href: "/start/admin", label: "Admin and ALM learning path", kind: "Path", note: "Environments and governance" }
+        { href: "/start/admin", label: "Admin and ALM learning path", kind: "Path", note: "Environments and governance" },
+        { href: "/guides/copilot-studio-guides-by-task", label: "Every Copilot Studio guide by task", kind: "Guide", note: "Guides, error fixes and patterns" }
       ],
       checkpoint: "Your agent is in a solution and has been deployed to a test environment."
     }
