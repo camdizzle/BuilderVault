@@ -77,6 +77,7 @@ import { agentNotAnsweringGuide } from "./agent-not-answering-guide";
 import { agentSpeedTelemetryGuides } from "./agent-speed-telemetry-guides";
 import { agentTestSetsGuide } from "./agent-test-sets-guide";
 import { copilotStudioHubGuide } from "./copilot-studio-hub-guide";
+import { powerPagesHubGuide } from "./power-pages-hub-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -267,7 +268,8 @@ export const guides: Guide[] = [
   agentNotAnsweringGuide,
   ...agentSpeedTelemetryGuides,
   agentTestSetsGuide,
-  copilotStudioHubGuide
+  copilotStudioHubGuide,
+  powerPagesHubGuide
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
