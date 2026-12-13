@@ -409,7 +409,8 @@ const powerPages: LearningPathDef = {
       learn: ["The go-live checklist", "Downloading and uploading a site with the PAC CLI"],
       links: [
         { href: "/patterns/power-pages-go-live-checklist-site-visibility", label: "Go-live checklist", kind: "Pattern", note: "Visibility, domain and security" },
-        { href: "/patterns/power-pages-pac-cli-download-upload-source-control", label: "Source control with the PAC CLI", kind: "Pattern", note: "Download and upload a site" }
+        { href: "/patterns/power-pages-pac-cli-download-upload-source-control", label: "Source control with the PAC CLI", kind: "Pattern", note: "Download and upload a site" },
+        { href: "/guides/power-pages-guides-by-task", label: "Every Power Pages guide by task", kind: "Guide", note: "Guides, error fixes and patterns" }
       ],
       checkpoint: "The security scan is clean, the site is public on its domain, and its configuration is in source control."
     }

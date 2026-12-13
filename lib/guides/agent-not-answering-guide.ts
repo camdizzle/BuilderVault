@@ -9,7 +9,7 @@ import { code, learnDoc, note, ol, p, section, table, ul, type Guide } from "./t
 // orchestration and test/debug guides, which this one links to rather than repeats.
 
 const published = "2026-12-10";
-const updated = "2026-12-11";
+const updated = "2026-12-13";
 const mcs = (page: string, label: string) => learnDoc(`microsoft-copilot-studio/${page}`, label);
 const support = (page: string, label: string) => learnDoc(`troubleshoot/power-platform/copilot-studio/${page}`, label);
 
@@ -126,7 +126,10 @@ export const agentNotAnsweringGuide: Guide = {
         ["\"This agent is currently unavailable. It has reached its usage limit.\"", "The environment is out of Copilot Credits capacity", "See [agent unavailable](/errors/enforcementmessage-agent-currently-unavailable-usage-limit-copilot-studio)"],
         ["GenerativeAINotAvailable", "Generative AI needs data to move across regions and that's off", "See [GenerativeAINotAvailable](/errors/generativeainotavailable-features-with-generative-ai-not-available-copilot-studio)"],
         ["FlowActionBadRequest", "An agent flow's inputs or outputs no longer match the agent, often only in Teams", "See [FlowActionBadRequest](/errors/flowactionbadrequest-copilot-studio-agent-flow-teams)"],
-        ["AuthenticationNotConfigured", "A knowledge source or tool needs sign-in the agent doesn't have", "See [AuthenticationNotConfigured](/errors/authenticationnotconfigured-bot-requires-sign-in-copilot-studio)"]
+        ["AuthenticationNotConfigured", "A knowledge source or tool needs sign-in the agent doesn't have", "See [AuthenticationNotConfigured](/errors/authenticationnotconfigured-bot-requires-sign-in-copilot-studio)"],
+        ["SharePointSearchFailed, SharePoint429 and the other SharePoint codes", "The SharePoint search failed or was throttled, rather than finding nothing", "See [SharePointSearchFailed](/errors/sharepointsearchfailed-copilot-studio-knowledge) and [SharePoint429](/errors/sharepoint429-dataversefiles429-copilot-studio-knowledge-throttled)"],
+        ["DataverseSearchFailed and the Dataverse401, 429, 500 and 503 codes", "Dataverse knowledge search failed", "See [DataverseSearchFailed](/errors/dataversesearchfailed-copilot-studio-dataverse-knowledge)"],
+        ["ContextTokenLimitExceeded", "Instructions, history, tools and results didn't fit in the model", "See [ContextTokenLimitExceeded](/errors/contexttokenlimitexceeded-copilot-studio-maximum-context-length)"]
       ),
       p("The two other usage limit codes are long, so here they are in full. Both mean the same as OpenAIRateLimitReached, one for knowledge search and one for generative orchestration:"),
       code(`GenAISearchandSummarizeRateLimitReached

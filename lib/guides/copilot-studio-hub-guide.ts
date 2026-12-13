@@ -4,6 +4,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // Every link is checked by the QA link crawl. When a new Copilot Studio guide, error page or pattern ships, add it here.
 
 const published = "2026-12-12";
+const updated = "2026-12-13";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -25,7 +26,7 @@ export const copilotStudioHubGuide: Guide = {
     "Copilot Studio patterns"
   ],
   published,
-  updated: published,
+  updated,
   quickAnswer: "New to Copilot Studio? Follow the seven-step learning path first. Otherwise, find the task you're on below: building, knowledge, topics, tools, multi-agent and autonomous agents, publishing, testing and monitoring, governance, or fixing a problem. Each section links the guide to read, the error pages for what goes wrong, and worked patterns you can copy.",
   sections: [
     section(
@@ -51,7 +52,23 @@ export const copilotStudioHubGuide: Guide = {
         [g("copilot-studio-agent-not-answering", "Why isn't my agent answering?"), "It says \"I'm not sure\" or ignores your documents"]
       ),
       p("Patterns: " + pt("copilot-studio-answer-only-from-your-documents", "Answer only from your own documents") + "."),
-      p("Errors: " + e("toomanypublicsitesearchsources-exceeded-limit-of-bing-sources-copilot-studio", "too many public website sources") + ", " + e("contentfiltered-responsible-ai-copilot-studio", "ContentFiltered") + ", " + e("generativeainotavailable-features-with-generative-ai-not-available-copilot-studio", "generative AI not available") + ".")
+      p("Errors: " + e("toomanypublicsitesearchsources-exceeded-limit-of-bing-sources-copilot-studio", "too many public website sources") + ", " + e("contentfiltered-responsible-ai-copilot-studio", "ContentFiltered") + ", " + e("generativeainotavailable-features-with-generative-ai-not-available-copilot-studio", "generative AI not available") + "."),
+      table(
+        ["Knowledge search error", "What failed"],
+        [e("sharepointsearchfailed-copilot-studio-knowledge", "SharePointSearchFailed, SharePoint500, SharePoint503"), "The SharePoint search failed on the service side"],
+        [e("sharepoint429-dataversefiles429-copilot-studio-knowledge-throttled", "SharePoint is limiting requests right now"), "Knowledge searches were throttled"],
+        [e("bingsearchfailed-foundryiqsearchfailed-copilot-studio", "BingSearchFailed, FoundryIQSearchFailed"), "A website or Foundry IQ search failed"],
+        [e("dataversesearchfailed-copilot-studio-dataverse-knowledge", "DataverseSearchFailed"), "Dataverse knowledge search failed, often the connection"],
+        [e("dataversestructured401-copilot-studio-dataverse-knowledge", "Search ran into an authentication issue"), "Dataverse refused the search (Dataverse401)"],
+        [e("dataversestructured429-500-503-copilot-studio", "Dataverse is limiting requests right now"), "Dataverse throttled or failed (429, 500, 503)"]
+      ),
+      table(
+        ["Enterprise knowledge error", "When you see it"],
+        [e("copilot-studio-knowledge-configured-connection-no-longer-present", "The configured connection is no longer present"), "The connection was deleted, expired or lacks access"],
+        [e("copilot-studio-knowledge-no-tables-found", "We couldn't find any tables"), "Adding Salesforce, ServiceNow, Zendesk or SQL tables"],
+        [e("copilot-studio-servicenow-knowledge-hibernation-mode", "ServiceNow instance in hibernation mode"), "The ServiceNow instance is asleep"],
+        [e("copilot-studio-knowledge-unable-to-connect-firewall-bad-gateway", "Unable to establish connection to the knowledge source"), "Firewall, gateway or network settings block it"]
+      )
     ),
     section(
       "topics",
@@ -138,7 +155,8 @@ export const copilotStudioHubGuide: Guide = {
         [g("copilot-studio-analytics-measure-agent", "Analytics"), "Measuring whether the agent helps"],
         [g("copilot-studio-application-insights-monitoring", "Application Insights"), "Logging and alerting on agent errors"],
         [g("why-is-my-copilot-studio-agent-slow", "Why is my agent slow?"), "Answers take too long"]
-      )
+      ),
+      p("Size and limit errors: " + e("contexttokenlimitexceeded-copilot-studio-maximum-context-length", "ContextTokenLimitExceeded") + ", " + e("toomuchdatatohandle-copilot-studio", "TooMuchDataToHandle") + ", " + e("openaimaxtokenlengthexceeded-copilot-studio-response-too-large", "response too large to handle") + ", " + e("conversationstatetoolarge-copilot-studio", "ConversationStateTooLarge") + ".")
     ),
     section(
       "govern",
