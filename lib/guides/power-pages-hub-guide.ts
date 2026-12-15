@@ -5,6 +5,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // error page or pattern ships, add it here.
 
 const published = "2026-12-13";
+const updated = "2026-12-15";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -26,7 +27,7 @@ export const powerPagesHubGuide: Guide = {
     "Power Pages patterns"
   ],
   published,
-  updated: published,
+  updated,
   quickAnswer: "New to Power Pages? Follow the six-step learning path first. Otherwise, find the task you're on below: design, lists and forms, sign-in and security, Liquid and the Web API, agents, or going live. Each section links the guide to read, the error pages for what goes wrong, and worked patterns you can copy. Read the security section before you put real data behind a public site.",
   sections: [
     section(
@@ -48,6 +49,7 @@ export const powerPagesHubGuide: Guide = {
         [g("power-pages-styling-themes-custom-css", "Style a Power Pages site"), "Themes, fonts, colours and custom CSS"],
         [g("power-pages-liquid-basics", "Liquid basics"), "Showing data, user details or logic on a page"]
       ),
+      p("Errors: " + e("power-pages-list-filter-labels-missing-design-studio", "List filter labels are missing") + ", " + e("portal-management-app-error-in-one-of-the-scripts-for-this-record", "Portal Management app script error") + "."),
       p("Patterns: " + pt("power-pages-web-templates-reusable-layouts", "Reusable layouts with web templates") + ", " + pt("power-pages-content-snippets-site-settings", "Editable text with content snippets and site settings") + ", " + pt("power-pages-show-content-by-web-role", "Show content by sign-in state and web role") + ", " + pt("power-pages-liquid-user-object-personalise", "Personalise content with the Liquid user object") + ".")
     ),
     section(
@@ -73,7 +75,7 @@ export const powerPagesHubGuide: Guide = {
         [g("power-pages-security-scan-site-checker", "Security scan and Site Checker"), "Checking the site before go-live"]
       ),
       p("Patterns: " + pt("power-pages-table-permissions-web-roles", "Table permissions and web roles") + ", " + pt("power-pages-authentication-entra-external-id", "Set up sign-in") + ", " + pt("power-pages-invitations-web-roles-onboarding", "Onboard external users with invitations") + "."),
-      p("Errors: " + e("table-permissions-should-be-enabled-for-this-record-power-pages", "Table permissions should be enabled") + ", " + e("you-dont-have-permission-to-create-entity-power-pages", "You don't have permission to create entity") + "."),
+      p("Errors: " + e("table-permissions-should-be-enabled-for-this-record-power-pages", "Table permissions should be enabled") + ", " + e("you-dont-have-permission-to-create-entity-power-pages", "You don't have permission to create entity") + ", " + e("power-pages-cant-assign-web-role-to-contact-mspp-webrole", "Can't assign a web role to a contact") + "."),
       note("A user who sees nothing in a list usually has no table permission for that table through their web role, not a broken list. Check table permissions before you change the list.")
     ),
     section(
