@@ -213,7 +213,7 @@ const generativeActions: Guide = {
   ],
   relatedTools: [],
   relatedPatterns: [],
-  relatedLinks: [promptsLink, { href: "/guides/power-automate-create-flow-with-copilot", label: "Create a flow with Copilot" }, aiCreditsLink],
+  relatedLinks: [promptsLink, { href: "/guides/power-automate-create-flow-with-copilot", label: "Building flows after Copilot in the designer" }, aiCreditsLink],
   sources: [genActionsDoc, genActionsCreateDoc, genActionsFaqDoc]
 };
 

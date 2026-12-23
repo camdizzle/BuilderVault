@@ -372,7 +372,7 @@ With(
     section(
       "prebuilt",
       "The prebuilt feedback model",
-      p("For customer feedback there's a prebuilt category classification model, still in preview. It sorts text into categories such as Issues, Compliment and Customer Service without training. Try it under **AI hub** > **AI models** with your own samples to see whether its categories fit before you train your own.")
+      p("For customer feedback there's also a prebuilt category classification model. It sorts text into categories such as Issues, Compliment and Customer Service without training. Try it under **AI hub** > **AI models** with your own samples to see whether its categories fit before you train your own.")
     )
   ],
   faqs: [

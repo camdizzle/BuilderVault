@@ -81,6 +81,8 @@ import { powerPagesHubGuide } from "./power-pages-hub-guide";
 import { newPowerAppsGuides } from "./new-power-apps-guides";
 import { copilotInPowerAppsGuides } from "./copilot-in-power-apps-guides";
 import { aiMiningTestingGuides } from "./ai-mining-testing-guides";
+import { productHubGuides } from "./product-hub-guides";
+import { wrapGuides } from "./wrap-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -275,7 +277,9 @@ export const guides: Guide[] = [
   powerPagesHubGuide,
   ...newPowerAppsGuides,
   ...copilotInPowerAppsGuides,
-  ...aiMiningTestingGuides
+  ...aiMiningTestingGuides,
+  ...productHubGuides,
+  ...wrapGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
