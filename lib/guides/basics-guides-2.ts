@@ -10,7 +10,7 @@ export const firstFlowGuide: Guide = {
   eyebrow: "Power Automate basics",
   keywords: ["create first flow Power Automate", "Power Automate for beginners", "Power Automate tutorial", "automated vs instant vs scheduled flow", "Manually trigger a flow", "what is a cloud flow"],
   published,
-  updated: published,
+  updated: "2026-12-23",
   quickAnswer: "A cloud flow is a trigger followed by actions. The trigger decides when the flow runs: an event such as a new SharePoint item for an automated flow, a button for an instant flow, or a time for a scheduled flow. To build one, sign in to make.powerautomate.com, select Create, choose Instant cloud flow, pick the Manually trigger a flow trigger, add the Send an email (V2) action, and save. Select Test, then Manually, then Run flow, and open the run from the flow's run history to see what each step did.",
   sections: [
     section(
@@ -27,7 +27,7 @@ export const firstFlowGuide: Guide = {
     section(
       "flow-types",
       "Automated, instant or scheduled",
-      p("When you create a flow without Copilot, Power Automate asks which of three types you want. The type only decides how the flow starts. The actions available after the trigger are the same."),
+      p("When you create a flow, Power Automate asks which of three types you want. The type only decides how the flow starts. The actions available after the trigger are the same."),
       table(
         ["Type", "Starts when", "Examples"],
         ["**Automated cloud flow**", "An event happens in a connected service", "A new item in a SharePoint list, an email from a particular person, a form response"],
@@ -52,7 +52,7 @@ export const firstFlowGuide: Guide = {
         "Select **Save**. A message under the title bar confirms the flow is saved."
       ),
       p("The first time you add an action for a service, such as Outlook, Power Automate creates a **connection** that signs in to that service as you. That's why the flow can send mail without asking for a password."),
-      note("Microsoft's documentation describes two designers, a new one, which is the default, and the classic designer. The steps are the same in both, but buttons have slightly different names. Copilot, if your organization has it turned on, can build a flow from a sentence, but you'll still need to read and fix the trigger and actions it chooses.")
+      note("Microsoft's documentation describes two designers, a new one, which is the default, and the classic designer. The steps are the same in both, but buttons have slightly different names. Copilot in the designer, which built flows from a sentence, was retired on 30 November 2026, so build the flow yourself or start from a template.")
     ),
     section(
       "test",

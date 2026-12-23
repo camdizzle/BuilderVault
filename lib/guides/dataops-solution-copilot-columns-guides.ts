@@ -241,115 +241,98 @@ export const solutionFlowsGuide: Guide = {
 
 export const copilotFlowGuide: Guide = {
   slug: "power-automate-create-flow-with-copilot",
-  title: "Create and edit a cloud flow with Copilot in Power Automate",
-  shortTitle: "Create a flow with Copilot",
-  description: "Describe a flow in plain language and let Copilot build the trigger and actions, then use the Copilot pane to change it, explain it, and write expressions. Prompts that work, what Copilot can't do, and what you need to use it.",
+  title: "Copilot in the Power Automate designer has retired: how to build flows now",
+  shortTitle: "Flows after Copilot in the designer",
+  description: "Microsoft retired Copilot in the cloud flow designer and Describe it to design it on 30 November 2026. What went away, what still works, what happens to flows Copilot built, and the ways to build, edit, write expressions and troubleshoot flows now.",
   eyebrow: "Power Automate how-to",
   keywords: [
-    "Power Automate Copilot",
-    "create flow with Copilot",
-    "describe it to design it Power Automate",
-    "Copilot expression assistant",
-    "Power Automate Copilot prompts",
-    "Copilot not available Power Automate"
+    "Power Automate Copilot retired",
+    "Copilot in Power Automate designer retirement",
+    "describe it to design it retired",
+    "create flow with Copilot Power Automate",
+    "Power Automate Copilot not showing",
+    "Power Automate plugin GitHub Copilot"
   ],
   published,
-  updated: published,
-  quickAnswer: "On the Power Automate Home page, select Create with Copilot and describe the flow as \"When X happens, do Y\", naming the connectors. Review the suggested trigger and actions, select Keep it and continue, fix any connection marked in red, and select Create flow. In the designer, the Copilot pane can add or change actions and explain the flow, and the fx editor can write expressions. You need a work or school account, and Copilot must be available in your environment's region.",
+  updated: "2026-12-23",
+  quickAnswer: "On 30 November 2026 Microsoft retired Copilot in the designer (the Copilot pane in cloud flows and agent flows) and Describe it to design it (creating a flow from a sentence) for all customers. Flows you already built with Copilot keep running and aren't changed. To build now, start from a template or create the flow yourself, write expressions in the expression editor, and troubleshoot with the flow checker and run history. If you want AI help, Microsoft points to the Power Automate plugin in an AI assistant your organization approves, such as GitHub Copilot.",
   sections: [
     section(
-      "create",
-      "Create a flow from a description",
-      ol(
-        "Sign in to Power Automate. On **Home**, select **Create with Copilot**.",
-        "Describe the flow and select the send arrow.",
-        "Copilot suggests a trigger and actions. Add more detail to regenerate it, or select **Keep it and continue**.",
-        "Check the connections. Fix any marked with a red exclamation mark.",
-        "Select **Create flow**. The designer opens with the Copilot pane on the right.",
-        "Finish any settings Copilot asks about, save, and test the flow."
-      )
-    ),
-    section(
-      "prompts",
-      "Write prompts that work",
+      "what-changed",
+      "What retired, and what didn't",
       table(
-        ["Instead of", "Try"],
-        ["I want to process emails", "When an email arrives from orders@contoso.com, post the subject in the Orders channel in Teams"],
-        ["Notify me about SharePoint", "When an item is created in the Requests list in SharePoint, send me a mobile notification with the item title"],
-        ["Add error handling", "Wrap the SharePoint actions in a Scope, and add a Scope that runs on failure and posts to Teams"]
+        ["Feature", "Status from 30 November 2026"],
+        ["Copilot pane in the cloud flow and agent flow designer (build or edit by chatting, ask about a flow, help with expressions, troubleshoot errors)", "Retired"],
+        ["Describe it to design it (describe a flow and get a trigger and actions)", "Retired"],
+        ["Flows created or edited with Copilot", "Not deleted, moved or changed. They run as before."],
+        ["The designer, templates, the expression editor, the flow checker and run history", "Still available"]
       ),
-      ul(
-        "Use the **When X happens, do Y** shape.",
-        "Name the connectors: Outlook, Teams, SharePoint, Forms.",
-        "Ask for one change at a time. Several steps in one message give mixed results."
-      )
+      note("If you still see a Copilot option in your tenant, don't build a process around it. Microsoft's deprecation notice says these features are retired for all customers.")
     ),
     section(
-      "edit",
-      "Change and understand a flow with the Copilot pane",
-      p("Open any flow in the new designer. The Copilot pane isn't in the classic designer. Try:"),
-      ul(
-        "\"Explain what this flow does step by step.\" Useful for a flow you inherited.",
-        "\"Add a condition after Get items that checks if Status equals 'Approved'.\"",
-        "\"Change the trigger to run every Monday at 9:00 AM Pacific Time.\"",
-        "\"Instead of email, post the message in the General channel in Teams.\""
-      )
+      "build",
+      "Build a new flow without Copilot",
+      ol(
+        "In Power Automate, select **Create**, or browse **Templates** for a flow close to what you need.",
+        "Choose the flow type: automated, instant or scheduled. The type only decides how the flow starts.",
+        "Pick the trigger, then add actions one at a time with **+**. Name the connectors you'll use before you start, so you know which connections you need.",
+        "Rename each action to say what it does, such as \"Get open requests\". It makes the flow easier to read and troubleshoot.",
+        "Save, then use **Test** to run it once with real data before you turn it on for everyone."
+      ),
+      p("New to flows? The [first cloud flow guide](/guides/create-first-power-automate-cloud-flow) walks through a complete one, and the [connector chooser](/guides/power-automate-which-connector-should-i-use) helps you pick connectors.")
     ),
     section(
       "expressions",
-      "Write expressions with Copilot",
-      p("Select a field, select **fx**, then **Create expression with Copilot**. Describe what you want using the names of dynamic content, such as \"the last four characters of Phone Number\" or \"format TriggerDate as dd-MM\". Select **Create expression**, check it, and select **OK** and **Add**."),
-      p("Copilot handles one-line expressions well. Check longer, nested ones yourself before you rely on them."),
+      "Write expressions without Copilot",
+      p("Select a field, then **fx** to open the expression editor, and type the expression. Insert dynamic content from the same panel so the references are spelled correctly."),
+      ul(
+        "Look up the function you need in the [expression reference](/expressions), which has examples for every function.",
+        "Build longer expressions in steps: put each part in a **Compose** action, test, then combine them.",
+        "Use the free expression builder below to put one together and check it before you paste it in."
+      ),
       tool("power-automate-expression-builder", "Build and check an expression step by step.")
     ),
     section(
-      "limits",
-      "What Copilot can't do",
+      "troubleshoot",
+      "Troubleshoot without Copilot",
       ul(
-        "**See your data.** It can't check that a column or list exists, so it may guess names.",
-        "**Debug a past run from the chat.** For a failed run, open the run and use **Troubleshoot in Copilot** there.",
-        "**Fix connections.** Expired sign-ins and permissions still need you or an admin.",
-        "**Reliably change deep nesting** of conditions and loops. Break the request into smaller ones."
+        "Before saving, open the **Flow checker** to see errors and warnings in the flow.",
+        "For a failed run, open it from the run history and select the first action marked as failed. Its inputs and outputs show the error.",
+        "Look the error up in the [Power Automate error library](/errors#power-automate)."
       ),
-      note("Always test the flow and read each action's settings. Copilot sets parameters from your prompt, so check recipients and filters before turning a flow on.")
+      p("The [failed run guide](/guides/troubleshoot-failed-flow-run) goes through this step by step.")
     ),
     section(
-      "access",
-      "If Copilot doesn't appear",
-      ul(
-        "Sign in with a work or school account. Personal Microsoft accounts can't use it.",
-        "You need a Power Automate, Microsoft 365, Power Apps or Dynamics 365 license.",
-        "Copilot must be available in the environment's region. If it isn't, an admin can turn on **Allow data movement for generative AI features** in the Power Platform admin center.",
-        "The models support English prompts."
-      )
+      "ai-help",
+      "If you want AI help building flows",
+      p("Microsoft's suggested replacement is the **Power Automate plugin** in a supported AI assistant that your organization approves, such as GitHub Copilot. Check with your admin before you use one, because it works with your flows from outside Power Automate."),
+      p("For agents, you can still give a Copilot Studio agent tools that run flows. The [agent flow guide](/guides/copilot-studio-agent-call-power-automate-flow) explains how. The [generative actions guide](/guides/power-automate-generative-actions) covers letting AI pick actions inside a flow, which is a different feature.")
     )
   ],
   faqs: [
     {
-      question: "How do I create a flow with Copilot in Power Automate?",
-      answer: "On the Home page, select Create with Copilot, describe the flow as \"When X happens, do Y\", review the suggestion, select Keep it and continue, check the connections and select Create flow."
+      question: "Why don't I see Copilot in Power Automate any more?",
+      answer: "Microsoft retired Copilot in the designer for cloud flows and agent flows, and Describe it to design it, on 30 November 2026 for all customers. It isn't a licence or region problem."
     },
     {
-      question: "Why don't I see Copilot in Power Automate?",
-      answer: "You need a work or school account and a qualifying license, the new designer, and an environment in a region where Copilot is available or where your admin has allowed data movement for generative AI features."
+      question: "Will flows I built with Copilot stop working?",
+      answer: "No. Microsoft says the retirement doesn't delete, move or change existing flows, including flows created or edited with Copilot."
     },
     {
-      question: "Can Copilot write Power Automate expressions?",
-      answer: "Yes. In the expression editor, select Create expression with Copilot and describe what you need. It's best at one-line expressions, so check complex ones."
+      question: "What replaces Copilot in the Power Automate designer?",
+      answer: "Templates, building the flow yourself, the expression editor, and the flow checker and run history for troubleshooting. For AI help, Microsoft points to the Power Automate plugin in an approved AI assistant such as GitHub Copilot."
     }
   ],
   relatedTools: ["power-automate-expression-builder"],
   relatedPatterns: [],
   relatedLinks: [
     { href: "/guides/create-first-power-automate-cloud-flow", label: "Create your first cloud flow" },
-    { href: "/guides/power-apps-build-app-with-copilot", label: "Build a Power Apps app with Copilot" },
-    { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" }
+    { href: "/guides/troubleshoot-failed-flow-run", label: "Troubleshoot a failed flow run" },
+    { href: "/guides/power-automate-guides-by-task", label: "Power Automate guides by task" }
   ],
   sources: [
-    automateDoc("create-cloud-flow-using-copilot", "Create your first cloud flow using Copilot"),
-    automateDoc("copilot-cloud-flows-tips", "Get the most from Copilot in Power Automate designer"),
-    automateDoc("expressions-copilot", "Create, update and fix expressions with Copilot expression assistant"),
-    automateDoc("faq-copilot-cloud-flows", "FAQ for Copilot in cloud flows")
+    learnDoc("power-platform/important-changes-coming", "Important changes (deprecations) coming in Power Platform"),
+    automateDoc("create-cloud-flow-without-copilot", "Create your first cloud flow without Copilot")
   ]
 };
 
