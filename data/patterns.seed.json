@@ -6264,7 +6264,7 @@
       "power-platform-pipelines-dev-test-prod"
     ],
     "createdAt": "2026-11-20",
-    "updatedAt": "2026-11-20",
+    "updatedAt": "2026-12-23",
     "seoTitle": "Power Platform environment strategy: default, dev, test, prod",
     "seoDescription": "A practical Power Platform environment strategy: lock down the default environment, give makers developer environments, and run dev, test and production per team.",
     "primaryKeyword": "Power Platform environment strategy",
@@ -6285,7 +6285,7 @@
       },
       {
         "question": "What is a developer environment?",
-        "answer": "A personal environment with Dataverse that a maker can create under the developer plan, intended for building and learning rather than running production workloads."
+        "answer": "A personal environment with Dataverse for one maker, for building and testing rather than running production workloads. Use managed developer environments, which need premium licences. The free unmanaged ones from the Power Apps Developer Plan are retired: none can be created since 15 November 2026, and they're deleted from 15 January 2027."
       }
     ]
   },
