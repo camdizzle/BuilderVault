@@ -4,7 +4,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // Every link is checked by the QA link crawl. When a new Copilot Studio guide, error page or pattern ships, add it here.
 
 const published = "2026-12-12";
-const updated = "2026-12-13";
+const updated = "2026-12-23";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -129,7 +129,9 @@ export const copilotStudioHubGuide: Guide = {
         [g("copilot-studio-child-and-connected-agents", "Child and connected agents"), "Splitting work across agents"],
         [g("copilot-studio-autonomous-agents-event-triggers", "Autonomous agents and event triggers"), "Running an agent on a schedule or from an event"]
       ),
-      p("Patterns: " + pt("copilot-studio-child-agent-inputs-outputs", "Pass context to a child agent") + ", " + pt("copilot-studio-autonomous-agent-daily-summary-recurrence", "Daily summary from an autonomous agent") + ".")
+      p("Patterns: " + pt("copilot-studio-child-agent-inputs-outputs", "Pass context to a child agent") + ", " + pt("copilot-studio-autonomous-agent-daily-summary-recurrence", "Daily summary from an autonomous agent") + "."),
+      p("Connected agent errors: " + e("connectedagentauthmismatch-copilot-studio-connected-agent-authentication", "authentication mismatch") + ", " + e("connectedagentbotnotfound-copilot-studio-connected-agent-not-found", "connected agent not found") + ", " + e("connectedagentbotnotpublished-copilot-studio-connected-agent-not-published", "connected agent not published") + ", " + e("connectedagentchainingnotsupported-copilot-studio-agent-chaining", "agent chaining detected") + ", " + e("connectedagentgptcomponentnotfound-copilot-studio-no-gpt-component", "no GPT component found") + "."),
+      p("Agents in Power Apps: " + g("power-apps-mcp-server-tools", "Power Apps MCP server tools") + " and " + g("power-apps-agent-feed-model-driven-app", "agent feed in model-driven apps") + " let autonomous agents hand work to people inside an app.")
     ),
     section(
       "publish",
