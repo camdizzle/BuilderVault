@@ -9,7 +9,7 @@ import { code, learnDoc, note, ol, p, section, table, ul, type Guide } from "./t
 // orchestration and test/debug guides, which this one links to rather than repeats.
 
 const published = "2026-12-10";
-const updated = "2026-12-13";
+const updated = "2026-12-24";
 const mcs = (page: string, label: string) => learnDoc(`microsoft-copilot-studio/${page}`, label);
 const support = (page: string, label: string) => learnDoc(`troubleshoot/power-platform/copilot-studio/${page}`, label);
 
@@ -129,7 +129,9 @@ export const agentNotAnsweringGuide: Guide = {
         ["AuthenticationNotConfigured", "A knowledge source or tool needs sign-in the agent doesn't have", "See [AuthenticationNotConfigured](/errors/authenticationnotconfigured-bot-requires-sign-in-copilot-studio)"],
         ["SharePointSearchFailed, SharePoint429 and the other SharePoint codes", "The SharePoint search failed or was throttled, rather than finding nothing", "See [SharePointSearchFailed](/errors/sharepointsearchfailed-copilot-studio-knowledge) and [SharePoint429](/errors/sharepoint429-dataversefiles429-copilot-studio-knowledge-throttled)"],
         ["DataverseSearchFailed and the Dataverse401, 429, 500 and 503 codes", "Dataverse knowledge search failed", "See [DataverseSearchFailed](/errors/dataversesearchfailed-copilot-studio-dataverse-knowledge)"],
-        ["ContextTokenLimitExceeded", "Instructions, history, tools and results didn't fit in the model", "See [ContextTokenLimitExceeded](/errors/contexttokenlimitexceeded-copilot-studio-maximum-context-length)"]
+        ["ContextTokenLimitExceeded", "Instructions, history, tools and results didn't fit in the model", "See [ContextTokenLimitExceeded](/errors/contexttokenlimitexceeded-copilot-studio-maximum-context-length)"],
+        ["AIPluginOperationNotFound or LatestPublishedVersionNotFound", "The published copy of the agent is missing or out of step, often after an import", "See [republish the agent](/errors/aipluginoperationnotfound-latestpublishedversionnotfound-copilot-studio-republish)"],
+        ["ContentError", "A topic has a broken node, bad YAML or a formula error", "See [ContentError](/errors/contenterror-copilot-studio-agent-content-error)"]
       ),
       p("The two other usage limit codes are long, so here they are in full. Both mean the same as OpenAIRateLimitReached, one for knowledge search and one for generative orchestration:"),
       code(`GenAISearchandSummarizeRateLimitReached

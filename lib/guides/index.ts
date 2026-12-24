@@ -83,6 +83,7 @@ import { copilotInPowerAppsGuides } from "./copilot-in-power-apps-guides";
 import { aiMiningTestingGuides } from "./ai-mining-testing-guides";
 import { productHubGuides } from "./product-hub-guides";
 import { wrapGuides } from "./wrap-guides";
+import { retirementsUdtGuides } from "./retirements-udt-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -279,7 +280,8 @@ export const guides: Guide[] = [
   ...copilotInPowerAppsGuides,
   ...aiMiningTestingGuides,
   ...productHubGuides,
-  ...wrapGuides
+  ...wrapGuides,
+  ...retirementsUdtGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

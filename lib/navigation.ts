@@ -92,6 +92,7 @@ export const navMenus: NavMenu[] = [
       links: [
         { href: "/start", label: "Learn Power Apps step by step", note: "A seven-step path for new makers" },
         { href: "/start/flows", label: "Learn Power Automate step by step", note: "A six-step path for new flow makers" },
+        { href: "/start/desktop-flows", label: "Learn desktop flows", note: "From first recording to unattended runs" },
         { href: "/start/dataverse", label: "Learn Dataverse", note: "From your first table to secure data" },
         { href: "/start/model-driven", label: "Learn model-driven apps", note: "Forms, views, processes and sharing" },
         { href: "/start/copilot-studio", label: "Learn Copilot Studio", note: "Build and publish an agent" },

@@ -4,7 +4,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // Every link is checked by the QA link crawl. When a new Copilot Studio guide, error page or pattern ships, add it here.
 
 const published = "2026-12-12";
-const updated = "2026-12-23";
+const updated = "2026-12-24";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -83,7 +83,7 @@ export const copilotStudioHubGuide: Guide = {
         [g("copilot-studio-system-topics", "System topics"), "Changing greetings, fallback, escalation and errors"]
       ),
       p("Patterns: " + pt("copilot-studio-validate-input-ismatch-question-node", "Validate input with IsMatch") + ", " + pt("copilot-studio-adaptive-card-form-save-dataverse", "Save an Adaptive Card form to Dataverse") + ", " + pt("copilot-studio-greet-signed-in-user-by-first-name", "Greet the user by first name") + "."),
-      p("Errors: " + e("redirecttononexistentdialog-dialog-not-found-copilot-studio", "RedirectToNonExistentDialog") + ", " + e("infiniteloopinbotcontent-action-executed-more-than-times-copilot-studio", "InfiniteLoopInBotContent") + ".")
+      p("Errors: " + e("redirecttononexistentdialog-dialog-not-found-copilot-studio", "RedirectToNonExistentDialog") + ", " + e("infiniteloopinbotcontent-action-executed-more-than-times-copilot-studio", "InfiniteLoopInBotContent") + ", " + e("contenterror-copilot-studio-agent-content-error", "ContentError") + ".")
     ),
     section(
       "tools",
@@ -118,7 +118,18 @@ export const copilotStudioHubGuide: Guide = {
         [e("flowactionexception-no-output-received-from-flow-copilot-studio", "FlowActionException"), "The flow returned no output"],
         [e("flowactionbadrequest-copilot-studio-agent-flow-teams", "FlowActionBadRequest"), "The flow rejected the request"],
         [e("bindingkeynotfounderror-refresh-this-flow-copilot-studio", "BindingKeyNotFoundError"), "The flow's inputs changed"],
-        [e("flowactioninsufficientcredits-copilot-studio-not-enough-copilot-credits", "FlowActionInsufficientCredits"), "Not enough Copilot Credits to run the flow"]
+        [e("flowactioninsufficientcredits-copilot-studio-not-enough-copilot-credits", "FlowActionInsufficientCredits"), "Not enough Copilot Credits to run the flow"],
+        [e("flowactionbadgateway-copilot-studio-agent-flow-502", "FlowActionBadGateway"), "The flow returned 502, usually a failed action inside it"],
+        [e("flowmakerconnectionblocked-copilot-studio-maker-connection-not-allowed", "FlowMakerConnectionBlocked"), "An admin blocks maker connections in agent flows"]
+      ),
+      table(
+        ["Prompt, connector and timeout errors", "What went wrong"],
+        [e("aimodelactionbadrequest-copilot-studio-prompt-input-output-type", "AIModelActionBadRequest"), "A prompt's input is missing or its output type doesn't match"],
+        [e("aimodelactionrequesttimeout-copilot-studio-prompt-timed-out", "AIModelActionRequestTimeout"), "A prompt took more than 100 seconds"],
+        [e("connectoroperationnotfound-copilot-studio-operation-id-not-found", "ConnectorOperationNotFound"), "The connector operation was renamed or removed"],
+        [e("connectorpowerfxerror-copilot-studio-power-fx-expression-failed", "ConnectorPowerFxError"), "A formula in a connector input failed"],
+        [e("asyncresponsepayloadtoolarge-copilot-studio-connector-output-too-large", "AsyncResponsePayloadTooLarge"), "The connector returned too much data"],
+        [e("executiontimeout-operationtimeout-copilot-studio-tool-call-timed-out", "ExecutionTimeout and OperationTimeout"), "The tool call took too long"]
       )
     ),
     section(
@@ -145,6 +156,7 @@ export const copilotStudioHubGuide: Guide = {
       ),
       p("Patterns: " + pt("copilot-studio-proactive-teams-message-from-flow", "Send a proactive Teams message as the agent") + "."),
       p("Errors: " + e("authenticationnotconfigured-bot-requires-sign-in-copilot-studio", "AuthenticationNotConfigured") + ", " + e("your-organization-has-prevented-this-agent-from-being-installed", "your organization has prevented this agent from being installed") + ", " + e("you-do-not-have-a-user-license-that-allows-you-to-publish-in-copilot-studio", "no licence to publish") + "."),
+      p("Publishing and sign-in errors: " + e("aipluginoperationnotfound-latestpublishedversionnotfound-copilot-studio-republish", "AIPluginOperationNotFound and LatestPublishedVersionNotFound") + ", " + e("consentnotprovidedbyuser-copilot-studio-sso-consent", "ConsentNotProvidedByUser") + ", " + e("outgoingmessagesizetoobig-copilot-studio-message-too-large", "OutgoingMessageSizeTooBig") + "."),
       p("Voice errors: " + e("copilotnotresponsewithmessageback-voice-agent-no-response", "CopilotNotResponseWithMessageBack") + ", " + e("handoffinvalidsipheader-voice-agent-transfer-sip-header", "HandoffInvalidSipHeader") + ", " + e("copilot-studio-cant-turn-on-voice-optimize-for-voice", "can't turn on voice") + ", " + e("voice-agent-callers-hear-hold-music-or-silence-copilot-studio", "callers hear hold music or silence") + ".")
     ),
     section(

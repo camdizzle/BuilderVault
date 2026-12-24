@@ -5,6 +5,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // products, add it to the matching hub.
 
 const published = "2026-12-23";
+const updated = "2026-12-24";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -19,7 +20,7 @@ const powerAppsHub: Guide = {
   eyebrow: "Power Apps how-to",
   keywords: ["Power Apps guides", "Power Apps tutorials", "Power Apps how to", "Power Apps troubleshooting", "canvas app guides", "model-driven app guides", "Power Apps examples"],
   published,
-  updated: published,
+  updated,
   quickAnswer: "New to Power Apps? Follow the learning path at /start first. Otherwise, find the task you're on below: choosing how to build, canvas apps, model-driven apps, Power Fx formulas, data and delegation, Copilot and agents, code apps, mobile, testing and sharing, or fixing an error. Each section links the guide to read, the error pages for what goes wrong, and worked patterns you can copy.",
   sections: [
     section(
@@ -32,7 +33,8 @@ const powerAppsHub: Guide = {
         [g("model-driven-vs-canvas-apps", "Model-driven vs canvas apps"), "The classic choice, in depth"],
         [g("choose-data-source-power-apps", "Choose a data source"), "SharePoint, Dataverse, SQL or Excel"],
         [g("build-first-canvas-app-sharepoint-list", "Your first canvas app"), "A working app on a SharePoint list today"],
-        [g("power-platform-licensing-for-makers", "Licensing for makers"), "What you and your users need"]
+        [g("power-platform-licensing-for-makers", "Licensing for makers"), "What you and your users need"],
+        [g("power-platform-retirements-deprecations-tracker", "Retirements tracker"), "Checking whether a feature you use is going away"]
       )
     ),
     section(
@@ -90,6 +92,7 @@ const powerAppsHub: Guide = {
         [g("power-fx-lookup-vs-filter-vs-search", "LookUp vs Filter vs Search"), "Finding records"],
         [g("power-fx-set-vs-updatecontext-vs-with", "Set vs UpdateContext vs With"), "Choosing variables"],
         [g("power-fx-named-formulas-explained", "Named formulas"), "Replacing OnStart logic"],
+        [g("power-fx-user-defined-types", "User-defined types"), "Typed records, typed ParseJSON and typed functions"],
         [g("power-fx-iferror-and-app-onerror", "IfError and App.OnError"), "Handling errors"],
         [g("power-fx-forall-explained", "ForAll"), "Working on every row"],
         [g("power-apps-dates-time-zones", "Dates and time zones"), "Dates come out a day off"],
@@ -189,7 +192,7 @@ const powerAutomateHub: Guide = {
   eyebrow: "Power Automate how-to",
   keywords: ["Power Automate guides", "Power Automate tutorials", "Power Automate how to", "Power Automate troubleshooting", "cloud flow guides", "Power Automate error codes", "Power Automate examples"],
   published,
-  updated: published,
+  updated,
   quickAnswer: "New to Power Automate? Follow the flows learning path at /start/flows first. Otherwise, find the task you're on below: triggers, filtering, expressions, SharePoint, Dataverse, Excel, email and Teams, approvals, error handling, speed and limits, desktop flows, AI, or moving flows to production. Each section links the guide to read, the error pages for what goes wrong, and worked patterns you can copy.",
   sections: [
     section(
@@ -202,7 +205,8 @@ const powerAutomateHub: Guide = {
         [g("power-automate-create-flow-with-copilot", "Flows after Copilot in the designer"), "Copilot is gone from the designer"],
         [g("power-automate-which-connector-should-i-use", "Which connector should I use?"), "Picking the right connector for a task"],
         [g("power-automate-licensing-premium-process", "Premium vs Process licences"), "Working out what licence a flow needs"],
-        [g("power-automate-vs-azure-logic-apps", "Power Automate vs Logic Apps"), "Choosing the platform"]
+        [g("power-automate-vs-azure-logic-apps", "Power Automate vs Logic Apps"), "Choosing the platform"],
+        [g("power-platform-retirements-deprecations-tracker", "Retirements tracker"), "Checking whether a feature you use is going away"]
       )
     ),
     section(
@@ -296,7 +300,8 @@ const powerAutomateHub: Guide = {
         [g("power-automate-ai-builder-invoices-receipts-text", "AI Builder in flows"), "Reading invoices, receipts and text"],
         [g("power-automate-generative-actions", "Generative actions"), "Letting AI choose the actions"],
         [g("power-automate-process-mining-getting-started", "Process mining"), "Finding how a process really runs"],
-        [g("power-automate-desktop-flows-getting-started", "Desktop flows"), "Automating apps with no API"]
+        [g("power-automate-desktop-flows-getting-started", "Desktop flows"), "Automating apps with no API"],
+        ["[Desktop flows learning path](/start/desktop-flows)", "Learning desktop flows step by step"]
       ),
       p("Desktop flows have their own section in the [guides index](/guides), from setting up a machine to fixing errors.")
     ),
@@ -337,7 +342,7 @@ const dataverseHub: Guide = {
   eyebrow: "Dataverse how-to",
   keywords: ["Dataverse guides", "Dataverse tutorials", "Dataverse how to", "Dataverse troubleshooting", "Dataverse error codes", "Dataverse examples", "Dataverse patterns"],
   published,
-  updated: published,
+  updated,
   quickAnswer: "New to Dataverse? Start with What is Dataverse and the Dataverse learning path. Otherwise, find the task you're on below: designing tables and columns, security, business logic, using Dataverse from Power Apps and Power Automate, developer topics, integration and AI, or capacity and solutions. Each section links the guide to read, the error pages for what goes wrong, and worked patterns you can copy.",
   sections: [
     section(
@@ -347,7 +352,8 @@ const dataverseHub: Guide = {
         ["Read", "When"],
         [g("what-is-dataverse", "What is Dataverse?"), "You're deciding whether to use it"],
         [g("dataverse-create-first-table", "Create your first table"), "Starting a data model"],
-        [g("dataverse-for-teams-vs-dataverse-upgrade", "Dataverse for Teams vs Dataverse"), "You have Dataverse for Teams, which is deprecated"]
+        [g("dataverse-for-teams-vs-dataverse-upgrade", "Dataverse for Teams vs Dataverse"), "You have Dataverse for Teams, which is deprecated"],
+        [g("power-platform-retirements-deprecations-tracker", "Retirements tracker"), "Every current retirement and its replacement"]
       ),
       p("The [Dataverse learning path](/start/dataverse) takes you through it step by step.")
     ),
