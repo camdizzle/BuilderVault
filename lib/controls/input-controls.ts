@@ -134,7 +134,7 @@ Search(Products, txtSearch.Text, Name, Code)`),
     { question: "Why doesn't my text input update when I change the Default?", answer: "Default only takes effect when the value it points to changes or the control is reset. If someone has typed in the box, use Reset to show the Default again." },
     { question: "How do I make a text box for numbers only?", answer: "Set the classic Format property to Number, or use the modern Number input control. Convert classic text input values with Value() before calculations." }
   ],
-  relatedControls: ["label", "rich-text-editor", "edit-form-display-form", "button"],
+  relatedControls: ["label", "number-input", "rich-text-editor", "edit-form-display-form", "button"],
   relatedFunctions: ["reset", "ismatch", "value", "search", "isblank", "trim"],
   relatedGuides: ["power-apps-form-validation", "power-apps-searchable-filterable-gallery-sharepoint"],
   relatedErrors: [],
