@@ -531,7 +531,122 @@ const admin: LearningPathDef = {
   ]
 };
 
-export const moreLearningPaths: LearningPathDef[] = [dataverse, modelDriven, copilotStudio, powerPages, admin];
+const desktopFlows: LearningPathDef = {
+  slug: "desktop-flows",
+  path: "/start/desktop-flows",
+  name: "Learn desktop flows step by step",
+  navNote: "Seven steps from your first recording to unattended runs",
+  title: "Learn Power Automate desktop flows step by step: an RPA learning path",
+  description: "A free, ordered path through Power Automate for desktop: when to use desktop flows, installing the app, building a first flow with UI and web automation, error handling, running from cloud flows, unattended runs on machines, and shipping with solutions.",
+  keywords: ["learn Power Automate desktop", "desktop flows for beginners", "Power Automate RPA tutorial", "Power Automate for desktop learning path", "desktop flows step by step"],
+  eyebrow: "Learning path for desktop flows",
+  heading: "Learn desktop flows step by step.",
+  lead: "Seven steps that take you from installing Power Automate for desktop to robust flows that run on their own, on your machines or on hosted ones. Each step links to the guides that teach it and the error pages you're most likely to meet, and ends with a checkpoint you can test.",
+  stepsHeading: "The seven steps",
+  steps: [
+    {
+      id: "when",
+      title: "Know when a desktop flow is the right tool",
+      summary: "Desktop flows automate apps and websites by clicking and typing like a person does. Use them when there's no connector or API. When there is one, a cloud flow is faster and easier to keep running.",
+      learn: ["What desktop flows can do that cloud flows can't", "Attended vs unattended runs", "Which licence each kind of run needs"],
+      links: [
+        { href: "/guides/power-automate-desktop-flows-getting-started", label: "Desktop flows: getting started", kind: "Guide", note: "What they are and when to use them" },
+        { href: "/guides/power-automate-which-connector-should-i-use", label: "Which connector should I use?", kind: "Guide", note: "Check for a connector before you automate the screen" },
+        { href: "/guides/power-automate-licensing-premium-process", label: "Premium and Process licences", kind: "Guide", note: "What attended and unattended runs need" }
+      ],
+      checkpoint: "You can name the task you'll automate, the app it runs in, and why no connector can do it."
+    },
+    {
+      id: "install",
+      title: "Install Power Automate for desktop",
+      summary: "Install the app and the browser extension on a supported Windows machine, sign in with your work account and pick the environment your flows will live in.",
+      learn: ["Windows and browser requirements", "Why the browser extension matters for web automation", "Choosing the right environment from the start"],
+      links: [
+        { href: "/guides/power-automate-desktop-install-requirements", label: "Install Power Automate for desktop", kind: "Guide", note: "Requirements, extensions and sign-in" },
+        { href: "/guides/power-platform-environment-types", label: "Environment types", kind: "Guide", note: "Where to build and where to run" }
+      ],
+      checkpoint: "Power Automate for desktop opens, you're signed in, and the console shows the environment you chose."
+    },
+    {
+      id: "build",
+      title: "Build your first flow with UI and web automation",
+      summary: "Learn variables, then capture UI elements in a desktop app and automate a website in the browser. Keep selectors simple so the flow still works when the screen changes a little.",
+      learn: ["Variables and data types", "UI elements and how to make selectors reliable", "Web automation with the browser extension"],
+      links: [
+        { href: "/guides/power-automate-desktop-variables-data-types", label: "Variables and data types", kind: "Guide", note: "Text, numbers, lists and data tables" },
+        { href: "/guides/power-automate-desktop-ui-elements-selectors", label: "UI elements and selectors", kind: "Guide", note: "Capture controls that keep working" },
+        { href: "/guides/power-automate-desktop-web-automation", label: "Web automation", kind: "Guide", note: "Fill forms and read pages" },
+        { href: "/errors/action-failed-failed-to-get-ui-element-desktop-flow", label: "Failed to get UI element", kind: "Library", note: "The error you'll meet first" }
+      ],
+      checkpoint: "Your flow opens an app or site, enters data and reads a value back without you touching the mouse."
+    },
+    {
+      id: "robust",
+      title: "Make it robust: loops, subflows, Excel and errors",
+      summary: "Real flows repeat work over rows, split logic into subflows, read and write Excel, and recover when a window doesn't appear. Add error handling before you trust a flow with real data.",
+      learn: ["Loops, conditions and subflows", "Excel automation", "On block error and retries", "Images, OCR and Power Fx in desktop flows"],
+      links: [
+        { href: "/guides/power-automate-desktop-subflows-loops-conditions", label: "Subflows, loops and conditions", kind: "Guide", note: "Structure a longer flow" },
+        { href: "/guides/power-automate-desktop-excel-automation", label: "Excel automation", kind: "Guide", note: "Read, write and loop over rows" },
+        { href: "/guides/power-automate-desktop-error-handling", label: "Error handling", kind: "Guide", note: "Recover instead of stopping" },
+        { href: "/guides/power-automate-desktop-images-ocr-virtual-desktops", label: "Images, OCR and virtual desktops", kind: "Guide", note: "When there are no UI elements" },
+        { href: "/guides/power-automate-desktop-power-fx", label: "Power Fx in desktop flows", kind: "Guide", note: "Formulas instead of percent expressions" }
+      ],
+      checkpoint: "Your flow processes a list of rows and logs, rather than crashes on, a row that fails."
+    },
+    {
+      id: "cloud",
+      title: "Connect a machine and run from a cloud flow",
+      summary: "Register your machine so Power Automate can reach it, create a desktop flow connection, and start the desktop flow from a cloud flow with inputs and outputs.",
+      learn: ["Registering a machine", "Desktop flow connections and their sign-in", "Passing inputs and reading outputs"],
+      links: [
+        { href: "/guides/power-automate-desktop-register-machine", label: "Register a machine", kind: "Guide", note: "Make it visible to cloud flows" },
+        { href: "/guides/power-automate-desktop-flow-connections", label: "Desktop flow connections", kind: "Guide", note: "How the cloud signs in to the machine" },
+        { href: "/guides/power-automate-run-desktop-flow-from-cloud-flow", label: "Run a desktop flow from a cloud flow", kind: "Guide", note: "Inputs, outputs and run modes" },
+        { href: "/errors/nocandidatemachine-desktop-flow", label: "NoCandidateMachine", kind: "Library", note: "No machine was ready to run it" },
+        { href: "/errors/expireddesktopflowconnection-connection-no-longer-valid", label: "Expired desktop flow connection", kind: "Library", note: "The connection needs signing in again" }
+      ],
+      checkpoint: "A cloud flow starts your desktop flow on your registered machine and gets its output back."
+    },
+    {
+      id: "unattended",
+      title: "Run unattended and at scale",
+      summary: "Unattended runs sign in to the machine on their own, so the machine must be free and the credentials right. Machine groups, hosted machines and work queues let several runs share the load.",
+      learn: ["Unattended runs and the sessions they need", "Machine groups and hosted machines", "Credentials in Azure Key Vault", "Work queues and the run queue"],
+      links: [
+        { href: "/guides/power-automate-desktop-unattended-runs", label: "Unattended runs", kind: "Guide", note: "What must be true on the machine" },
+        { href: "/guides/power-automate-desktop-machine-groups", label: "Machine groups", kind: "Guide", note: "Spread runs over several machines" },
+        { href: "/guides/power-automate-hosted-rpa-hosted-machines", label: "Hosted machines", kind: "Guide", note: "Let Microsoft run the machines" },
+        { href: "/guides/power-automate-desktop-credentials-key-vault", label: "Credentials and Key Vault", kind: "Guide", note: "Keep passwords out of flows" },
+        { href: "/guides/power-automate-work-queues", label: "Work queues", kind: "Guide", note: "Share items across runs" },
+        { href: "/guides/power-automate-desktop-run-queue-monitoring", label: "Run queue and monitoring", kind: "Guide", note: "See what's waiting and what failed" },
+        { href: "/errors/sessionexistsfortheuserwhenunattended-desktop-flow", label: "Session exists when unattended", kind: "Library", note: "Someone is signed in to the machine" },
+        { href: "/errors/windowsidentityincorrect-credentials-invalid-desktop-flow", label: "WindowsIdentityIncorrect", kind: "Library", note: "The machine's credentials are wrong" }
+      ],
+      checkpoint: "Your desktop flow runs unattended on a schedule while nobody is signed in to the machine."
+    },
+    {
+      id: "ship",
+      title: "Ship it with solutions and reusable actions",
+      summary: "Put desktop flows and the cloud flows that call them in a solution, move them between environments, and turn repeated steps into custom actions others can reuse.",
+      learn: ["Desktop flows in solutions and version control", "Solution-aware cloud flows", "Custom actions"],
+      links: [
+        { href: "/guides/power-automate-desktop-alm-version-control", label: "Desktop flow ALM and versions", kind: "Guide", note: "Solutions, versions and deployment" },
+        { href: "/guides/power-automate-solution-aware-cloud-flows", label: "Solution-aware cloud flows", kind: "Guide", note: "Keep the calling flow in the same solution" },
+        { href: "/guides/power-automate-desktop-custom-actions", label: "Custom actions", kind: "Guide", note: "Package steps for reuse" },
+        { href: "/errors#desktop-flows", label: "Desktop flow error pages", kind: "Library", note: "Every desktop flow error on the site" }
+      ],
+      checkpoint: "Your desktop flow and its cloud flow are in one solution and run in a second environment."
+    }
+  ],
+  faqs: [
+    { question: "Do I need to know Power Automate cloud flows before desktop flows?", answer: "It helps, because desktop flows usually start from a cloud flow. The Power Automate learning path at /start/flows covers cloud flows first." },
+    { question: "Do desktop flows need a premium licence?", answer: "Running desktop flows from cloud flows needs a premium licence, and unattended runs need a Process licence or a hosted machine capacity. The licensing guide on this site explains which covers what." },
+    { question: "Can desktop flows run when I'm not signed in?", answer: "Yes. That's an unattended run. The machine must have no active user session and the connection must hold valid credentials for it." }
+  ]
+};
+
+export const moreLearningPaths: LearningPathDef[] = [dataverse, modelDriven, copilotStudio, powerPages, admin, desktopFlows];
 
 export function getLearningPath(slug: string) {
   return moreLearningPaths.find((path) => path.slug === slug);

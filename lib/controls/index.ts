@@ -6,8 +6,9 @@ export { controlCategories, controlCategoryIntro } from "./types";
 import { inputControls } from "./input-controls";
 import { displayLayoutControls } from "./display-layout-controls";
 import { mediaChartControls } from "./media-chart-controls";
+import { mapModernControls } from "./map-modern-controls";
 
-export const controlPages: ControlPage[] = [...inputControls, ...displayLayoutControls, ...mediaChartControls];
+export const controlPages: ControlPage[] = [...inputControls, ...displayLayoutControls, ...mediaChartControls, ...mapModernControls];
 
 export const controlPath = (page: Pick<ControlPage, "slug">) => `/controls/${page.slug}`;
 
