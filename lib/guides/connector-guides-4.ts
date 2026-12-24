@@ -11,7 +11,7 @@ export const approvalsQuickStartGuide: Guide = {
   eyebrow,
   keywords: ["Power Automate approval tutorial", "Start and wait for an approval", "Power Automate approval outcome", "approval custom responses Power Automate", "Power Automate approval types"],
   published,
-  updated: published,
+  updated: "2026-12-24",
   quickAnswer: "Add Start and wait for an approval, choose an approval type, and fill in Title and Assigned to with email addresses separated by semicolons. The flow pauses until people respond. Then add a Condition on the Outcome, which is Approve or Reject for the standard types and the chosen option for custom responses. Comments and the names of the people who answered are in the Responses list. The connector is standard, so a Microsoft 365 licence is enough.",
   sections: [
     section(
@@ -133,6 +133,24 @@ export const approvalsQuickStartGuide: Guide = {
       note("If approvers say the email never arrived, the request is still in the Approvals app in Teams and in the Approvals page of Power Automate. See [approval email not received](/errors/approval-email-not-received-power-automate).")
     ),
     section(
+      "where-to-respond",
+      "Where approvers respond now the mobile app is gone",
+      p("Microsoft retired the Power Automate mobile app for iOS and Android on August 31, 2026. Existing flows keep running and approvals still go out, but approvers can no longer answer them in that app. They answer in one of these places instead."),
+      table(
+        ["Where", "On a phone?", "Good for"],
+        ["The **Approvals** app in Microsoft Teams", "Yes, in the Teams mobile app", "Seeing every request waiting for you, and starting simple approvals without a flow"],
+        ["The approval email in Outlook", "Yes", "Answering a single request straight from the email"],
+        ["**Approvals** in the Power Automate portal", "Yes, in a mobile browser", "Requests you sent and received, with their history"]
+      ),
+      ul(
+        "Tell approvers who used the mobile app to install Teams, or to bookmark the Power Automate portal on their phone.",
+        "Admins: check that Teams app permission policies don't block the Approvals app. If it's missing from the Teams app list, it has to be allowed in the Teams admin center.",
+        "Flows that used **Send me a mobile notification** to tell people about a request no longer reach anyone. Replace that action with **Post message in a chat or channel** in Teams, or **Send an email**."
+      ),
+      note("Approvals started from the Teams Approvals app without a flow are created in your organisation's default environment, which Microsoft lists as a known issue. Approvals you start from a flow live in the flow's environment."),
+      p("The [retirements tracker](/guides/power-platform-retirements-deprecations-tracker) lists this and the other current Power Platform retirements.")
+    ),
+    section(
       "mistakes",
       "Three mistakes to avoid on day one",
       ul(
@@ -178,7 +196,9 @@ export const approvalsQuickStartGuide: Guide = {
     automateDoc("create-approval-response-options", "Create approval flows with custom responses"),
     automateDoc("approvals-markdown-support", "Use Markdown in approval requests"),
     automateDoc("approval-attachments", "Create approval flows with attachments"),
-    automateDoc("limits-and-config", "Limits of automated, scheduled and instant flows")
+    automateDoc("limits-and-config", "Limits of automated, scheduled and instant flows"),
+    automateDoc("teams/native-approvals-in-teams", "Approvals in Microsoft Teams"),
+    learnDoc("power-platform/important-changes-coming", "Important changes coming in Power Platform")
   ]
 };
 

@@ -82,7 +82,7 @@ export const retirementsTrackerGuide: Guide = {
         ["What", "Key dates", "What to do"],
         ["Copilot in the designer for cloud flows and agent flows", "Nov 30, 2026", "Use the Power Automate plugin in an approved AI assistant such as GitHub Copilot, or templates. See " + g("power-automate-create-flow-with-copilot", "create flows after Copilot")],
         ["Describe it to design it", "Nov 30, 2026", "Start from a template or build the flow yourself. See " + g("create-first-power-automate-cloud-flow", "your first cloud flow")],
-        ["Power Automate mobile app for iOS and Android", "Aug 31, 2026", "Approve in Teams or a mobile browser. See " + g("power-automate-approvals-quick-start", "approvals quick start")],
+        ["Power Automate mobile app for iOS and Android", "Aug 31, 2026", "Approve in Teams, Outlook or a mobile browser. See " + g("power-automate-approvals-quick-start", "where approvers respond now") ],
         ["Visio BPMN export to Power Automate", "July 14, 2026", "Build the flow in Power Automate"],
         ["Power Automate for Excel add-in", "No date given", "Use the Automate tab in Excel. See " + g("power-automate-office-scripts-run-script", "run Office Scripts from a flow")],
         ["SQL Server connector V1 actions", "June 30, 2025", "Use the V2 actions. See " + g("power-automate-sql-server-quick-start", "SQL Server quick start")]
