@@ -271,7 +271,9 @@ const powerAutomateHub: Guide = {
         [g("power-automate-copy-move-sharepoint-files", "Copy or move files"), "Moving documents"],
         [g("dataverse-list-rows-filter-rows", "Dataverse List rows"), "Filtering Dataverse"],
         [g("power-automate-office-scripts-run-script", "Office Scripts"), "Processing Excel in one call"],
-        [g("power-automate-shared-mailbox-flows", "Shared mailbox flows"), "Working from a team inbox"]
+        [g("power-automate-shared-mailbox-flows", "Shared mailbox flows"), "Working from a team inbox"],
+        [g("teams-workflows-replace-office-365-connectors-webhooks", "Teams Workflows webhooks"), "Posting alerts to Teams now connectors are retired"],
+        [g("teams-workflows-not-working-troubleshooting", "Troubleshoot Teams Workflows"), "A Teams workflow or webhook stopped posting"]
       ),
       p("Every connector quick start is listed in the [connector chooser](/guides/power-automate-which-connector-should-i-use)."),
       p("Patterns: " + list(pt("power-automate-email-html-table", "Email an HTML table"), pt("sharepoint-batch-create-update-items-power-automate", "Batch create SharePoint items"), pt("dataverse-alternate-key-upsert-power-automate", "Upsert Dataverse rows"), pt("populate-word-template-convert-pdf-power-automate", "Word template to PDF"))),
@@ -442,7 +444,7 @@ const dataverseHub: Guide = {
         [g("dataverse-webhooks-azure-service-bus", "Webhooks and Service Bus"), "Pushing events out"],
         [g("dataverse-mcp-server", "Dataverse MCP server"), "Letting agents work with Dataverse"]
       ),
-      p("Errors: " + list(e("number-of-requests-exceeded-limit-6000-dataverse", "6,000 requests limit"), e("combined-execution-time-exceeded-limit-dataverse", "combined execution time"), e("no-http-resource-was-found-that-matches-the-request-uri-dataverse", "no HTTP resource matches"), e("sql-error-execution-timeout-expired-dataverse", "SQL timeout")))
+      p("Errors: " + list(e("number-of-requests-exceeded-limit-6000-dataverse", "6,000 requests limit"), e("combined-execution-time-exceeded-limit-dataverse", "combined execution time"), e("no-http-resource-was-found-that-matches-the-request-uri-dataverse", "no HTTP resource matches"), e("sql-error-execution-timeout-expired-dataverse", "SQL timeout"), e("generic-sql-error-sql-number-1205-deadlock-dataverse", "Generic SQL error 1205 (deadlock)"), e("transaction-sql-command-already-rolled-back-or-committed-dataverse", "transaction already rolled back")))
     ),
     section(
       "platform",

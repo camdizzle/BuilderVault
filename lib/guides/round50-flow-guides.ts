@@ -751,6 +751,7 @@ export const teamsWorkflowsGuide: Guide = {
   relatedLinks: [
     { href: "/guides/power-automate-teams-quick-start", label: "Microsoft Teams quick start" },
     { href: "/guides/power-platform-retirements-deprecations-tracker", label: "Power Platform retirements tracker" },
+    { href: "/guides/teams-workflows-not-working-troubleshooting", label: "Troubleshoot Teams Workflows" },
     { href: "/guides/power-automate-guides-by-task", label: "Power Automate guides by task" }
   ],
   sources: [teamsWebhookDoc, teamsSupportDoc, retirementBlog, teamsConnectorDoc, triggersDoc]
