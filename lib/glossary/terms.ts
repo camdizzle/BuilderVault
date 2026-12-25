@@ -1,6 +1,6 @@
 // The Power Platform glossary at /glossary. Each term has a short plain-text definition and, where the site has one,
 // a link to the page that explains it best. Terms with `detail` also get their own page at /glossary/<slug>.
-// Definitions were checked on 2026-12-02 against the Microsoft Learn pages cited on the matching guides and reference pages.
+// Definitions were checked on 2026-12-02, and terms added on 2026-12-25, against the Microsoft Learn pages cited on the matching guides and reference pages.
 
 export const glossaryProducts = [
   "Power Apps",
@@ -71,6 +71,12 @@ const terms: GlossaryTerm[] = [
   t("app-sharing", "Sharing an app", "Power Apps", "Giving people permission to run or co-own an app. They also need access to its data and the right licence.", ["/guides/share-power-apps-canvas-app", "Share a canvas app"]),
   t("co-owner", "Co-owner", "Power Apps", "A person who can edit and share an app, but not delete it or change its owner."),
 
+  t("power-apps-plans", "Plan (Power Apps plans)", "Power Apps", "A Copilot-built design for a business solution: Copilot agents propose the user roles and requirements, the Dataverse tables, and the apps, flows and agents to build, and you accept or edit each stage. Plans are saved in a solution.", ["/guides/power-apps-plans-create-a-plan", "Create a plan in Power Apps"], ["plan designer"]),
+  t("power-apps-vibe", "Power Apps Vibe", "Power Apps", "A preview way to build apps by chatting with Copilot. It is retiring: editing ended on November 30, 2026, and vibe apps can't be opened after December 31, 2026, so they have to be migrated or converted first.", ["/guides/power-apps-vibe-retirement-migrate-app", "Migrate a vibe app"], ["vibe app", "vibe coding"]),
+  t("agent-feed", "Agent feed", "Power Apps", "A panel in a model-driven app that shows the work of autonomous agents, so people can review it, help when an agent asks, and approve. It's in preview, and only agents that use the Power Apps MCP server appear in it.", ["/guides/power-apps-agent-feed-model-driven-app", "Agent feed guide"]),
+  t("power-apps-mcp-server", "Power Apps MCP server", "Power Apps", "A tool for Copilot Studio agents that lets them log work for people to review, ask a person for help and wait, and prepare Dataverse records from emails or documents, all through a model-driven app's agent feed.", ["/guides/power-apps-mcp-server-tools", "Power Apps MCP server guide"]),
+  t("wrap", "Wrap", "Power Apps", "A Power Apps feature that packages one or more canvas apps into your own branded iOS or Android app, which you sign and distribute yourself. Updates to the canvas apps reach the wrapped app without rewrapping.", ["/guides/power-apps-wrap-native-mobile-app", "Wrap a canvas app"], ["Power Apps wrap", "native mobile app"]),
+  t("test-engine", "Test Engine", "Power Apps", "Microsoft's YAML-based test runner for Power Apps, run with pac test run. It was deprecated in April 2026, and Microsoft points to the Power Platform Playwright samples instead.", ["/guides/power-apps-playwright-testing-test-engine-replacement", "Test Power Apps with Playwright"], ["Power Apps Test Engine", "pac test run"]),
   // Power Fx
   t("power-fx", "Power Fx", "Power Fx", "The low-code formula language used in canvas apps, model-driven commands, Copilot Studio and Dataverse formula columns. It's based on Excel formulas.", ["/functions", "Power Fx function reference"]),
   t("delegation", "Delegation", "Power Fx", "Sending a query's filtering and sorting to the data source, so the app works with all records rather than only the first few hundred or thousand it downloads.", ["/guides/power-apps-delegation-warning-explained", "Delegation warnings explained"]),
@@ -88,6 +94,7 @@ const terms: GlossaryTerm[] = [
   t("enum", "Enum", "Power Fx", "A named set of fixed values, such as Color.Red, SortOrder.Descending or a Dataverse choice."),
   t("formula-bar", "Formula bar", "Power Fx", "The bar at the top of Power Apps Studio where you write the formula for the selected property.", ["/tools/power-fx-formatter", "Power Fx formatter"]),
 
+  t("user-defined-type", "User-defined type", "Power Fx", "A named record or table type you define in App.Formulas with Type(), such as BookType := Type({ Title: Text, Pages: Number }). Use it to get typed results from ParseJSON and in user-defined functions. Generally available since May 2026.", ["/guides/power-fx-user-defined-types", "User-defined types guide"], ["UDT", "Type function"]),
   // Power Automate
   t("cloud-flow", "Cloud flow", "Power Automate", "A flow that runs in the cloud: a trigger followed by actions. Cloud flows are automated, instant or scheduled.", ["/guides/create-first-power-automate-cloud-flow", "Create your first cloud flow"]),
   t("automated-flow", "Automated flow", "Power Automate", "A cloud flow that starts when something happens, such as an item being created or an email arriving.", ["/guides/create-first-power-automate-cloud-flow", "Flow types"]),
@@ -116,6 +123,9 @@ const terms: GlossaryTerm[] = [
   t("office-script", "Office Script", "Power Automate", "A TypeScript script that automates Excel on the web, and can be run from a flow.", ["/guides/power-automate-office-scripts-run-script", "Run an Office Script"]),
   t("process-mining", "Process mining", "Power Automate", "A Power Automate capability that analyses event logs from business systems to show how a process really runs and where it slows down."),
 
+  t("generative-action", "Generative action", "Power Automate", "A preview cloud flow step where you describe what should happen in words, and an AI runtime chooses the actions and their order from a short list of Microsoft 365 connectors.", ["/guides/power-automate-generative-actions", "Generative actions guide"]),
+  t("flow-bot", "Flow bot", "Power Automate", "The bot identity that Microsoft Teams actions can post as, so a message comes from the Workflows app rather than from a person. It isn't supported in government clouds.", ["/guides/power-automate-teams-quick-start", "Teams quick start"], ["Workflows bot"]),
+  t("notifications-connector", "Notifications connector", "Power Automate", "The deprecated connector behind Send me a mobile notification and Send me an email notification. Mobile notifications stopped with the Power Automate mobile app on August 31, 2026; use Teams or email instead.", ["/guides/power-automate-notifications-without-mobile-app", "Notifications without the mobile app"], ["Send me a mobile notification", "flowpush"]),
   // Dataverse
   t("dataverse", "Dataverse", "Dataverse", "The database built into Power Platform, storing data in tables with relationships, security and business logic.", ["/guides/what-is-dataverse", "What is Dataverse?"], ["Common Data Service", "CDS"]),
   t("table-dataverse", "Table", "Dataverse", "A set of rows and columns in Dataverse, such as Account or a custom Request table. Formerly called an entity.", ["/guides/dataverse-create-first-table", "Create your first table"], ["entity"]),
@@ -157,6 +167,7 @@ const terms: GlossaryTerm[] = [
   t("site-map", "Site map", "Dataverse", "The navigation of a model-driven app: areas, groups and pages.", ["/guides/model-driven-app-navigation-site-map", "Navigation and the site map"]),
   t("business-event", "Business event", "Dataverse", "A Dataverse event that flows and other systems can subscribe to, such as a row being created or a custom API being called.", ["/guides/dataverse-business-events-when-an-action-is-performed", "Business events"]),
 
+  t("prompt-column", "Prompt column", "Dataverse", "A Dataverse column whose value is written by an AI prompt that reads other columns in the same row. It runs when the row is created or an input column changes, and each run uses Copilot Credits or AI Builder credits.", ["/guides/dataverse-prompt-columns", "Prompt columns guide"]),
   // Copilot Studio
   t("copilot-studio", "Copilot Studio", "Copilot Studio", "Microsoft's tool for building agents that answer questions from knowledge and take actions through topics and tools.", ["/start/copilot-studio", "Copilot Studio learning path"], ["Power Virtual Agents"]),
   t("agent", "Agent", "Copilot Studio", "A conversational or autonomous assistant built in Copilot Studio or Agent Builder. Formerly called a copilot or bot.", ["/guides/copilot-studio-first-agent-topics-teams", "Your first agent"], ["bot", "copilot"]),
@@ -174,6 +185,9 @@ const terms: GlossaryTerm[] = [
   t("channel", "Channel", "Copilot Studio", "Where an agent is published for people to use, such as Teams, Microsoft 365 Copilot, a website or the phone.", ["/guides/copilot-studio-publish-agent-channels-sign-in", "Publish with the right sign-in"]),
   t("handoff", "Handoff", "Copilot Studio", "Passing a conversation from an agent to a person, with its context.", ["/guides/copilot-studio-hand-off-to-person", "Hand off to a person"], ["escalation"]),
 
+  t("child-agent", "Child agent", "Copilot Studio", "An agent that lives inside a main agent and shares its context, used to group the instructions, tools and knowledge for one task.", ["/guides/copilot-studio-child-and-connected-agents", "Child and connected agents"]),
+  t("connected-agent", "Connected agent", "Copilot Studio", "A separate, published agent in the same environment that a main agent can call. It keeps its own settings and publishing, so another team can own it or several agents can reuse it.", ["/guides/copilot-studio-child-and-connected-agents", "Child and connected agents"]),
+  t("computer-use", "Computer use", "Copilot Studio", "A tool that lets an agent operate a website or Windows app with a virtual mouse and keyboard, for systems with no API. It needs generative orchestration and is charged in Copilot Credits per step.", ["/guides/copilot-studio-computer-use", "Computer use guide"]),
   // Power Pages
   t("power-pages", "Power Pages", "Power Pages", "Microsoft's platform for building external websites on Dataverse, with sign-in, lists and forms. Formerly Power Apps portals.", ["/start/power-pages", "Power Pages learning path"], ["Power Apps portals"]),
   t("design-studio", "Design studio", "Power Pages", "The Power Pages editor, with workspaces for pages, styling, data, security and setup.", ["/guides/power-pages-getting-started", "Getting started"]),
@@ -214,6 +228,7 @@ const terms: GlossaryTerm[] = [
   t("request-limits", "Request limits", "Admin and ALM", "Caps on the number of API requests a user or flow can make in 24 hours, based on licence.", ["/patterns/power-platform-request-limits-monitor", "Request limits"], ["API limits", "PPR"]),
   t("capacity", "Dataverse capacity", "Admin and ALM", "The tenant's pooled storage for Dataverse databases, files and logs.", ["/patterns/dataverse-storage-capacity-reduce", "Reduce Dataverse storage"]),
 
+  t("git-integration", "Dataverse Git integration", "Admin and ALM", "A feature that lets makers commit unmanaged solution changes to a Git repository and pull others' changes from Solutions > Source control. It needs Managed Environments; Azure DevOps is supported and GitHub is in preview.", ["/guides/dataverse-git-integration", "Git integration guide"], ["source control", "solution source control"]),
   // Across the platform
   t("power-platform", "Power Platform", "Across the platform", "Microsoft's low-code platform: Power Apps, Power Automate, Copilot Studio, Power Pages and Power BI, with Dataverse underneath."),
   t("maker", "Maker", "Across the platform", "Someone who builds apps, flows or agents with Power Platform, often without a developer background.", undefined, ["citizen developer"]),
@@ -222,6 +237,7 @@ const terms: GlossaryTerm[] = [
   t("power-bi", "Power BI", "Across the platform", "Microsoft's reporting and analytics service, which can embed and be embedded in Power Apps.", ["/guides/power-bi-power-apps-power-automate-integration", "Power BI with Power Apps and Power Automate"]),
   t("copilot-in-power-platform", "Copilot in Power Platform", "Across the platform", "AI assistance inside the makers' tools, such as building an app or flow from a description.", ["/guides/power-apps-build-app-with-copilot", "Build an app with Copilot"]),
   t("microsoft-entra-id", "Microsoft Entra ID", "Across the platform", "Microsoft's identity service, formerly Azure Active Directory, which signs people in to Power Platform.", undefined, ["Azure AD", "AAD"]),
+  t("copilot-credits", "Copilot Credits", "Across the platform", "The currency Copilot Studio agents and other Copilot features use, which replaced messages in September 2025. Each kind of answer or action costs a set number of credits, bought as prepaid packs or pay-as-you-go.", ["/guides/copilot-studio-licensing-copilot-credits", "Copilot Credits explained"], ["Copilot Studio messages"]),
   t("developer-plan", "Power Apps Developer Plan", "Across the platform", "A free plan for learning and building. Since November 15, 2026, signing up no longer creates a developer environment, and unmanaged developer environments are being retired.")
 ];
 

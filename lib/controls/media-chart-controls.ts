@@ -260,7 +260,7 @@ varPlay`),
     { question: "Can Power Apps play YouTube videos?", answer: "Yes. Set a Video control's Media to the YouTube link." },
     { question: "Why won't my video play?", answer: "Web media must use HTTPS and be reachable without signing in. Files behind a SharePoint sign-in often fail; upload the media to the app or host it publicly." }
   ],
-  relatedControls: ["microphone", "image", "timer"],
+  relatedControls: ["microphone", "image", "timer", "stream"],
   relatedFunctions: ["set", "patch", "user"],
   relatedGuides: [],
   relatedErrors: [],
@@ -280,7 +280,7 @@ export const attachmentsControl: ControlPage = {
   updated: published,
   quickAnswer: "The Attachments control lets people add, view and remove files on a record. In a form, it's the card for a SharePoint list's Attachments or a Dataverse attachment column, and SubmitForm saves the files. Set MaxAttachments and MaxAttachmentSize to limit what people add. The control's Items must be that attachment column; it can't take a collection.",
   insert: "Add the **Attachments** field to an Edit form. Copy the control out of the form to use it elsewhere, or use the modern **Attachments** control.",
-  versions: "Classic, plus a modern Attachments control in preview that works outside forms and saves with Patch or SubmitForm.",
+  versions: "Classic, plus a [modern Attachments control](/controls/attachments-modern) in preview that works outside forms and saves with Patch or SubmitForm.",
   watchOut: "MaxAttachmentSize is in megabytes, where Microsoft counts 1 MB as 1,000,000 bytes. Set it below the data source's own limit so people see a clear message rather than a save error.",
   properties: [
     ["`Items`", "The attachments to show: the record's attachment column."],
@@ -315,7 +315,7 @@ MyFlow.Run(
     { question: "Can I use the Attachments control outside a form?", answer: "Yes. Copy the control from a form, or use the modern Attachments control, then save with Patch or send the files to a flow." },
     { question: "How do I limit attachment size in Power Apps?", answer: "Set MaxAttachmentSize in megabytes, and MaxAttachments for the number of files." }
   ],
-  relatedControls: ["edit-form-display-form", "add-picture", "pdf-viewer"],
+  relatedControls: ["attachments-modern", "edit-form-display-form", "add-picture", "pdf-viewer"],
   relatedFunctions: ["submitform", "patch", "forall"],
   relatedGuides: ["power-apps-save-photos-attachments-sharepoint", "power-apps-customize-sharepoint-list-form"],
   relatedErrors: [],

@@ -8,8 +8,9 @@ import { displayLayoutControls } from "./display-layout-controls";
 import { mediaChartControls } from "./media-chart-controls";
 import { mapModernControls } from "./map-modern-controls";
 import { modernControlsTwo } from "./modern-controls-2";
+import { modernControlsThree } from "./modern-controls-3";
 
-export const controlPages: ControlPage[] = [...inputControls, ...displayLayoutControls, ...mediaChartControls, ...mapModernControls, ...modernControlsTwo];
+export const controlPages: ControlPage[] = [...inputControls, ...displayLayoutControls, ...mediaChartControls, ...mapModernControls, ...modernControlsTwo, ...modernControlsThree];
 
 export const controlPath = (page: Pick<ControlPage, "slug">) => `/controls/${page.slug}`;
 

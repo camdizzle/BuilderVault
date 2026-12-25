@@ -284,6 +284,7 @@ const powerAutomateHub: Guide = {
         ["Read", "When"],
         [g("troubleshoot-failed-flow-run", "Troubleshoot a failed run"), "A run failed and you don't know why"],
         [g("power-automate-try-catch-finally-scope", "Try, catch and finally"), "Handling failures in the flow"],
+        [g("power-automate-notifications-without-mobile-app", "Notifications without the mobile app"), "Alerts and failure notices now the mobile app is gone"],
         [g("power-automate-do-until-loop", "Do until loops"), "Waiting or polling"],
         [g("power-automate-child-flows-run-a-child-flow", "Child flows"), "Splitting a big flow"],
         [g("why-is-my-power-automate-flow-slow", "Why is my flow slow?"), "Runs take too long"],
