@@ -145,7 +145,7 @@ export const approvalsQuickStartGuide: Guide = {
       ul(
         "Tell approvers who used the mobile app to install Teams, or to bookmark the Power Automate portal on their phone.",
         "Admins: check that Teams app permission policies don't block the Approvals app. If it's missing from the Teams app list, it has to be allowed in the Teams admin center.",
-        "Flows that used **Send me a mobile notification** to tell people about a request no longer reach anyone. Replace that action with **Post message in a chat or channel** in Teams, or **Send an email**."
+        "Flows that used **Send me a mobile notification** to tell people about a request no longer reach anyone. Replace that action with **Post message in a chat or channel** in Teams, or **Send an email**. The [notifications without the mobile app guide](/guides/power-automate-notifications-without-mobile-app) shows how."
       ),
       note("Approvals started from the Teams Approvals app without a flow are created in your organisation's default environment, which Microsoft lists as a known issue. Approvals you start from a flow live in the flow's environment."),
       p("The [retirements tracker](/guides/power-platform-retirements-deprecations-tracker) lists this and the other current Power Platform retirements.")

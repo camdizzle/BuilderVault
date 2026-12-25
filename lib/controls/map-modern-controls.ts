@@ -342,7 +342,7 @@ With({n: CountRows(Filter(Requests, Status.Value = "Open"))}, If(n > 99, "99+", 
     { question: "Does the Avatar show the user's presence automatically?", answer: "No. Set the Badge property yourself, for example from a presence lookup, using values such as PresenceBadge.Available or PresenceBadge.Busy." },
     { question: "What happened to the Badge ThemeColor property?", answer: "It was renamed Intent. Microsoft maps Brand to Highlight, Danger to Critical, Important to Attention, Severe to Urgent, Subtle to Neutral, Success to Positive and Warning to Caution." }
   ],
-  relatedControls: ["gallery", "label", "header"],
+  relatedControls: ["persona", "gallery", "label", "header"],
   relatedFunctions: ["user", "switch", "countrows", "with"],
   relatedGuides: ["office-365-users-search-people-power-apps-power-automate", "power-apps-modern-controls-themes"],
   relatedErrors: [],

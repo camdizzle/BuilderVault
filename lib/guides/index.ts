@@ -84,6 +84,7 @@ import { aiMiningTestingGuides } from "./ai-mining-testing-guides";
 import { productHubGuides } from "./product-hub-guides";
 import { wrapGuides } from "./wrap-guides";
 import { retirementsUdtGuides } from "./retirements-udt-guides";
+import { flowNotificationsGuides } from "./flow-notifications-guide";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -281,7 +282,8 @@ export const guides: Guide[] = [
   ...aiMiningTestingGuides,
   ...productHubGuides,
   ...wrapGuides,
-  ...retirementsUdtGuides
+  ...retirementsUdtGuides,
+  ...flowNotificationsGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;
