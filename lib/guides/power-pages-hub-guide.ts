@@ -5,7 +5,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // error page or pattern ships, add it here.
 
 const published = "2026-12-13";
-const updated = "2026-12-15";
+const updated = "2026-12-25";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -47,7 +47,8 @@ export const powerPagesHubGuide: Guide = {
       table(
         ["Read", "When"],
         [g("power-pages-styling-themes-custom-css", "Style a Power Pages site"), "Themes, fonts, colours and custom CSS"],
-        [g("power-pages-liquid-basics", "Liquid basics"), "Showing data, user details or logic on a page"]
+        [g("power-pages-liquid-basics", "Liquid basics"), "Showing data, user details or logic on a page"],
+        [g("power-pages-multilingual-sites", "Multilingual sites"), "Offering the site in more than one language"]
       ),
       p("Errors: " + e("power-pages-list-filter-labels-missing-design-studio", "List filter labels are missing") + ", " + e("portal-management-app-error-in-one-of-the-scripts-for-this-record", "Portal Management app script error") + "."),
       p("Patterns: " + pt("power-pages-web-templates-reusable-layouts", "Reusable layouts with web templates") + ", " + pt("power-pages-content-snippets-site-settings", "Editable text with content snippets and site settings") + ", " + pt("power-pages-show-content-by-web-role", "Show content by sign-in state and web role") + ", " + pt("power-pages-liquid-user-object-personalise", "Personalise content with the Liquid user object") + ".")
@@ -59,10 +60,11 @@ export const powerPagesHubGuide: Guide = {
         ["Read", "When"],
         [g("power-pages-lists-and-forms", "Lists and forms"), "Showing rows in a list and creating or editing them in a form"],
         [g("power-pages-client-api", "The Power Pages client API"), "Showing, hiding, requiring or validating fields with JavaScript"],
-        [g("power-pages-site-search", "Site search"), "Making your own tables searchable"]
+        [g("power-pages-site-search", "Site search"), "Making your own tables searchable"],
+        [g("power-pages-power-bi-embed", "Embed Power BI"), "Showing reports and dashboards on a page"]
       ),
       p("Patterns: " + pt("power-pages-list-filter-search-actions", "Lists with search, filters and row actions") + ", " + pt("power-pages-multistep-form-conditional-steps", "Multistep forms with conditional steps") + ", " + pt("power-pages-basic-form-javascript-validation", "Custom form validation") + ", " + pt("power-pages-prefill-form-fields", "Prefill form fields") + ", " + pt("power-pages-cascading-dropdown-javascript-web-api", "Dependent drop-downs") + ", " + pt("power-pages-file-upload-notes-sharepoint-azure", "Let visitors upload files") + "."),
-      p("Errors: " + e("you-dont-have-permission-to-create-entity-power-pages", "You don't have permission to create entity") + ", " + e("table-permissions-should-be-enabled-for-this-record-power-pages", "Table permissions should be enabled") + ".")
+      p("Errors: " + e("you-dont-have-permission-to-create-entity-power-pages", "You don't have permission to create entity") + ", " + e("table-permissions-should-be-enabled-for-this-record-power-pages", "Table permissions should be enabled") + ", " + e("power-pages-exceeded-maximum-number-of-characters-in-this-field", "exceeded the maximum number of characters") + ", " + e("power-pages-power-bi-configuration-error-occurred-rendering-report", "Power BI configuration error") + ".")
     ),
     section(
       "security",
@@ -117,10 +119,12 @@ export const powerPagesHubGuide: Guide = {
         [g("power-pages-security-scan-site-checker", "Security scan and Site Checker"), "The last checks before going public"],
         [g("power-pages-custom-domain-cdn", "Custom domain and CDN"), "Putting the site on your own domain with SSL"],
         [g("power-pages-alm-solutions-pipelines", "Power Pages ALM"), "Moving a site from dev to test to production"],
-        [g("power-pages-enhanced-data-model", "Enhanced data model"), "Migrating an older site so solution-based ALM works"]
+        [g("power-pages-enhanced-data-model", "Enhanced data model"), "Migrating an older site so solution-based ALM works"],
+        [g("power-pages-seo-search-engine-indexing", "SEO and search engine indexing"), "Getting the site found in search"],
+        [g("power-pages-licensing-capacity", "Licensing and capacity"), "Working out what the site's visitors cost"]
       ),
       p("Patterns: " + pt("power-pages-go-live-checklist-site-visibility", "Go-live checklist: visibility, domain and security") + ", " + pt("power-pages-pac-cli-download-upload-source-control", "Source control with the PAC CLI") + "."),
-      p("Errors: " + e("power-pages-site-doesnt-load-server-error", "Site won't load: server error") + ".")
+      p("Errors: " + e("power-pages-site-doesnt-load-server-error", "Site won't load: server error") + ", " + e("power-pages-you-dont-have-permission-to-create-azure-active-directory", "no permission to create Azure Active Directory") + ", " + e("cannot-install-power-pages-generator-spawnsync-npm-cmd-enoent", "Cannot install Power Pages generator") + ".")
     ),
     section(
       "errors",

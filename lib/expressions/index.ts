@@ -4,6 +4,7 @@ import { conversionMathExpressions } from "./conversion-math-expressions";
 import { dateExpressions } from "./date-expressions";
 import { flowDataExpressions } from "./flow-data-expressions";
 import { textExpressions } from "./text-expressions";
+import { round50Expressions } from "./round50-expressions";
 
 export type { ExpressionCategory, ExpressionPage } from "./types";
 export { expressionCategories, expressionCategoryIntro } from "./types";
@@ -13,7 +14,8 @@ export const expressionPages: ExpressionPage[] = [
   ...arrayLogicExpressions,
   ...conversionMathExpressions,
   ...dateExpressions,
-  ...flowDataExpressions
+  ...flowDataExpressions,
+  ...round50Expressions
 ];
 
 export const expressionPath = (page: Pick<ExpressionPage, "slug">) => `/expressions/${page.slug}`;

@@ -85,6 +85,11 @@ import { productHubGuides } from "./product-hub-guides";
 import { wrapGuides } from "./wrap-guides";
 import { retirementsUdtGuides } from "./retirements-udt-guides";
 import { flowNotificationsGuides } from "./flow-notifications-guide";
+import { round50FlowGuides } from "./round50-flow-guides";
+import { round50CanvasGuides } from "./round50-canvas-guides";
+import { round50DataverseGuides } from "./round50-dataverse-guides";
+import { round50PagesStudioGuides } from "./round50-pages-studio-guides";
+import { round50AdminGuides } from "./round50-admin-guides";
 import type { Guide } from "./types";
 
 export type { Guide, GuideBlock, GuideLink, GuideSection } from "./types";
@@ -283,7 +288,12 @@ export const guides: Guide[] = [
   ...productHubGuides,
   ...wrapGuides,
   ...retirementsUdtGuides,
-  ...flowNotificationsGuides
+  ...flowNotificationsGuides,
+  ...round50FlowGuides,
+  ...round50CanvasGuides,
+  ...round50DataverseGuides,
+  ...round50PagesStudioGuides,
+  ...round50AdminGuides
 ];
 
 export const guidePath = (guide: Pick<Guide, "slug">) => `/guides/${guide.slug}`;

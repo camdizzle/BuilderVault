@@ -5,7 +5,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // products, add it to the matching hub.
 
 const published = "2026-12-23";
-const updated = "2026-12-24";
+const updated = "2026-12-25";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -61,7 +61,8 @@ const powerAppsHub: Guide = {
         [g("power-apps-combo-box-items-default-selected-items-save", "Combo boxes"), "Items, defaults and saving choices"],
         [g("power-apps-nested-galleries-grouped-lists", "Nested galleries"), "Grouped lists"],
         [g("power-apps-customize-sharepoint-list-form", "Customize a SharePoint list form"), "Replacing the default list form"],
-        [g("power-apps-accessible-canvas-apps", "Accessible canvas apps"), "Screen readers, keyboard and contrast"]
+        [g("power-apps-accessible-canvas-apps", "Accessible canvas apps"), "Screen readers, keyboard and contrast"],
+        [g("power-apps-embed-canvas-app-sharepoint-page", "Embed an app on a SharePoint page"), "Showing the app inside a SharePoint site"]
       ),
       p("Patterns: " + list(pt("build-modal-edit-form", "Modal edit form"), pt("power-apps-cascading-dropdowns-sharepoint", "Cascading dropdowns"), pt("power-apps-gallery-inline-edit-save", "Inline edit in a gallery"), pt("responsive-canvas-app-layout-containers", "Responsive layout"), pt("power-apps-deep-link-open-record-param", "Deep link to a record")))
     ),
@@ -78,10 +79,13 @@ const powerAppsHub: Guide = {
         [g("model-driven-command-bar-power-fx", "Command bar with Power Fx"), "Adding buttons"],
         [g("model-driven-custom-pages", "Custom pages"), "Canvas screens inside a model-driven app"],
         [g("model-driven-timeline-notes-activities", "Timeline"), "Notes and activities"],
-        [g("model-driven-form-javascript-onload-onchange", "Form JavaScript"), "Scripting OnLoad and OnChange"]
+        [g("model-driven-form-javascript-onload-onchange", "Form JavaScript"), "Scripting OnLoad and OnChange"],
+        [g("model-driven-advanced-find-personal-views-sharing", "Advanced find and personal views"), "Filtering, saving and sharing views"],
+        [g("model-driven-export-import-excel-templates", "Excel export, import and templates"), "Getting data in and out with Excel"],
+        [g("model-driven-in-app-notifications", "In-app notifications"), "Alerting users inside the app"]
       ),
       p("Client API: " + list(g("model-driven-client-api-columns-controls", "columns and controls"), g("model-driven-client-api-onsave-validation", "OnSave validation"), g("model-driven-client-api-filter-lookup", "filter a lookup"), g("model-driven-client-api-subgrids", "subgrids"), g("model-driven-xrm-webapi-related-rows", "Xrm.WebApi"))),
-      p("Fix it: " + list(g("model-driven-grid-view-troubleshooting", "grids and views"), g("why-is-my-model-driven-app-slow", "slow model-driven apps"), e("saving-in-progress-model-driven-form", "Saving in Progress"), e("web-resource-method-does-not-exist-model-driven", "Web resource method does not exist"), e("maximum-record-limit-exceeded-model-driven-chart", "chart record limit")))
+      p("Fix it: " + list(g("model-driven-grid-view-troubleshooting", "grids and views"), g("why-is-my-model-driven-app-slow", "slow model-driven apps"), e("saving-in-progress-model-driven-form", "Saving in Progress"), e("web-resource-method-does-not-exist-model-driven", "Web resource method does not exist"), e("maximum-record-limit-exceeded-model-driven-chart", "chart record limit"), e("we-cant-find-any-apps-for-your-role-power-apps", "no apps for your role"), e("invalid-license-this-app-requires-a-license-power-apps", "Invalid License"), e("this-web-query-returned-no-data-excel-dynamic-worksheet", "Web query returned no data")))
     ),
     section(
       "power-fx",
@@ -112,7 +116,9 @@ const powerAppsHub: Guide = {
         [g("power-apps-choice-lookup-person-columns", "Choice, lookup and person columns"), "Reading and saving complex columns"],
         [g("power-apps-dataverse-security-roles-canvas-app", "Dataverse security roles"), "Showing features by role"],
         [g("power-apps-dataverse-search-canvas-app", "Dataverse search"), "Searching across tables"],
-        [g("call-power-automate-flow-from-power-apps", "Call a flow"), "Running server-side logic"]
+        [g("call-power-automate-flow-from-power-apps", "Call a flow"), "Running server-side logic"],
+        [g("power-apps-sql-server-stored-procedures-power-fx", "SQL stored procedures"), "Running SQL logic directly from Power Fx"],
+        [g("power-apps-import-excel-csv-data-canvas-app", "Import Excel or CSV data"), "Getting spreadsheet data into an app"]
       ),
       p("Patterns: " + list(pt("patch-sharepoint-people-picker-power-apps", "Patch a people picker"), pt("patch-dataverse-lookup-and-choice-columns", "Patch Dataverse lookups and choices"), pt("forall-patch-multiple-records-power-apps", "Patch many records"), pt("delegation-safe-date-range-filter", "Delegation-safe date filter"))),
       p("Save errors: " + list(e("network-error-patch-requested-operation-is-invalid", "requested operation is invalid"), e("patch-conflicts-exist-with-changes-on-the-server", "conflicts with changes on the server"), e("function-patch-has-some-invalid-arguments", "Patch has invalid arguments"), e("specified-column-is-read-only-power-apps", "column is read-only"), e("missing-column-claims-patch-person-column-power-apps", "missing column Claims")))
@@ -148,9 +154,10 @@ const powerAppsHub: Guide = {
         [g("model-driven-app-mobile-offline", "Model-driven apps offline"), "Offline profiles on mobile"],
         [g("power-apps-barcode-reader-scan-lookup", "Barcode reader"), "Scanning items"],
         [g("power-apps-wrap-native-mobile-app", "Wrap an app as a native mobile app"), "Your own app in the App Store or Google Play"],
-        [g("power-apps-wrap-code-signing-ios-android", "Wrap code signing"), "Signing the iOS and Android builds"]
+        [g("power-apps-wrap-code-signing-ios-android", "Wrap code signing"), "Signing the iOS and Android builds"],
+        [g("power-apps-mobile-app-install-pin-troubleshoot", "The Power Apps mobile app"), "Installing, pinning apps and fixing apps that won't load"]
       ),
-      p("Errors: " + list(e("we-are-unable-to-sync-offline-data-for-you-power-apps-mobile", "unable to sync offline data"), e("number-of-records-exceeds-supported-limit-power-apps-mobile-offline", "too many records offline"), e("wrap-azure-key-vault-access-errors-1000118-1000119-1000131", "wrap key vault access"), e("wrap-azure-key-vault-tag-errors-1000120-1000121-1000122-1000123", "wrap key vault tags"), e("something-went-wrong-5objp-power-apps-wrap-sign-in", "wrapped app sign-in")))
+      p("Errors: " + list(e("we-are-unable-to-sync-offline-data-for-you-power-apps-mobile", "unable to sync offline data"), e("number-of-records-exceeds-supported-limit-power-apps-mobile-offline", "too many records offline"), e("wrap-azure-key-vault-access-errors-1000118-1000119-1000131", "wrap key vault access"), e("wrap-azure-key-vault-tag-errors-1000120-1000121-1000122-1000123", "wrap key vault tags"), e("something-went-wrong-5objp-power-apps-wrap-sign-in", "wrapped app sign-in"), e("application-contains-sensitive-information-power-apps-windows-compliant-device", "application contains sensitive information")))
     ),
     section(
       "ship",
@@ -160,12 +167,16 @@ const powerAppsHub: Guide = {
         [g("power-apps-live-monitor-app-checker", "Live monitor and App checker"), "Finding what's slow or broken"],
         [g("power-apps-playwright-testing-test-engine-replacement", "Test with Playwright"), "Automated end-to-end tests"],
         [g("power-apps-versions-restore-coauthoring", "Versions and restore"), "Rolling back a bad change"],
+        [g("power-apps-canvas-app-git-source-control-pa-yaml", "Git source control"), "Keeping canvas app source in Git"],
         [g("share-power-apps-canvas-app", "Share a canvas app"), "Giving people access"],
+        [g("power-apps-users-cant-open-app", "Why can't users open my app?"), "Someone you shared with can't get in"],
         [g("share-model-driven-app-security-roles", "Share a model-driven app"), "Security roles for an app"],
         [g("power-platform-solutions-explained", "Solutions"), "Packaging the app to move it"],
-        [g("power-platform-pipelines-guide", "Pipelines"), "Deploying from dev to test to production"]
+        [g("power-platform-pipelines-guide", "Pipelines"), "Deploying from dev to test to production"],
+        [g("power-platform-guest-users-b2b", "Guest users"), "Sharing with people from another tenant"],
+        [g("power-platform-pac-cli-commands-for-makers", "PAC CLI for makers"), "Scripting exports, imports and source control"]
       ),
-      p("Access errors: " + list(e("you-dont-have-permission-to-view-this-data", "no permission to view this data"), e("app-not-compliant-data-loss-prevention-policies", "not compliant with DLP"), e("power-apps-requires-cookies-to-be-enabled", "cookies must be enabled")))
+      p("Access errors: " + list(e("you-dont-have-permission-to-view-this-data", "no permission to view this data"), e("app-not-compliant-data-loss-prevention-policies", "not compliant with DLP"), e("power-apps-requires-cookies-to-be-enabled", "cookies must be enabled"), e("thirdpartycookiesblocked-power-apps-something-went-wrong", "thirdPartyCookiesBlocked"), e("aadsts50058-sign-in-required-power-apps", "AADSTS50058 sign in required"), e("you-dont-have-correct-permissions-to-use-a-connection-power-apps", "no permission to use a connection")))
     ),
     section(
       "errors",
@@ -289,9 +300,11 @@ const powerAutomateHub: Guide = {
         [g("power-automate-child-flows-run-a-child-flow", "Child flows"), "Splitting a big flow"],
         [g("why-is-my-power-automate-flow-slow", "Why is my flow slow?"), "Runs take too long"],
         [g("power-automate-limits", "Limits reference"), "Request, size and time limits"],
-        [g("power-automate-flow-run-history-dataverse", "Run history in Dataverse"), "Reporting on runs"]
+        [g("power-automate-flow-run-history-dataverse", "Run history in Dataverse"), "Reporting on runs"],
+        [g("power-automate-monitor-flows-you-own", "Monitor the flows you own"), "Failure emails, analytics and the automation center"],
+        [g("why-power-automate-flow-turned-off-or-suspended", "Why was my flow turned off?"), "A flow stopped running or was suspended"]
       ),
-      p("Errors: " + list(e("actionfailed-no-dependent-actions-succeeded", "ActionFailed"), e("429-rate-limit-exceeded-power-automate", "429 rate limit"), e("actiontimedout-power-automate", "ActionTimedOut"), e("flowrunquotaexceeded-power-automate", "FlowRunQuotaExceeded"), e("workflowrunactionrepetitionquotaexceeded-power-automate", "repetition quota exceeded")))
+      p("Errors: " + list(e("actionfailed-no-dependent-actions-succeeded", "ActionFailed"), e("429-rate-limit-exceeded-power-automate", "429 rate limit"), e("actiontimedout-power-automate", "ActionTimedOut"), e("flowrunquotaexceeded-power-automate", "FlowRunQuotaExceeded"), e("workflowrunactionrepetitionquotaexceeded-power-automate", "repetition quota exceeded"), e("looks-like-this-workflow-is-disabled-by-your-organization", "workflow disabled by your organization")))
     ),
     section(
       "ai",
@@ -314,7 +327,11 @@ const powerAutomateHub: Guide = {
         [g("power-automate-solution-aware-cloud-flows", "Solution-aware flows"), "Putting flows in a solution"],
         [g("power-platform-connection-references-environment-variables", "Connection references and environment variables"), "Making flows portable"],
         [g("power-platform-pipelines-guide", "Pipelines"), "Deploying between environments"],
-        [g("hand-over-power-automate-flows-when-someone-leaves", "Hand over flows"), "Someone is leaving"]
+        [g("hand-over-power-automate-flows-when-someone-leaves", "Hand over flows"), "Someone is leaving"],
+        [g("power-automate-share-cloud-flow-co-owners-run-only", "Share a cloud flow"), "Adding co-owners or run-only users"],
+        [g("power-automate-move-flow-between-environments", "Move a flow to another environment"), "Export a package or use a solution"],
+        [g("power-automate-secure-http-request-trigger", "Secure the HTTP request trigger"), "Controlling who can call a flow's URL"],
+        [g("power-platform-guest-users-b2b", "Guest users"), "Sharing with people from another tenant"]
       ),
       p("Errors: " + list(e("child-workflows-only-support-embedded-connections", "child workflows only support embedded connections"), e("flowcheckererror-power-automate", "FlowCheckerError"), e("directapiauthorizationrequired-power-automate", "DirectApiAuthorizationRequired")))
     ),
@@ -382,10 +399,11 @@ const dataverseHub: Guide = {
       table(
         ["Read", "When"],
         [g("dataverse-security-roles-privileges-access-levels", "Security roles explained"), "Privileges and access levels"],
-        [g("power-apps-dataverse-security-roles-canvas-app", "Security roles in canvas apps"), "Showing features by role"]
+        [g("power-apps-dataverse-security-roles-canvas-app", "Security roles in canvas apps"), "Showing features by role"],
+        [g("dataverse-add-users-environment-missing-user", "Add users to an environment"), "A user is missing or can't get in"]
       ),
       p("Patterns: " + list(pt("dataverse-column-security-profiles", "Column security profiles"), pt("dataverse-team-ownership-access-teams", "Owner and access teams"), pt("dataverse-auditing-enable-read-history", "Auditing"))),
-      p("Errors: " + list(e("principal-user-is-missing-privilege-dataverse", "missing privilege"), e("user-does-not-have-create-permissions-to-a-secured-field", "no create permission to a secured field"), e("object-you-tried-to-delete-is-associated-with-another-object-dataverse", "can't delete an associated row")))
+      p("Errors: " + list(e("principal-user-is-missing-privilege-dataverse", "missing privilege"), e("user-does-not-have-create-permissions-to-a-secured-field", "no create permission to a secured field"), e("object-you-tried-to-delete-is-associated-with-another-object-dataverse", "can't delete an associated row"), e("string-or-binary-data-would-be-truncated-dataverse", "string or binary data would be truncated")))
     ),
     section(
       "logic",
@@ -436,9 +454,11 @@ const dataverseHub: Guide = {
         [g("dataverse-git-integration", "Git integration"), "Source control for solutions"],
         [g("dataverse-link-to-microsoft-fabric", "Link to Fabric"), "Analytics on Dataverse data"],
         [g("dataverse-long-term-data-retention", "Long-term retention"), "Archiving old rows"],
+        [g("dataverse-restore-deleted-records-recycle-bin", "Restore deleted rows"), "Getting back rows someone deleted"],
         [g("dataverse-capacity-storage-overage", "Capacity and storage"), "Running out of space"]
       ),
-      p("Patterns: " + list(pt("dataverse-bulk-delete-jobs", "Bulk delete jobs"), pt("dataverse-environment-variables-canvas-apps-flows", "Environment variables")))
+      p("Patterns: " + list(pt("dataverse-bulk-delete-jobs", "Bulk delete jobs"), pt("dataverse-environment-variables-canvas-apps-flows", "Environment variables"))),
+      p("Errors: " + list(e("picklist-value-not-valid-before-restoring-record-dataverse", "picklist value not valid before restoring")))
     ),
     section(
       "errors",

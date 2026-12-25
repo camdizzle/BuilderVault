@@ -37,7 +37,7 @@ export const retirementsTrackerGuide: Guide = {
     "Copilot in Power Automate designer retired"
   ],
   published,
-  updated: published,
+  updated: "2026-12-25",
   quickAnswer: "The changes most likely to affect you right now: unmanaged developer environments were suspended on December 15, 2026 and are deleted from January 15, 2027; Power Apps Vibe is gone after December 31, 2026; Copilot in the cloud flow designer retired on November 30, 2026; Power Apps Ideas and Create a formula retired on December 11, 2026; and Dataverse for Teams environments are suspended from September 15, 2027. Each row below gives the date, the replacement and a guide.",
   sections: [
     section(
@@ -72,7 +72,7 @@ export const retirementsTrackerGuide: Guide = {
         ["Editable grid and read-only grid controls in model-driven apps", "March 2026", "Use the Power Apps grid control. See " + g("model-driven-grid-view-troubleshooting", "grid and view troubleshooting")],
         ["Copilot control, answer control and custom Copilot in canvas apps", "Can't be added to new apps since Feb 2, 2026", "Use Microsoft Copilot in canvas apps. See " + g("power-apps-microsoft-copilot-canvas-apps", "Microsoft Copilot in canvas apps")],
         ["Copilot chat in model-driven apps outside Dynamics 365", "From January 2026", "Use Microsoft 365 Copilot. See " + g("power-apps-model-driven-app-in-microsoft-365-copilot", "model-driven apps in Microsoft 365 Copilot")],
-        ["Legacy advanced find", "No date given", "Use modern advanced find"]
+        ["Legacy advanced find", "No date given", "Use modern advanced find. See " + g("model-driven-advanced-find-personal-views-sharing", "modern advanced find and personal views")]
       )
     ),
     section(
@@ -84,7 +84,9 @@ export const retirementsTrackerGuide: Guide = {
         ["Describe it to design it", "Nov 30, 2026", "Start from a template or build the flow yourself. See " + g("create-first-power-automate-cloud-flow", "your first cloud flow")],
         ["Power Automate mobile app for iOS and Android", "Aug 31, 2026", "Approve in Teams, Outlook or a mobile browser, and send alerts with Teams or email. See " + g("power-automate-approvals-quick-start", "where approvers respond now") + " and " + g("power-automate-notifications-without-mobile-app", "notifications without the mobile app")],
         ["Visio BPMN export to Power Automate", "July 14, 2026", "Build the flow in Power Automate"],
+        ["Office 365 Connectors (incoming webhooks) in Teams", "Retired in May 2026", "Post with a Workflows webhook flow instead. See " + g("teams-workflows-replace-office-365-connectors-webhooks", "replace Office 365 Connectors with Workflows")],
         ["Power Automate for Excel add-in", "No date given", "Use the Automate tab in Excel. See " + g("power-automate-office-scripts-run-script", "run Office Scripts from a flow")],
+        ["Old HTTP and Teams webhook trigger URLs on the Logic Apps domain", "Stopped working Nov 30, 2025", "Copy the trigger's current URL into every caller. See " + g("power-automate-secure-http-request-trigger", "secure the HTTP request trigger")],
         ["SQL Server connector V1 actions", "June 30, 2025", "Use the V2 actions. See " + g("power-automate-sql-server-quick-start", "SQL Server quick start")]
       )
     ),
@@ -142,7 +144,8 @@ export const retirementsTrackerGuide: Guide = {
   relatedLinks: [
     { href: "/guides/power-apps-guides-by-task", label: "Power Apps guides by task" },
     { href: "/guides/power-automate-guides-by-task", label: "Power Automate guides by task" },
-    { href: "/guides/dataverse-guides-by-task", label: "Dataverse guides by task" }
+    { href: "/guides/dataverse-guides-by-task", label: "Dataverse guides by task" },
+    { href: "/guides/power-platform-whats-new-december-2026", label: "What's new in Power Platform: December 2026" }
   ],
   sources: [changesDoc, canvasChangesDoc, pagesChangesDoc]
 };
