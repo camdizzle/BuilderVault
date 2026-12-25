@@ -39,6 +39,7 @@ import { wrapOfflineErrors } from "./wrap-offline-errors";
 import { aiBuilderErrorsTwo, powerPagesErrorsThree } from "./ai-builder-pages-errors-2";
 import { copilotStudioErrorsThree } from "./copilot-studio-errors-3";
 import { teamsWorkflowsErrors } from "./teams-workflows-errors";
+import { dataverseDeadlockErrors } from "./dataverse-deadlock-errors";
 import { canvasErrorsTwo } from "./canvas-errors-2";
 import { dataverseErrorsThree } from "./dataverse-errors-3";
 import { powerPagesErrorsFour } from "./power-pages-errors-4";
@@ -48,7 +49,7 @@ import type { ErrorPage, ErrorProduct } from "./types";
 export type { ErrorPage, ErrorProduct } from "./types";
 export { errorSections } from "./types";
 
-export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...flowCodeErrors, ...approvalErrors, ...approvalErrorsTwo, ...designerErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...wrapOfflineErrors, ...modelDrivenErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...teamsOutlookErrors, ...excelErrors, ...connectorErrorsSix, ...triggerErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...solutionErrorsTwo, ...pluginPipelineErrors, ...desktopFlowErrors, ...desktopFlowErrors2, ...powerPagesErrors, ...powerPagesErrorsTwo, ...powerPagesErrorsThree, ...copilotStudioErrors, ...copilotStudioErrorsTwo, ...copilotStudioVoiceErrors, ...copilotStudioToolErrors, ...connectedAgentErrors, ...copilotStudioKnowledgeErrors, ...copilotStudioErrorsThree, ...aiBuilderErrors, ...aiBuilderErrorsTwo, ...teamsWorkflowsErrors, ...canvasErrorsTwo, ...dataverseErrorsThree, ...powerPagesErrorsFour, ...almEnvironmentErrors];
+export const errorPages: ErrorPage[] = [...flowErrorsOne, ...flowErrorsTwo, ...flowErrorsThree, ...flowCodeErrors, ...approvalErrors, ...approvalErrorsTwo, ...designerErrors, ...dataverseErrors, ...connectionErrorsOne, ...connectionErrorsTwo, ...appErrors, ...wrapOfflineErrors, ...modelDrivenErrors, ...formulaErrors, ...moreErrors, ...flowFormulaErrors, ...teamsOutlookErrors, ...excelErrors, ...connectorErrorsSix, ...triggerErrors, ...regexErrors, ...appFlowErrors, ...dataverseErrorsTwo, ...dataverseWebApiErrors, ...solutionErrors, ...solutionErrorsTwo, ...pluginPipelineErrors, ...desktopFlowErrors, ...desktopFlowErrors2, ...powerPagesErrors, ...powerPagesErrorsTwo, ...powerPagesErrorsThree, ...copilotStudioErrors, ...copilotStudioErrorsTwo, ...copilotStudioVoiceErrors, ...copilotStudioToolErrors, ...connectedAgentErrors, ...copilotStudioKnowledgeErrors, ...copilotStudioErrorsThree, ...aiBuilderErrors, ...aiBuilderErrorsTwo, ...teamsWorkflowsErrors, ...canvasErrorsTwo, ...dataverseErrorsThree, ...powerPagesErrorsFour, ...almEnvironmentErrors, ...dataverseDeadlockErrors];
 
 export const errorProducts: ErrorProduct[] = ["Power Automate", "Connections and sign-in", "Power Apps", "Dataverse", "Solution import", "Desktop flows", "Power Pages", "Copilot Studio", "AI Builder"];
 

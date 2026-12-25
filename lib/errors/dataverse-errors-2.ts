@@ -170,6 +170,7 @@ const sandboxCrashed: ErrorPage = {
 
 const sqlTimeout: ErrorPage = {
   ...base,
+  updated: "2026-12-25",
   slug: "sql-error-execution-timeout-expired-dataverse",
   message: "Sql error: 'Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.'",
   title: "Fix \"Sql error: Execution Timeout Expired\" in Dataverse",
@@ -177,7 +178,7 @@ const sqlTimeout: ErrorPage = {
   description: "Why a Dataverse operation fails with Sql error: Execution Timeout Expired, including blocking, cascading deletes and assigns, and new tables, and how to reduce it.",
   keywords: ["Sql error Execution Timeout Expired", "-2147204783", "Dataverse SQL timeout", "Dataverse timeout plug-in", "Execution Timeout Expired Power Automate Dataverse"],
   quickAnswer: "The database gave up waiting. The most common reason is blocking: another operation held a lock on the rows yours needed. Deletes and assigns that cascade to many related rows, and many flows updating the same rows at once, are the usual sources. Retry first, then reduce what runs at the same moment and what each operation touches.",
-  variants: ["-2147204783", "Execution Timeout Expired"],
+  variants: ["-2147204783", "Execution Timeout Expired", "SQL timeout expired. CRM ErrorCode: -2147204783 Sql ErrorCode: -2146232060 Sql Number: -2"],
   meaning: [
     p("Dataverse stores data in SQL. Every operation has a time limit. When an operation waits longer than that, usually for rows another operation has locked, Dataverse stops it to protect everyone else using the environment.")
   ],
@@ -185,7 +186,8 @@ const sqlTimeout: ErrorPage = {
     ol(
       "**Blocking.** Another operation is holding locks on the same rows. Microsoft calls this the most common cause, and notes it often appears only when many users or flows run at once.",
       "**Cascade operations.** Deleting or assigning a row can cascade to every related row, locking all of them. Cascade settings can differ between environments, so it may fail in production only.",
-      "**A new table or column.** Microsoft notes that indexes may take a few days to settle after a table or column is created."
+      "**A new table or column.** Microsoft notes that indexes may take a few days to settle after a table or column is created.",
+      "**A bulk request that's too big.** For bulk operations such as CreateMultiple and UpdateMultiple, Microsoft says a batch that's too large is the likely cause. Send smaller batches."
     )
   ],
   fixes: [
@@ -207,8 +209,8 @@ const sqlTimeout: ErrorPage = {
   relatedTools: [],
   relatedPatterns: ["dataverse-bulk-delete-jobs", "chunk-array-into-batches-power-automate"],
   relatedLinks: [dataverseGuide, limitsGuide],
-  relatedErrors: ["combined-execution-time-exceeded-limit-dataverse", "sandbox-worker-process-crashed-dataverse", "429-rate-limit-exceeded-power-automate"],
-  sources: [pluginErrorsDoc, scalableDoc]
+  relatedErrors: ["generic-sql-error-sql-number-1205-deadlock-dataverse", "combined-execution-time-exceeded-limit-dataverse", "sandbox-worker-process-crashed-dataverse", "429-rate-limit-exceeded-power-automate"],
+  sources: [pluginErrorsDoc, scalableDoc, learnDoc("troubleshoot/power-platform/dataverse/bulk-deleting-data/bulk-operation-errors", "Troubleshoot Dataverse bulk operation errors")]
 };
 
 const keyNotPresent: ErrorPage = {
