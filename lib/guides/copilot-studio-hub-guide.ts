@@ -4,7 +4,7 @@ import { learnDoc, note, p, section, table, type Guide } from "./types";
 // Every link is checked by the QA link crawl. When a new Copilot Studio guide, error page or pattern ships, add it here.
 
 const published = "2026-12-12";
-const updated = "2026-12-24";
+const updated = "2026-12-25";
 
 const g = (slug: string, label: string) => `[${label}](/guides/${slug})`;
 const e = (slug: string, label: string) => `[${label}](/errors/${slug})`;
@@ -37,6 +37,7 @@ export const copilotStudioHubGuide: Guide = {
         ["Read", "When"],
         [g("agent-builder-vs-copilot-studio", "Agent Builder vs Copilot Studio"), "You're deciding which tool to build in"],
         [g("copilot-studio-first-agent-topics-teams", "Your first agent"), "You want a working agent in Teams today"],
+        [g("copilot-studio-write-agent-instructions", "Write agent instructions"), "The agent ignores, misreads or over-applies its instructions"],
         [g("copilot-studio-licensing-copilot-credits", "Licensing and Copilot Credits"), "You need to know what agents cost and who needs a licence"],
         [g("ai-builder-credits-copilot-credits", "AI Builder credits and Copilot Credits"), "You use prompts or AI Builder models in agents"]
       )
@@ -96,7 +97,8 @@ export const copilotStudioHubGuide: Guide = {
         [g("copilot-studio-ai-builder-prompts-reusable", "Reusable prompts"), "Turning a prompt into a tool"],
         [g("copilot-studio-mcp-server-tools", "MCP server tools"), "Connecting an MCP server"],
         [g("dataverse-mcp-server", "Dataverse MCP server"), "Letting agents read and write Dataverse through MCP"],
-        [g("copilot-studio-computer-use", "Computer use"), "Automating a website or app with no API"]
+        [g("copilot-studio-computer-use", "Computer use"), "Automating a website or app with no API"],
+        [g("copilot-studio-file-image-uploads", "File and image uploads"), "Letting users send the agent a file or picture"]
       ),
       p("Patterns: " + pt("copilot-studio-connector-tool-ai-and-fixed-inputs", "Fix some tool inputs and let AI fill the rest") + ", " + pt("copilot-studio-agent-flow-respond-first-then-continue", "Answer fast from an agent flow") + ", " + pt("copilot-studio-escalate-raise-ticket-agent-flow", "Raise a ticket from the Escalate topic") + "."),
       table(
